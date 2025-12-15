@@ -1,17 +1,19 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
-public class CardDropFight : MonoBehaviour, IDropHandler
+namespace Fight
 {
-    public static event Action EAttack;
-
-    public void OnDrop(PointerEventData eventData)
+    public class CardDropFight : MonoBehaviour, IDropHandler
     {
-        Debug.Log("DROPPED");
-        GameObject dropped = eventData.pointerDrag;
-        EAttack?.Invoke();
-        Destroy(dropped);
+        public static event Action EAttack;
+
+        public void OnDrop(PointerEventData eventData)
+        {
+            Debug.Log("DROPPED");
+            GameObject dropped = eventData.pointerDrag;
+            EAttack?.Invoke();
+            Destroy(dropped);
+        }
     }
 }

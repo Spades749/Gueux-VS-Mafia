@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f9133de72f6b3241af23cb8ff1311e8, type: 3}
+  m_Name: MainMenuConfig
+  m_EditorClassIdentifier: 
+  particleColor: {r: 0.5, g: 0, b: 0.8, a: 1}
+  particleCount: 50
+  particleSpeed: 1200
+  particleLifetime: 2
+  particleSize: 8
+  particleSprite: {fileID: 0}
+  textGlowIntensity: 3
+  borderDefaultColor: {r: 1, g: 1, b: 1, a: 0.3}
+  borderHoverColor: {r: 0.5, g: 0, b: 0.8, a: 1}
+  borderWidth: 4
+  borderRadius: 8
+  borderFadeDuration: 0.15
+  borderGlowSize: 10
+  combatSceneName: Combat
+  collectionSceneName: Collection
+  achievementsSceneName: Achievements
+  optionsSceneName: OptionsMenu
+  backgroundVideoPath: Videos/Background.mp4

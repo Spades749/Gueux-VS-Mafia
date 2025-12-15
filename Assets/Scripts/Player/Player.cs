@@ -1,43 +1,46 @@
-using System;
+using Fight;
 using UnityEngine;
 
-public class Player : MonoBehaviour
+namespace Player
 {
-    [SerializeField] private float moveSpeed = 30f;
-
-    Vector3 basePos;
-    Vector3 targetPos;
-
-    void Start()
+    public class Player : MonoBehaviour
     {
-        CardDropFight.EAttack += Attack;
-    }
+        [SerializeField] private float moveSpeed = 30f;
 
-    private void OnDestroy()
-    {
-        CardDropFight.EAttack -= Attack;
-    }
+        Vector3 basePos;
+        Vector3 targetPos;
 
-    // Update is called once per frame
-    void Update()
-    { 
-    }
+        void Start()
+        {
+            CardDropFight.EAttack += Attack;
+        }
 
-    void Attack()
-    {
-        Vector3 newPosition = transform.localPosition;
-        newPosition.x = Mathf.Lerp(
-            transform.localPosition.x,
-            targetPos.x,
-            moveSpeed * Time.deltaTime
-        );
-        transform.localPosition = newPosition;
+        private void OnDestroy()
+        {
+            CardDropFight.EAttack -= Attack;
+        }
 
-        newPosition.x = Mathf.Lerp(
-            transform.localPosition.x,
-            targetPos.x,
-            moveSpeed * Time.deltaTime
-        );
-        transform.localPosition = newPosition;
+        // Update is called once per frame
+        void Update()
+        { 
+        }
+
+        void Attack()
+        {
+            Vector3 newPosition = transform.localPosition;
+            newPosition.x = Mathf.Lerp(
+                transform.localPosition.x,
+                targetPos.x,
+                moveSpeed * Time.deltaTime
+            );
+            transform.localPosition = newPosition;
+
+            newPosition.x = Mathf.Lerp(
+                transform.localPosition.x,
+                targetPos.x,
+                moveSpeed * Time.deltaTime
+            );
+            transform.localPosition = newPosition;
+        }
     }
 }

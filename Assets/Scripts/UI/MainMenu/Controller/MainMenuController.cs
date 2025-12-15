@@ -1,0 +1,101 @@
+using Core;
+using UI.MainMenu.Model;
+using UnityEngine;
+
+namespace UI.MainMenu.Controller
+{
+    /// <summary>
+    /// Controleur du menu principal gerant la logique de navigation
+    /// </summary>
+    public class MainMenuController
+    {
+        #region Fields
+        
+        private readonly MainMenuModel model;
+        private readonly MainMenuConfig config;
+        private bool isOptionsMenuOpen = false;
+        
+        #endregion
+
+        #region Constructor
+        
+        public MainMenuController(MainMenuModel model, MainMenuConfig config)
+        {
+            this.model = model;
+            this.config = config;
+            
+            SubscribeToModelEvents();
+        }
+        
+        #endregion
+
+        #region Event Subscription
+        
+        private void SubscribeToModelEvents()
+        {
+            model.OnPlayRequested += HandlePlayRequested;
+            model.OnCollectionRequested += HandleCollectionRequested;
+            model.OnAchievementsRequested += HandleAchievementsRequested;
+            model.OnOptionsRequested += HandleOptionsRequested;
+            model.OnExitRequested += HandleExitRequested;
+        }
+
+        public void UnsubscribeFromModelEvents()
+        {
+            model.OnPlayRequested -= HandlePlayRequested;
+            model.OnCollectionRequested -= HandleCollectionRequested;
+            model.OnAchievementsRequested -= HandleAchievementsRequested;
+            model.OnOptionsRequested -= HandleOptionsRequested;
+            model.OnExitRequested -= HandleExitRequested;
+        }
+        
+        #endregion
+
+        #region Event Handlers
+        
+        private void HandlePlayRequested()
+        {
+            SceneLoader.Instance.LoadScene(config.CombatSceneName);
+        }
+
+        private void HandleCollectionRequested()
+        {
+            Debug.Log("Collection menu not yet implemented");
+            // TODO: Implementer la navigation vers le menu Collection
+            // SceneLoader.Instance.LoadScene(config.CollectionSceneName);
+        }
+
+        private void HandleAchievementsRequested()
+        {
+            Debug.Log("Achievements menu not yet implemented");
+            // TODO: Implementer la navigation vers le menu Succes
+            // SceneLoader.Instance.LoadScene(config.AchievementsSceneName);
+        }
+
+        private void HandleOptionsRequested()
+        {
+            // Toggle Options Menu (additive)
+            if (isOptionsMenuOpen)
+            {
+                SceneLoader.Instance.UnloadScene(config.OptionsSceneName);
+                isOptionsMenuOpen = false;
+            }
+            else
+            {
+                SceneLoader.Instance.LoadSceneAdditive(config.OptionsSceneName);
+                isOptionsMenuOpen = true;
+            }
+        }
+
+        private void HandleExitRequested()
+        {
+            #if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+            #else
+                Application.Quit();
+            #endif
+        }
+        
+        #endregion
+    }
+}
