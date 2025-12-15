@@ -55,25 +55,29 @@ namespace UI.MainMenu.Controller
         
         private void HandlePlayRequested()
         {
+            Debug.Log($"[MainMenuController] Loading Combat scene: {config.CombatSceneName}");
             SceneLoader.Instance.LoadScene(config.CombatSceneName);
         }
 
         private void HandleCollectionRequested()
         {
             Debug.Log("Collection menu not yet implemented");
-            // TODO: Implementer la navigation vers le menu Collection
             // SceneLoader.Instance.LoadScene(config.CollectionSceneName);
         }
 
         private void HandleAchievementsRequested()
         {
             Debug.Log("Achievements menu not yet implemented");
-            // TODO: Implementer la navigation vers le menu Succes
             // SceneLoader.Instance.LoadScene(config.AchievementsSceneName);
         }
 
         private void HandleOptionsRequested()
         {
+            if (SceneLoader.Instance == null)
+            {
+                return;
+            }
+            
             // Toggle Options Menu (additive)
             if (isOptionsMenuOpen)
             {
@@ -89,6 +93,7 @@ namespace UI.MainMenu.Controller
 
         private void HandleExitRequested()
         {
+            Debug.Log("[MainMenuController] Exiting game");
             #if UNITY_EDITOR
                 UnityEditor.EditorApplication.isPlaying = false;
             #else

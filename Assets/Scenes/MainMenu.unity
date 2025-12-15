@@ -1378,6 +1378,7 @@ MonoBehaviour:
   playButton: {fileID: 415693608}
   collectionButton: {fileID: 1887359233}
   achievementsButton: {fileID: 1257067437}
+  escMenuButton: {fileID: 1985168166}
   exitButton: {fileID: 1820554462}
   playMenuButton: {fileID: 415693604}
   collectionMenuButton: {fileID: 1887359229}

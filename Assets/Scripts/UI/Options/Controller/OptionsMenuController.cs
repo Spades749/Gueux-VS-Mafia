@@ -92,21 +92,29 @@ namespace UI.Options.Controller
             // Qualite graphique
             QualitySettings.SetQualityLevel(_currentData.qualityLevel, true);
             
-            // VSync
-            QualitySettings.vSyncCount = _currentData.vSyncEnabled ? 1 : 0;
+            // Anti-aliasing
+            QualitySettings.antiAliasing = _currentData.antiAliasing;
             
-            // FPS Limit
-            if (_currentData.fpsLimit == -1)
+            
+            if (_currentData.vSyncEnabled)
             {
-                Application.targetFrameRate = -1; // Unlimited
+                QualitySettings.vSyncCount = 1;
+                Application.targetFrameRate = -1;
             }
             else
             {
-                Application.targetFrameRate = _currentData.fpsLimit;
+                // VSync OFF - utilise FPS limit manuel
+                QualitySettings.vSyncCount = 0;
+                
+                if (_currentData.fpsLimit == -1)
+                {
+                    Application.targetFrameRate = -1; // Unlimited
+                }
+                else
+                {
+                    Application.targetFrameRate = _currentData.fpsLimit;
+                }
             }
-            
-            // Anti-aliasing
-            QualitySettings.antiAliasing = _currentData.antiAliasing;
         }
 
         private void ApplyAudioSettings()

@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using TMPro;
 using UI.Options.Controller;
 using UI.Options.Model;
+using UI.Options.Components;
 
 namespace UI.Options.View
 {
@@ -14,9 +15,10 @@ namespace UI.Options.View
     {
         #region Serialized Fields
         
-        [Header("Tabs")]
-        [SerializeField] private Button videoTabButton;
-        [SerializeField] private Button audioTabButton;
+        [Header("Tab System")]
+        [SerializeField] private TabSystem tabSystem;
+        
+        [Header("Panels")]
         [SerializeField] private GameObject videoPanel;
         [SerializeField] private GameObject audioPanel;
         
@@ -52,7 +54,6 @@ namespace UI.Options.View
         {
             InitializeUI();
             SetupListeners();
-            ShowVideoTab();
             LoadCurrentSettings();
         }
 
@@ -98,9 +99,11 @@ namespace UI.Options.View
 
         private void SetupListeners()
         {
-            // Tabs
-            videoTabButton.onClick.AddListener(ShowVideoTab);
-            audioTabButton.onClick.AddListener(ShowAudioTab);
+            // Tab System
+            if (tabSystem != null)
+            {
+                tabSystem.OnTabChanged += OnTabChanged;
+            }
             
             // Video settings
             resolutionDropdown.onValueChanged.AddListener(OnResolutionChanged);
@@ -123,8 +126,10 @@ namespace UI.Options.View
 
         private void RemoveListeners()
         {
-            videoTabButton.onClick.RemoveListener(ShowVideoTab);
-            audioTabButton.onClick.RemoveListener(ShowAudioTab);
+            if (tabSystem != null)
+            {
+                tabSystem.OnTabChanged -= OnTabChanged;
+            }
             
             resolutionDropdown.onValueChanged.RemoveListener(OnResolutionChanged);
             windowModeDropdown.onValueChanged.RemoveListener(OnWindowModeChanged);
@@ -146,41 +151,15 @@ namespace UI.Options.View
 
         #region Tab Management
         
-        private void ShowVideoTab()
+        private void OnTabChanged(int tabIndex)
         {
-            AudioManager.Instance.PlayButtonClick();
-            videoPanel.SetActive(true);
-            audioPanel.SetActive(false);
-            
-            // Visual feedback
-            UpdateTabVisuals(true);
-        }
-
-        private void ShowAudioTab()
-        {
-            AudioManager.Instance.PlayButtonClick();
-            videoPanel.SetActive(false);
-            audioPanel.SetActive(true);
-            
-            // Visual feedback
-            UpdateTabVisuals(false);
-        }
-
-        private void UpdateTabVisuals(bool videoSelected)
-        {
-            Image videoImage = videoTabButton.GetComponent<Image>();
-            Image audioImage = audioTabButton.GetComponent<Image>();
-            
-            if (videoSelected)
+            if (AudioManager.Instance != null)
             {
-                videoImage.color = controller.Config.selectedColor;
-                audioImage.color = controller.Config.defaultColor;
+                AudioManager.Instance.PlayButtonClick();
             }
-            else
-            {
-                videoImage.color = controller.Config.defaultColor;
-                audioImage.color = controller.Config.selectedColor;
-            }
+            
+            videoPanel.SetActive(tabIndex == 0);
+            audioPanel.SetActive(tabIndex == 1);
         }
         
         #endregion
@@ -216,6 +195,7 @@ namespace UI.Options.View
             musicVolumeSlider.value = data.musicVolume;
             
             UpdateVolumeTexts();
+            UpdateFPSLimitInteractivity();
         }
         
         #endregion
@@ -267,6 +247,13 @@ namespace UI.Options.View
         private void OnVSyncChanged(bool value)
         {
             controller.PendingData.vSyncEnabled = value;
+            UpdateFPSLimitInteractivity();
+        }
+
+        private void UpdateFPSLimitInteractivity()
+        {
+            // Quand VSync est ON, le FPS Limit est ignore
+            fpsLimitDropdown.interactable = !controller.PendingData.vSyncEnabled;
         }
         
         #endregion
@@ -304,20 +291,29 @@ namespace UI.Options.View
         
         private void OnApplyClicked()
         {
-            AudioManager.Instance.PlayButtonClick();
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayButtonClick();
+            }
             controller.ApplySettings();
         }
 
         private void OnResetClicked()
         {
-            AudioManager.Instance.PlayButtonClick();
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayButtonClick();
+            }
             controller.ResetToDefault();
             LoadCurrentSettings();
         }
 
         private void OnCloseClicked()
         {
-            AudioManager.Instance.PlayButtonClick();
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayButtonClick();
+            }
             controller.CancelChanges();
             
             Core.SceneLoader.Instance.UnloadScene("OptionsMenu");

@@ -22,6 +22,7 @@ namespace UI.MainMenu.View
         [SerializeField] private Button playButton;
         [SerializeField] private Button collectionButton;
         [SerializeField] private Button achievementsButton;
+        [SerializeField] private Button escMenuButton;
         [SerializeField] private Button exitButton;
         
         [Header("Menu Buttons Components")]
@@ -60,6 +61,10 @@ namespace UI.MainMenu.View
             {
                 escapeAction.action.Enable();
                 escapeAction.action.performed += OnEscapePerformed;
+            }
+            else
+            {
+                Debug.LogError("[MainMenuView] EscapeAction is NULL! Assign 'EscapeActionReference' in Inspector!");
             }
         }
 
@@ -109,6 +114,11 @@ namespace UI.MainMenu.View
                 achievementsButton.onClick.AddListener(OnAchievementsClicked);
             }
             
+            if (escMenuButton != null)
+            {
+                escMenuButton.onClick.AddListener(OnEscMenuClicked);
+            }
+            
             if (exitButton != null)
             {
                 exitButton.onClick.AddListener(OnExitClicked);
@@ -130,6 +140,11 @@ namespace UI.MainMenu.View
             if (achievementsButton != null)
             {
                 achievementsButton.onClick.RemoveListener(OnAchievementsClicked);
+            }
+            
+            if (escMenuButton != null)
+            {
+                escMenuButton.onClick.RemoveListener(OnEscMenuClicked);
             }
             
             if (exitButton != null)
@@ -189,6 +204,11 @@ namespace UI.MainMenu.View
         {
             achievementsMenuButton?.PlayClickSound();
             model.RequestAchievements();
+        }
+
+        private void OnEscMenuClicked()
+        {
+            model.RequestOptions();
         }
 
         private void OnExitClicked()

@@ -43,12 +43,29 @@ namespace UI.Options
         
         #endregion
 
-        #region UI Colors
+        #region UI Colors - Violet Pastel
         
-        [Header("Couleurs UI")]
+        [Header("Couleurs UI - Violet Pastel")]
+        public Color violetPastel = new Color(0.72f, 0.58f, 0.96f, 1f);
+        public Color violetPastelHover = new Color(0.82f, 0.68f, 1f, 1f);
+        public Color backgroundColor = new Color(0.15f, 0.15f, 0.15f, 0.95f);
+        public Color panelColor = new Color(0.2f, 0.2f, 0.2f, 1f);
+        public Color textColor = Color.white;
+        public Color textSecondaryColor = new Color(0.7f, 0.7f, 0.7f, 1f);
+        
+        [Header("Tab Colors")]
         public Color defaultColor = new Color(1f, 1f, 1f, 0.3f);
-        public Color hoverColor = new Color(0.6f, 0.2f, 0.8f, 1f); // Violet
-        public Color selectedColor = new Color(0.6f, 0.2f, 0.8f, 1f);
+        public Color selectedColor = new Color(0.72f, 0.58f, 0.96f, 1f);
+        
+        #endregion
+
+        #region Spacing
+        
+        [Header("Spacing & Layout")]
+        public float rowSpacing = 25f;
+        public float labelWidth = 250f;
+        public float controlWidth = 500f;
+        public float padding = 30f;
         
         #endregion
 

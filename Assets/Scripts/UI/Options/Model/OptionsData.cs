@@ -41,6 +41,7 @@ namespace UI.Options.Model
         private const string MASTER_VOLUME = PREFIX + "MasterVolume";
         private const string SFX_VOLUME = PREFIX + "SFXVolume";
         private const string MUSIC_VOLUME = PREFIX + "MusicVolume";
+        private const string FIRST_LAUNCH = PREFIX + "FirstLaunch";
         
         #endregion
 
@@ -58,13 +59,29 @@ namespace UI.Options.Model
             PlayerPrefs.SetFloat(MASTER_VOLUME, masterVolume);
             PlayerPrefs.SetFloat(SFX_VOLUME, sfxVolume);
             PlayerPrefs.SetFloat(MUSIC_VOLUME, musicVolume);
+            PlayerPrefs.SetInt(FIRST_LAUNCH, 0); // Not first launch anymore
             PlayerPrefs.Save();
         }
 
         public void Load()
         {
-            resolutionWidth = PlayerPrefs.GetInt(RESOLUTION_WIDTH, 1920);
-            resolutionHeight = PlayerPrefs.GetInt(RESOLUTION_HEIGHT, 1080);
+            // Check if first launch
+            bool isFirstLaunch = PlayerPrefs.GetInt(FIRST_LAUNCH, 1) == 1;
+            
+            if (isFirstLaunch)
+            {
+                // Detect native resolution on first launch
+                DetectNativeResolution();
+                resolutionWidth = PlayerPrefs.GetInt(RESOLUTION_WIDTH, resolutionWidth);
+                resolutionHeight = PlayerPrefs.GetInt(RESOLUTION_HEIGHT, resolutionHeight);
+            }
+            else
+            {
+                // Load saved settings
+                resolutionWidth = PlayerPrefs.GetInt(RESOLUTION_WIDTH, 1920);
+                resolutionHeight = PlayerPrefs.GetInt(RESOLUTION_HEIGHT, 1080);
+            }
+            
             windowMode = (FullScreenMode)PlayerPrefs.GetInt(WINDOW_MODE, (int)FullScreenMode.FullScreenWindow);
             qualityLevel = PlayerPrefs.GetInt(QUALITY_LEVEL, 2);
             vSyncEnabled = PlayerPrefs.GetInt(VSYNC, 1) == 1;
@@ -77,8 +94,11 @@ namespace UI.Options.Model
 
         public void ResetToDefault()
         {
-            resolutionWidth = 1920;
-            resolutionHeight = 1080;
+            // Detect native resolution for reset
+            DetectNativeResolution();
+            
+            resolutionWidth = PlayerPrefs.GetInt(RESOLUTION_WIDTH, 1920);
+            resolutionHeight = PlayerPrefs.GetInt(RESOLUTION_HEIGHT, 1080);
             windowMode = FullScreenMode.FullScreenWindow;
             qualityLevel = 2; // High
             vSyncEnabled = true;
@@ -87,6 +107,23 @@ namespace UI.Options.Model
             masterVolume = 0.75f;
             sfxVolume = 1.0f;
             musicVolume = 0.1f;
+        }
+        
+        #endregion
+
+        #region Native Resolution Detection
+        
+        private void DetectNativeResolution()
+        {
+            // Get current screen resolution
+            Resolution currentResolution = Screen.currentResolution;
+            
+            resolutionWidth = currentResolution.width;
+            resolutionHeight = currentResolution.height;
+            
+            // Save detected resolution for future use
+            PlayerPrefs.SetInt(RESOLUTION_WIDTH, resolutionWidth);
+            PlayerPrefs.SetInt(RESOLUTION_HEIGHT, resolutionHeight);
         }
         
         #endregion
