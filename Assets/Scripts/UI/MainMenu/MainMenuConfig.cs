@@ -36,7 +36,7 @@ namespace UI.MainMenu
         [Header("Scene Navigation")]
         [SerializeField] private string combatSceneName = "Combat";
         [SerializeField] private string collectionSceneName = "Collection";
-        [SerializeField] private string achievementsSceneName = "Achievements";
+        [SerializeField] private string achievementsSceneName = "AchievementsMenu";
         [SerializeField] private string optionsSceneName = "OptionsMenu";
     
         #endregion
