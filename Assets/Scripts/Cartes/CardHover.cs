@@ -1,62 +1,63 @@
-using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
-public class CardHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+namespace Cartes
 {
-    [SerializeField] private float hoverOffsetY = 0.2f;
-    [SerializeField] private float moveSpeed = 10f;
-
-    Vector3 basePos;
-    Vector3 targetPos;
-
-    bool _isDragged;
-
-    void Awake()
+    public class CardHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        basePos = transform.localPosition;
-        targetPos = basePos;
-        _isDragged = false;
-        CardDrag.IsDragged += IsDragged;
-    }
+        [SerializeField] private float hoverOffsetY = 0.2f;
+        [SerializeField] private float moveSpeed = 10f;
 
-    private void OnDestroy()
-    {
-        CardDrag.IsDragged -= IsDragged;
-    }
+        Vector3 basePos;
+        Vector3 targetPos;
 
-    private void IsDragged(bool value)
-    {
-        _isDragged = value;
-    }
+        bool _isDragged;
 
-    void Update()
-    {
-        int _bugOffset = 50;
+        void Awake()
+        {
+            basePos = transform.localPosition;
+            targetPos = basePos;
+            _isDragged = false;
+            CardDrag.IsDragged += IsDragged;
+        }
 
-        if (_isDragged) return;
+        private void OnDestroy()
+        {
+            CardDrag.IsDragged -= IsDragged;
+        }
+
+        private void IsDragged(bool value)
+        {
+            _isDragged = value;
+        }
+
+        void Update()
+        {
+            int _bugOffset = 50;
+
+            if (_isDragged) return;
         
-        Vector3 newPosition = transform.localPosition;
-        newPosition.y = Mathf.Lerp(
-            transform.localPosition.y,
-            targetPos.y + _bugOffset,
-            moveSpeed * Time.deltaTime
-        );
-        transform.localPosition = newPosition;
+            Vector3 newPosition = transform.localPosition;
+            newPosition.y = Mathf.Lerp(
+                transform.localPosition.y,
+                targetPos.y + _bugOffset,
+                moveSpeed * Time.deltaTime
+            );
+            transform.localPosition = newPosition;
+
+        }
+
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            targetPos = basePos + new Vector3(0f, hoverOffsetY, 0f);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            targetPos = basePos;
+        }
+
 
     }
-
-
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        targetPos = basePos + new Vector3(0f, hoverOffsetY, 0f);
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        targetPos = basePos;
-    }
-
-
 }
