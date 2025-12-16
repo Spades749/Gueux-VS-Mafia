@@ -9,7 +9,7 @@ using TMPro;
 namespace UI.Achievements.View
 {
     /// <summary>
-    /// Vue du menu Succes
+    /// Vue du menu Succes avec ScrollView horizontal
     /// </summary>
     public class AchievementsMenuView : MonoBehaviour
     {
@@ -23,8 +23,8 @@ namespace UI.Achievements.View
         [SerializeField] private AchievementCard[] achievementCards;
         [SerializeField] private TMP_Text progressText;
         [SerializeField] private Image progressFillImage;
-        [SerializeField] private Scrollbar horizontalScrollbar;
         [SerializeField] private Button closeButton;
+        [SerializeField] private Scrollbar horizontalScrollbar;
         
         [Header("Input")]
         [SerializeField] private InputActionReference escapeAction;
@@ -42,7 +42,7 @@ namespace UI.Achievements.View
 
         private void OnEnable()
         {
-            if (escapeAction != null)
+            if (escapeAction != null && escapeAction.action != null)
             {
                 escapeAction.action.Enable();
                 escapeAction.action.performed += OnEscapePerformed;
@@ -57,7 +57,7 @@ namespace UI.Achievements.View
 
         private void OnDisable()
         {
-            if (escapeAction != null)
+            if (escapeAction != null && escapeAction.action != null)
             {
                 escapeAction.action.performed -= OnEscapePerformed;
                 escapeAction.action.Disable();
@@ -82,33 +82,30 @@ namespace UI.Achievements.View
 
         #region Initialization
         
+        /// <summary>
+        /// Initialise la vue
+        /// </summary>
         private void InitializeView()
         {
             if (controller == null || controller.Model == null)
             {
-                Debug.LogError("[AchievementsMenuView] Controller or Model is NULL!");
+                Debug.LogError("[AchievementsMenuView] Controller ou Model NULL");
                 return;
             }
             
-            Debug.Log($"[AchievementsMenuView] Initializing with {controller.Model.Achievements.Count} achievements");
-            
-            // Initialize all cards
+            // Initialiser les cartes
             for (int i = 0; i < achievementCards.Length && i < controller.Model.Achievements.Count; i++)
             {
                 if (achievementCards[i] != null)
                 {
                     achievementCards[i].Initialize(controller.Model.Achievements[i], controller.Config);
-                    Debug.Log($"[AchievementsMenuView] Card {i} initialized: {controller.Model.Achievements[i].title}");
-                }
-                else
-                {
-                    Debug.LogError($"[AchievementsMenuView] Card {i} is NULL!");
                 }
             }
-            
-            Debug.Log("[AchievementsMenuView] All cards initialized");
         }
 
+        /// <summary>
+        /// Configure les listeners UI
+        /// </summary>
         private void SetupListeners()
         {
             if (closeButton != null)
@@ -121,6 +118,9 @@ namespace UI.Achievements.View
 
         #region Progress Bar
         
+        /// <summary>
+        /// Met a jour la barre de progression
+        /// </summary>
         private void UpdateProgressBar()
         {
             if (controller == null || controller.Model == null) return;
@@ -129,13 +129,11 @@ namespace UI.Achievements.View
             int total = controller.Model.GetTotalCount();
             float percentage = controller.Model.GetProgressPercentage();
             
-            // Update text
             if (progressText != null)
             {
                 progressText.text = $"{unlocked} / {total} succès débloqués";
             }
             
-            // Update fill
             if (progressFillImage != null)
             {
                 progressFillImage.fillAmount = percentage;
@@ -146,14 +144,20 @@ namespace UI.Achievements.View
 
         #region Event Callbacks
         
+        /// <summary>
+        /// Callback quand la progression change
+        /// </summary>
         private void OnProgressChanged(int unlocked, int total)
         {
             UpdateProgressBar();
         }
 
+        /// <summary>
+        /// Callback quand un succes est debloque
+        /// </summary>
         private void OnAchievementUnlocked(UI.Achievements.Model.AchievementData achievement)
         {
-            // Refresh all cards to update visuals
+            // Refresh toutes les cartes
             foreach (var card in achievementCards)
             {
                 if (card != null)
@@ -162,13 +166,16 @@ namespace UI.Achievements.View
                 }
             }
             
-            // Play sound
+            // Son
             if (AudioManager.Instance != null)
             {
                 AudioManager.Instance.PlayButtonClick();
             }
         }
 
+        /// <summary>
+        /// Callback du bouton Retour
+        /// </summary>
         private void OnCloseClicked()
         {
             if (AudioManager.Instance != null)
@@ -179,6 +186,9 @@ namespace UI.Achievements.View
             CloseMenu();
         }
 
+        /// <summary>
+        /// Callback de la touche Echap
+        /// </summary>
         private void OnEscapePerformed(InputAction.CallbackContext context)
         {
             CloseMenu();
@@ -188,44 +198,14 @@ namespace UI.Achievements.View
 
         #region Close Menu
         
+        /// <summary>
+        /// Ferme le menu
+        /// </summary>
         private void CloseMenu()
         {
-            Core.SceneLoader.Instance.UnloadScene("AchievementsMenu");
-        }
-        
-        #endregion
-
-        #region Debug
-        
-        [ContextMenu("Unlock Random Achievement")]
-        private void DebugUnlockRandom()
-        {
-            if (controller == null || controller.Model == null) return;
-            
-            var achievements = controller.Model.Achievements;
-            foreach (var achievement in achievements)
+            if (Core.SceneLoader.Instance != null)
             {
-                if (!achievement.isUnlocked)
-                {
-                    controller.UnlockAchievement(achievement.id);
-                    break;
-                }
-            }
-        }
-
-        [ContextMenu("Reset All Achievements")]
-        private void DebugResetAll()
-        {
-            if (controller == null) return;
-            controller.ResetAllAchievements();
-            
-            // Refresh all cards
-            foreach (var card in achievementCards)
-            {
-                if (card != null)
-                {
-                    card.Refresh();
-                }
+                Core.SceneLoader.Instance.UnloadScene("AchievementsMenu");
             }
         }
         

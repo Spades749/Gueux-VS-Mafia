@@ -12,6 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a94851a44a7b6e4dbc6651ad8319c8f, type: 3}
   m_Name: OptionsConfig
   m_EditorClassIdentifier: 
+  violetPastel: {r: 0.72156864, g: 0.5803922, b: 0.9607843, a: 1}
+  violetPastelHover: {r: 0.82, g: 0.68, b: 1, a: 1}
+  backgroundColor: {r: 0.15, g: 0.15, b: 0.15, a: 0.95}
+  panelColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  textSecondaryColor: {r: 0.7, g: 0.7, b: 0.7, a: 1}
   defaultColor: {r: 1, g: 1, b: 1, a: 0.3}
-  hoverColor: {r: 0.6, g: 0.2, b: 0.8, a: 1}
   selectedColor: {r: 0.6, g: 0.2, b: 0.8, a: 1}
+  rowSpacing: 25
+  labelWidth: 250
+  controlWidth: 500
+  padding: 30

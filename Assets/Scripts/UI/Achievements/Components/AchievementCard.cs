@@ -8,7 +8,7 @@ using TMPro;
 namespace UI.Achievements.Components
 {
     /// <summary>
-    /// Component pour une carte de succes avec animation hover et effet grayscale
+    /// Component pour une carte de succes avec masque circulaire et overlay noir
     /// </summary>
     public class AchievementCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
@@ -17,6 +17,7 @@ namespace UI.Achievements.Components
         [Header("UI References")]
         [SerializeField] private Image cardBackground;
         [SerializeField] private Image iconImage;
+        [SerializeField] private Image lockOverlay;
         [SerializeField] private Image lockIcon;
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private TMP_Text descriptionText;
@@ -31,7 +32,6 @@ namespace UI.Achievements.Components
         private AchievementData achievementData;
         private Coroutine hoverCoroutine;
         private Vector3 originalScale;
-        private Material grayscaleMaterial;
         
         #endregion
 
@@ -40,40 +40,34 @@ namespace UI.Achievements.Components
         private void Awake()
         {
             originalScale = transform.localScale;
-            CreateGrayscaleMaterial();
         }
         
         #endregion
 
         #region Initialization
         
+        /// <summary>
+        /// Initialise la carte avec les donnees de succes
+        /// </summary>
         public void Initialize(AchievementData data, AchievementsConfig config)
         {
             this.achievementData = data;
             this.config = config;
             
-            Debug.Log($"[AchievementCard] Initializing: {data.title}, Unlocked: {data.isUnlocked}");
-            
             UpdateDisplay();
-        }
-
-        private void CreateGrayscaleMaterial()
-        {
-            // Material avec shader Grayscale pour les succès verrouillés
-            grayscaleMaterial = new Material(Shader.Find("UI/Default"));
-            
-            // On va appliquer le grayscale via le code dans UpdateDisplay
         }
         
         #endregion
 
         #region Display
         
+        /// <summary>
+        /// Met a jour l'affichage de la carte
+        /// </summary>
         private void UpdateDisplay()
         {
             if (achievementData == null || config == null)
             {
-                Debug.LogWarning("[AchievementCard] Data or config is NULL");
                 return;
             }
             
@@ -91,43 +85,27 @@ namespace UI.Achievements.Components
                 descriptionText.color = achievementData.isUnlocked ? config.textColor : config.textLockedColor;
             }
             
-            // Icon
+            // Icon - assigner le sprite s'il existe
             if (iconImage != null)
             {
-                // Assigner le sprite si disponible
                 if (achievementData.icon != null)
                 {
                     iconImage.sprite = achievementData.icon;
-                }
-                else
-                {
-                    Debug.LogWarning($"[AchievementCard] No icon assigned for: {achievementData.title}");
-                }
-                
-                // Appliquer grayscale si verrouillé
-                if (achievementData.isUnlocked)
-                {
-                    iconImage.material = null; // Material par défaut
                     iconImage.color = Color.white;
                 }
                 else
                 {
-                    // Grayscale via Color
-                    iconImage.color = new Color(0.5f, 0.5f, 0.5f, 1f);
+                    // Cercle rouge par defaut si pas de sprite
+                    iconImage.sprite = null;
+                    iconImage.color = new Color(0.9f, 0.3f, 0.2f, 1f);
                 }
-                
-                // S'assurer que l'image est visible
-                iconImage.enabled = true;
             }
             
-            // Lock icon
-            if (lockIcon != null)
+            // Overlay noir + cadenas pour les verrouillee
+            if (lockOverlay != null)
             {
-                lockIcon.gameObject.SetActive(!achievementData.isUnlocked);
+                lockOverlay.gameObject.SetActive(!achievementData.isUnlocked);
             }
-            
-            // S'assurer que la carte elle-même est visible
-            gameObject.SetActive(true);
         }
         
         #endregion
@@ -136,6 +114,8 @@ namespace UI.Achievements.Components
         
         public void OnPointerEnter(PointerEventData eventData)
         {
+            if (config == null) return;
+            
             if (hoverCoroutine != null)
             {
                 StopCoroutine(hoverCoroutine);
@@ -143,7 +123,6 @@ namespace UI.Achievements.Components
             
             hoverCoroutine = StartCoroutine(AnimateScale(config.hoverScale));
             
-            // Highlight background
             if (cardBackground != null)
             {
                 cardBackground.color = Color.Lerp(config.cardBackgroundColor, config.violetPastel, 0.1f);
@@ -152,6 +131,8 @@ namespace UI.Achievements.Components
 
         public void OnPointerExit(PointerEventData eventData)
         {
+            if (config == null) return;
+            
             if (hoverCoroutine != null)
             {
                 StopCoroutine(hoverCoroutine);
@@ -159,7 +140,6 @@ namespace UI.Achievements.Components
             
             hoverCoroutine = StartCoroutine(AnimateScale(1f));
             
-            // Reset background
             if (cardBackground != null)
             {
                 cardBackground.color = config.cardBackgroundColor;
@@ -170,8 +150,13 @@ namespace UI.Achievements.Components
 
         #region Animation
         
+        /// <summary>
+        /// Anime le scale de la carte
+        /// </summary>
         private IEnumerator AnimateScale(float targetScale)
         {
+            if (config == null) yield break;
+            
             Vector3 startScale = transform.localScale;
             Vector3 endScale = originalScale * targetScale;
             
@@ -194,6 +179,9 @@ namespace UI.Achievements.Components
 
         #region Public Methods
         
+        /// <summary>
+        /// Rafraichit l'affichage de la carte
+        /// </summary>
         public void Refresh()
         {
             UpdateDisplay();

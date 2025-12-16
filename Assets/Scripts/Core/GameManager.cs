@@ -18,7 +18,7 @@ namespace Core
             {
                 if (instance == null)
                 {
-                    instance = FindObjectOfType<GameManager>();
+                    instance = FindAnyObjectByType<GameManager>();
                     
                     if (instance == null)
                     {
