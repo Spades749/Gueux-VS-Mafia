@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1eb94750864029c479c5badb86a7fdb0, type: 3}
   m_Name: AudioConfig
   m_EditorClassIdentifier: 
-  buttonHoverSound: {fileID: 0}
-  buttonClickSound: {fileID: 0}
+  buttonHoverSound: {fileID: 8300000, guid: 49a5cefe3c485df48a1c544cb9864e7a, type: 3}
+  buttonClickSound: {fileID: 8300000, guid: 64e4369b2a86e114a938ffded9b2ff53, type: 3}
