@@ -15,4 +15,4 @@ MonoBehaviour:
   _cardName: Mage Blanc
   _attackName: Illumination
   _damage: 0
-  _unlocked: 0
+  _unlocked: 1

@@ -4,7 +4,58 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e7f4e2d4-5d8c-4298-ab7e-07df85d39c9d" name="Changes" comment="" />
+    <list default="true" id="e7f4e2d4-5d8c-4298-ab7e-07df85d39c9d" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Editor/CardCollectionWizard.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Editor/CardCollectionWizard.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/CardCollectionConfig.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/CardCollectionConfig.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Components.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Components/CollectionCard.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Components/CollectionCard.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Controller.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Controller/CardCollectionController.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Controller/CardCollectionController.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Model.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Model/CardCollectionModel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Model/CardCollectionModel.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/View.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/View/CardCollectionView.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/View/CardCollectionView.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.lyo-3g-gamegear-s1p7-10/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.lyo-3g-gamegear-s1p7-10/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainMenu.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainMenu.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/ScriptableObjects/Configs/MainMenuConfig.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/ScriptableObjects/Configs/MainMenuConfig.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Barbefausse.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Barbefausse.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Ben le singe codeur.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Ben le singe codeur.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Dédédégradation.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Dédédégradation.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Fathi le Magnifique.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Fathi le Magnifique.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Foraystier capuché.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Foraystier capuché.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Furek the honored one.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Furek the honored one.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/GrosNez.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/GrosNez.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Le Maitre Canidé.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Le Maitre Canidé.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Le perturbateur.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Le perturbateur.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Mage Blanc.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Mage Blanc.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Master of puppets.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Master of puppets.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/MePetPasLesKouy.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/MePetPasLesKouy.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Mewing chad.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Mewing chad.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Noa le politicien.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Noa le politicien.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Piffman.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Piffman.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/PilositéMax.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/PilositéMax.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Rataaaaaaaaaaaaaa.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Rataaaaaaaaaaaaaa.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Sir Mangmwalpaf.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Sir Mangmwalpaf.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Skibidi.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Skibidi.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Zob le Gob.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Cartes/Zob le Gob.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/SO_Card.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/SO_Card.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/Controller/MainMenuController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/Controller/MainMenuController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/MainMenuConfig.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/MainMenuConfig.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/La tete des gens/Barbefausse.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/La tete des gens/Barbefausse.webp.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/La tete des gens/Le Maitre Canidé.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/La tete des gens/Le Maitre Canidé.png.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -26,6 +77,9 @@
   &quot;associatedIndex&quot;: 4
 }</component>
   <component name="ProjectId" id="36qiytjrIGgvrI9JeomkMV45a8M" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -47,7 +101,7 @@
 }</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="F:\Dev\Unity\Unity Versions\6000.1.17f1\Editor\Unity.exe" />
+      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\6000.1.17f1\Editor\Unity.exe" />
       <option name="PROGRAM_PARAMETERS" value="-projectPath F:\Dev\Projets\Github\lyo-3g-gamegear-s1p7-10 -debugCodeOptimization" />
       <option name="WORKING_DIRECTORY" value="F:\Dev\Projets\Github\lyo-3g-gamegear-s1p7-10" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -55,11 +109,10 @@
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
       <option name="PTY_MODE" value="Auto" />
-      <option name="MIXED_MODE_DEBUG" value="0" />
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="F:\Dev\Unity\Unity Versions\6000.1.17f1\Editor\Unity.exe" />
+      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\6000.1.17f1\Editor\Unity.exe" />
       <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath F:\Dev\Projets\Github\lyo-3g-gamegear-s1p7-10 -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
       <option name="WORKING_DIRECTORY" value="F:\Dev\Projets\Github\lyo-3g-gamegear-s1p7-10" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -67,7 +120,6 @@
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
       <option name="PTY_MODE" value="Auto" />
-      <option name="MIXED_MODE_DEBUG" value="0" />
       <method v="2" />
     </configuration>
     <configuration name="Attach to Unity Editor &amp; Play" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="UNITY_ATTACH_AND_PLAY" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost">
@@ -112,6 +164,7 @@
       <workItem from="1765740761410" duration="11242000" />
       <workItem from="1765767463216" duration="274000" />
       <workItem from="1765776008258" duration="4465000" />
+      <workItem from="1765956075315" duration="6009000" />
     </task>
     <servers />
   </component>

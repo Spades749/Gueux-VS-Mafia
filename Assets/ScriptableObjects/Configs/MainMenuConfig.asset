@@ -26,7 +26,7 @@ MonoBehaviour:
   borderFadeDuration: 0.15
   borderGlowSize: 10
   combatSceneName: Combat
-  collectionSceneName: Collection
+  collectionSceneName: CardCollectionMenu
   achievementsSceneName: AchievementsMenu
   optionsSceneName: OptionsMenu
   backgroundVideoPath: Videos/Background.mp4

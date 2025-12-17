@@ -15,4 +15,4 @@ MonoBehaviour:
   _cardName: Master of puppets
   _attackName: Nothing else matters
   _damage: 0
-  _unlocked: 0
+  _unlocked: 1

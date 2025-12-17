@@ -15,6 +15,7 @@ namespace UI.MainMenu.Controller
         private readonly MainMenuConfig config;
         private bool isOptionsMenuOpen = false;
         private bool isAchievementsMenuOpen = false;
+        private bool iSCollectionMenuOpen = false;
         
         #endregion
 
@@ -62,8 +63,22 @@ namespace UI.MainMenu.Controller
 
         private void HandleCollectionRequested()
         {
-            Debug.Log("Collection menu not yet implemented");
-            // SceneLoader.Instance.LoadScene(config.CollectionSceneName);
+            if (SceneLoader.Instance == null)
+            {
+                return;
+            }
+            
+            // Toggle Options Menu (additive)
+            if (iSCollectionMenuOpen)
+            {
+                SceneLoader.Instance.UnloadScene(config.CollectionSceneName);
+                iSCollectionMenuOpen = false;
+            }
+            else
+            {
+                SceneLoader.Instance.LoadSceneAdditive(config.CollectionSceneName);
+                iSCollectionMenuOpen = true;
+            }
         }
 
         private void HandleAchievementsRequested()

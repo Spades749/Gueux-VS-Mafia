@@ -15,4 +15,4 @@ MonoBehaviour:
   _cardName: MePetPasLesKouy
   _attackName: ToucheMoiEtJtencule
   _damage: 0
-  _unlocked: 0
+  _unlocked: 1

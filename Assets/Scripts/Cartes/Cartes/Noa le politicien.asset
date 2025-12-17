@@ -15,4 +15,4 @@ MonoBehaviour:
   _cardName: Noa le politicien
   _attackName: Ben voyons!
   _damage: 0
-  _unlocked: 0
+  _unlocked: 1

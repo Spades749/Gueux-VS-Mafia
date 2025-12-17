@@ -15,4 +15,4 @@ MonoBehaviour:
   _cardName: Fathi le Magnifique
   _attackName: 'Giga-Paff  '
   _damage: 0
-  _unlocked: 0
+  _unlocked: 1
