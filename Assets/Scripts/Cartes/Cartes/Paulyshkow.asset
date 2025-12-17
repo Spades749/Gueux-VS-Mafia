@@ -10,10 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 039421d18b923584ca28872d7c1fec6e, type: 3}
-  m_Name: Ledog
+  m_Name: Paulyshkow
   m_EditorClassIdentifier: 
-  _cardName: Ledog
-  _attackName: Spas 12
-  _damage: 0
+  _cardName: Paulyshkow
+  _attackName: "5g de coca\xEFne"
+  _damage: 2147483647
   _unlocked: 1
-  _description: 
+  _description: "Fusion de Polish et de Cow, l'acide sulfurique et le calcium ont
+    fusionn\xE9 pour former de la coca\xEFne. Leur forme final fait tellement de
+    d\xE9g\xE2ts mentaux qu'ils en one shot n'importe quel adversaire."

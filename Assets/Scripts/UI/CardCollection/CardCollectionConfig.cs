@@ -38,12 +38,12 @@ namespace UI.CardCollection
 
         #region Layout
         
-        [Header("Layout - Plus grosses cartes pour 2 rangees")]
+        [Header("Layout - Cartes encore plus grosses")]
         [SerializeField] private int cardsPerRow = 7;
-        [SerializeField] private float cardWidth = 220f;
-        [SerializeField] private float cardHeight = 300f;
-        [SerializeField] private float horizontalSpacing = 20f;
-        [SerializeField] private float verticalSpacing = 20f;
+        [SerializeField] private float cardWidth = 180f;
+        [SerializeField] private float cardHeight = 260f;
+        [SerializeField] private float horizontalSpacing = 15f;
+        [SerializeField] private float verticalSpacing = 15f;
         
         public int CardsPerRow => cardsPerRow;
         public float CardWidth => cardWidth;
@@ -56,7 +56,7 @@ namespace UI.CardCollection
         #region Hover Animation
         
         [Header("Hover Animation")]
-        [SerializeField] private float hoverScale = 1.05f;
+        [SerializeField] private float hoverScale = 1.08f;
         [SerializeField] private float hoverDuration = 0.2f;
         [SerializeField] private Color glowColor = new Color(0.72f, 0.58f, 0.96f, 1f);
         [SerializeField] private Vector2 glowDistance = new Vector2(0f, 0f);

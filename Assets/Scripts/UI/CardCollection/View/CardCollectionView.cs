@@ -4,7 +4,6 @@ using UI.CardCollection.Controller;
 using UI.CardCollection.Model;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.U2D;
 using UnityEngine.InputSystem;
 using TMPro;
 
@@ -19,9 +18,6 @@ namespace UI.CardCollection.View
         
         [Header("Controller")]
         [SerializeField] private CardCollectionController controller;
-        
-        [Header("Sprite Atlas")]
-        [SerializeField] private SpriteAtlas atlasSprites;
         
         [Header("UI References")]
         [SerializeField] private Transform cardsContainer;
@@ -43,7 +39,7 @@ namespace UI.CardCollection.View
         
         [Header("Card Detail Panel")]
         [SerializeField] private GameObject cardDetailPanel;
-        [SerializeField] private GameObject cardPrefabInstance;
+        [SerializeField] private CardController cardDetailController;
         [SerializeField] private TMP_Text detailDescription;
         [SerializeField] private Button closeDetailButton;
         
@@ -80,11 +76,11 @@ namespace UI.CardCollection.View
             {
                 controller.Model.OnCollectionChanged += OnCollectionChanged;
                 controller.Model.OnProgressChanged += OnProgressChanged;
-                Debug.Log("[CardCollectionView] Events connectes");
+                Debug.Log("[CardCollectionView] Events connectes au Model");
             }
             else
             {
-                Debug.LogError("[CardCollectionView] Controller ou Model NULL dans OnEnable");
+                Debug.LogError("[CardCollectionView] Controller ou Model NULL dans OnEnable !");
             }
             
             CollectionCard.OnCardClicked += OnCardClicked;
@@ -127,54 +123,67 @@ namespace UI.CardCollection.View
             {
                 closeButton.onClick.AddListener(OnCloseClicked);
             }
-            else
-            {
-                Debug.LogWarning("[CardCollectionView] closeButton NULL");
-            }
             
+            // FILTRES
             if (filterAllButton != null)
             {
-                filterAllButton.onClick.AddListener(() => OnFilterClicked(CardCollectionModel.FilterType.All));
-                Debug.Log("[CardCollectionView] filterAllButton connecte");
+                filterAllButton.onClick.AddListener(() => {
+                    Debug.Log("[CardCollectionView] BOUTON FILTRE ALL CLIQUE");
+                    OnFilterClicked(CardCollectionModel.FilterType.All);
+                });
             }
             else
             {
-                Debug.LogWarning("[CardCollectionView] filterAllButton NULL");
+                Debug.LogError("[CardCollectionView] filterAllButton NULL !");
             }
             
             if (filterUnlockedButton != null)
             {
-                filterUnlockedButton.onClick.AddListener(() => OnFilterClicked(CardCollectionModel.FilterType.Unlocked));
-                Debug.Log("[CardCollectionView] filterUnlockedButton connecte");
+                filterUnlockedButton.onClick.AddListener(() => {
+                    Debug.Log("[CardCollectionView] BOUTON FILTRE UNLOCKED CLIQUE");
+                    OnFilterClicked(CardCollectionModel.FilterType.Unlocked);
+                });
             }
             else
             {
-                Debug.LogWarning("[CardCollectionView] filterUnlockedButton NULL");
+                Debug.LogError("[CardCollectionView] filterUnlockedButton NULL !");
             }
             
             if (filterLockedButton != null)
             {
-                filterLockedButton.onClick.AddListener(() => OnFilterClicked(CardCollectionModel.FilterType.Locked));
-                Debug.Log("[CardCollectionView] filterLockedButton connecte");
+                filterLockedButton.onClick.AddListener(() => {
+                    Debug.Log("[CardCollectionView] BOUTON FILTRE LOCKED CLIQUE");
+                    OnFilterClicked(CardCollectionModel.FilterType.Locked);
+                });
             }
             else
             {
-                Debug.LogWarning("[CardCollectionView] filterLockedButton NULL");
+                Debug.LogError("[CardCollectionView] filterLockedButton NULL !");
             }
             
+            // TRI
             if (sortNameButton != null)
             {
-                sortNameButton.onClick.AddListener(() => OnSortClicked(CardCollectionModel.SortType.Name));
+                sortNameButton.onClick.AddListener(() => {
+                    Debug.Log("[CardCollectionView] BOUTON TRI NAME CLIQUE");
+                    OnSortClicked(CardCollectionModel.SortType.Name);
+                });
             }
             
             if (sortDamageButton != null)
             {
-                sortDamageButton.onClick.AddListener(() => OnSortClicked(CardCollectionModel.SortType.Damage));
+                sortDamageButton.onClick.AddListener(() => {
+                    Debug.Log("[CardCollectionView] BOUTON TRI DAMAGE CLIQUE");
+                    OnSortClicked(CardCollectionModel.SortType.Damage);
+                });
             }
             
             if (sortUnlockButton != null)
             {
-                sortUnlockButton.onClick.AddListener(() => OnSortClicked(CardCollectionModel.SortType.Unlock));
+                sortUnlockButton.onClick.AddListener(() => {
+                    Debug.Log("[CardCollectionView] BOUTON TRI UNLOCK CLIQUE");
+                    OnSortClicked(CardCollectionModel.SortType.Unlock);
+                });
             }
             
             if (closeDetailButton != null)
@@ -190,7 +199,7 @@ namespace UI.CardCollection.View
         {
             if (closeButton != null)
             {
-                closeButton.onClick.RemoveListener(OnCloseClicked);
+                closeButton.onClick.RemoveAllListeners();
             }
             
             if (filterAllButton != null)
@@ -225,7 +234,7 @@ namespace UI.CardCollection.View
             
             if (closeDetailButton != null)
             {
-                closeDetailButton.onClick.RemoveListener(CloseCardDetail);
+                closeDetailButton.onClick.RemoveAllListeners();
             }
         }
         
@@ -240,9 +249,15 @@ namespace UI.CardCollection.View
         {
             Debug.Log("[CardCollectionView] RefreshCollection START");
             
-            if (controller == null || controller.Model == null)
+            if (controller == null)
             {
-                Debug.LogError("[CardCollectionView] Controller ou Model NULL");
+                Debug.LogError("[CardCollectionView] Controller NULL !");
+                return;
+            }
+            
+            if (controller.Model == null)
+            {
+                Debug.LogError("[CardCollectionView] Model NULL !");
                 return;
             }
             
@@ -253,15 +268,24 @@ namespace UI.CardCollection.View
             List<CardData> cards = controller.Model.GetFilteredCards();
             Debug.Log($"[CardCollectionView] Cartes filtrees: {cards.Count}");
             
+            if (cardPrefab == null)
+            {
+                Debug.LogError("[CardCollectionView] cardPrefab NULL !");
+                return;
+            }
+            
+            if (cardsContainer == null)
+            {
+                Debug.LogError("[CardCollectionView] cardsContainer NULL !");
+                return;
+            }
+            
             // Instancier les cartes
             foreach (CardData cardData in cards)
             {
-                if (cardPrefab != null && cardsContainer != null)
-                {
-                    CollectionCard card = Instantiate(cardPrefab, cardsContainer);
-                    card.Initialize(cardData, controller.Config, atlasSprites);
-                    instantiatedCards.Add(card);
-                }
+                CollectionCard card = Instantiate(cardPrefab, cardsContainer);
+                card.Initialize(cardData, controller.Config);
+                instantiatedCards.Add(card);
             }
             
             Debug.Log($"[CardCollectionView] {instantiatedCards.Count} cartes instanciees");
@@ -308,7 +332,7 @@ namespace UI.CardCollection.View
                 progressFillImage.fillAmount = percentage;
             }
             
-            Debug.Log($"[CardCollectionView] Progress: {unlocked}/{total} ({percentage * 100}%)");
+            Debug.Log($"[CardCollectionView] Progress: {unlocked}/{total} ({percentage * 100:F0}%)");
         }
         
         #endregion
@@ -330,24 +354,26 @@ namespace UI.CardCollection.View
             
             cardDetailPanel.SetActive(true);
             
-            // Mettre a jour la carte prefab instanciee (ton prefab "Carte 1")
-            if (cardPrefabInstance != null)
+            // Mettre a jour le CardController avec les donnees de la carte
+            if (cardDetailController != null)
             {
-                CardController cardController = cardPrefabInstance.GetComponent<CardController>();
-                if (cardController != null)
-                {
-                    cardController.Init(cardData.CardName, cardData.AttackName, cardData.Damage, cardData.CardName);
-                }
-                else
-                {
-                    Debug.LogWarning("[CardCollectionView] CardController non trouve sur cardPrefabInstance");
-                }
+                // Utiliser Init() pour afficher la carte avec le bon sprite et textes
+                cardDetailController.Init(cardData.CardName, cardData.AttackName, cardData.Damage, cardData.CardName);
+                Debug.Log($"[CardCollectionView] CardController.Init appele avec: {cardData.CardName}, {cardData.AttackName}, {cardData.Damage}");
+            }
+            else
+            {
+                Debug.LogWarning("[CardCollectionView] cardDetailController NULL");
             }
             
             // Afficher la description
             if (detailDescription != null)
             {
                 detailDescription.text = cardData.Description;
+            }
+            else
+            {
+                Debug.LogWarning("[CardCollectionView] detailDescription NULL");
             }
         }
 
@@ -408,15 +434,25 @@ namespace UI.CardCollection.View
         {
             Debug.Log($"[CardCollectionView] OnFilterClicked: {filter}");
             
-            if (controller != null && controller.Model != null)
+            if (controller == null)
             {
-                controller.Model.SetFilter(filter);
-                Debug.Log($"[CardCollectionView] Filtre applique: {filter}");
+                Debug.LogError("[CardCollectionView] Controller NULL lors du filtre !");
+                return;
             }
-            else
+            
+            if (controller.Model == null)
             {
-                Debug.LogError("[CardCollectionView] Controller ou Model NULL lors du filtre");
+                Debug.LogError("[CardCollectionView] Model NULL lors du filtre !");
+                return;
             }
+            
+            Debug.Log($"[CardCollectionView] Appel SetFilter({filter})");
+            controller.Model.SetFilter(filter);
+            
+            // FORCE le refresh immediatement
+            Debug.Log("[CardCollectionView] FORCE RefreshCollection");
+            RefreshCollection();
+            UpdateProgressBar();
         }
 
         /// <summary>
@@ -426,15 +462,24 @@ namespace UI.CardCollection.View
         {
             Debug.Log($"[CardCollectionView] OnSortClicked: {sort}");
             
-            if (controller != null && controller.Model != null)
+            if (controller == null)
             {
-                controller.Model.SetSort(sort);
-                Debug.Log($"[CardCollectionView] Tri applique: {sort}");
+                Debug.LogError("[CardCollectionView] Controller NULL lors du tri !");
+                return;
             }
-            else
+            
+            if (controller.Model == null)
             {
-                Debug.LogError("[CardCollectionView] Controller ou Model NULL lors du tri");
+                Debug.LogError("[CardCollectionView] Model NULL lors du tri !");
+                return;
             }
+            
+            Debug.Log($"[CardCollectionView] Appel SetSort({sort})");
+            controller.Model.SetSort(sort);
+            
+            // FORCE le refresh immediatement
+            Debug.Log("[CardCollectionView] FORCE RefreshCollection");
+            RefreshCollection();
         }
 
         /// <summary>

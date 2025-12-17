@@ -7,32 +7,30 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.U2D;
 using TMPro;
 
 namespace Editor
 {
     /// <summary>
-    /// Wizard pour corriger la scene Collection de Cartes existante
+    /// Wizard COMPLET pour creer le menu Collection de Cartes
     /// </summary>
-    public class CardCollectionFixWizard : EditorWindow
+    public class CardCollectionCompleteWizard : EditorWindow
     {
         #region Fields
         
         private CardCollectionConfig config;
-        private SpriteAtlas spriteAtlas;
-        private GameObject cardPrefab;
+        private GameObject carte1Prefab;
         
         #endregion
 
         #region Menu Item
         
-        [MenuItem("Gueux VS Mafia/Fix/Fix Card Collection Scene")]
+        [MenuItem("Gueux VS Mafia/Setup/Create Card Collection (COMPLETE)")]
         private static void ShowWindow()
         {
-            CardCollectionFixWizard window = GetWindow<CardCollectionFixWizard>();
-            window.titleContent = new GUIContent("Fix Card Collection");
-            window.minSize = new Vector2(450, 350);
+            CardCollectionCompleteWizard window = GetWindow<CardCollectionCompleteWizard>();
+            window.titleContent = new GUIContent("Card Collection Complete");
+            window.minSize = new Vector2(450, 250);
             window.Show();
         }
         
@@ -42,192 +40,485 @@ namespace Editor
         
         private void OnGUI()
         {
-            GUILayout.Label("Fix Card Collection Scene", EditorStyles.boldLabel);
+            GUILayout.Label("Card Collection Menu - COMPLET", EditorStyles.boldLabel);
             GUILayout.Space(10);
             
             EditorGUILayout.HelpBox(
-                "Cet outil CORRIGE la scene existante :\n\n" +
-                "1. Agrandit les cartes (220x300)\n" +
-                "2. Assigne le SpriteAtlas\n" +
-                "3. Cree le panneau detail (carte gauche + description droite)\n" +
-                "4. Reconnecte toutes les references\n\n" +
-                "ATTENTION: Ouvre d'abord la scene CardCollectionMenu !", 
+                "Cree TOUT le menu Collection de Cartes :\n\n" +
+                "1. Utilise ton prefab Carte 1 dans la collection\n" +
+                "2. Scroll vertical\n" +
+                "3. Filtres et tri fonctionnels\n" +
+                "4. Panneau detail avec carte plus grosse\n" +
+                "5. Progress bar\n\n" +
+                "REQUIS: Ton prefab Carte 1 doit avoir CardController", 
                 MessageType.Info);
             
             GUILayout.Space(10);
             
             config = EditorGUILayout.ObjectField("Config", config, typeof(CardCollectionConfig), false) as CardCollectionConfig;
-            spriteAtlas = EditorGUILayout.ObjectField("Sprite Atlas", spriteAtlas, typeof(SpriteAtlas), false) as SpriteAtlas;
-            cardPrefab = EditorGUILayout.ObjectField("Prefab Carte 1", cardPrefab, typeof(GameObject), false) as GameObject;
+            carte1Prefab = EditorGUILayout.ObjectField("Prefab Carte 1", carte1Prefab, typeof(GameObject), false) as GameObject;
             
             GUILayout.Space(10);
             
             if (config == null)
             {
-                EditorGUILayout.HelpBox("Assigne le CardCollectionConfig", MessageType.Warning);
+                EditorGUILayout.HelpBox("Assigne CardCollectionConfig", MessageType.Warning);
             }
             
-            if (spriteAtlas == null)
+            if (carte1Prefab == null)
             {
-                EditorGUILayout.HelpBox("Assigne le SpriteAtlas (celui avec toutes les images de cartes)", MessageType.Warning);
-            }
-            
-            if (cardPrefab == null)
-            {
-                EditorGUILayout.HelpBox("Assigne ton prefab 'Carte 1'", MessageType.Warning);
+                EditorGUILayout.HelpBox("Assigne ton prefab Carte 1", MessageType.Warning);
             }
             
             GUILayout.Space(10);
             
-            GUI.enabled = config != null && spriteAtlas != null && cardPrefab != null;
-            if (GUILayout.Button("CORRIGER LA SCENE", GUILayout.Height(50)))
+            GUI.enabled = config != null && carte1Prefab != null;
+            if (GUILayout.Button("CREER LA SCENE COMPLETE", GUILayout.Height(50)))
             {
-                FixScene();
+                CreateCompleteScene();
             }
             GUI.enabled = true;
         }
         
         #endregion
 
-        #region Scene Fix
+        #region Scene Creation
         
-        private void FixScene()
+        private void CreateCompleteScene()
         {
-            Debug.Log("=== FIX CARD COLLECTION SCENE ===");
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             
-            // Verifier qu'on est bien dans la bonne scene
-            if (!EditorSceneManager.GetActiveScene().name.Contains("CardCollection"))
-            {
-                EditorUtility.DisplayDialog("Erreur", 
-                    "Ouvre d'abord la scene CardCollectionMenu.unity !", 
-                    "OK");
-                return;
-            }
+            // 1. Canvas
+            GameObject canvasGO = CreateCanvas();
             
-            // 1. Mettre a jour le Config
-            UpdateConfig();
+            // 2. Background
+            CreateBackground(canvasGO.transform);
             
-            // 2. Recreer le prefab de carte
-            RecreateCardPrefab();
+            // 3. Titre
+            CreateTitle(canvasGO.transform);
             
-            // 3. Assigner le SpriteAtlas dans la View
-            AssignSpriteAtlas();
+            // 4. Progress Bar
+            Image progressFill;
+            TMP_Text progressText;
+            CreateProgressBar(canvasGO.transform, out progressFill, out progressText);
             
-            // 4. Creer le panneau detail
-            CreateDetailPanel();
+            // 5. Filtres
+            Button filterAll, filterUnlocked, filterLocked;
+            CreateFilterButtons(canvasGO.transform, out filterAll, out filterUnlocked, out filterLocked);
+            
+            // 6. Tri
+            Button sortName, sortDamage, sortUnlock;
+            CreateSortButtons(canvasGO.transform, out sortName, out sortDamage, out sortUnlock);
+            
+            // 7. ScrollView
+            Transform cardsContainer;
+            Scrollbar scrollbar;
+            CreateScrollView(canvasGO.transform, out cardsContainer, out scrollbar);
+            
+            // 8. Prefab CollectionCard avec Carte 1 dedans
+            CollectionCard cardPrefab = CreateCollectionCardPrefab();
+            
+            // 9. Panneau detail
+            GameObject detailPanel;
+            GameObject detailCardInstance;
+            TMP_Text detailDesc;
+            Button closeDetail;
+            CreateDetailPanel(canvasGO.transform, out detailPanel, out detailCardInstance, out detailDesc, out closeDetail);
+            
+            // 10. Bouton Retour
+            Button closeButton = CreateCloseButton(canvasGO.transform);
+            
+            // 11. Controller + View
+            CreateControllerAndView(canvasGO.transform, cardsContainer, cardPrefab, scrollbar,
+                filterAll, filterUnlocked, filterLocked, sortName, sortDamage, sortUnlock,
+                progressFill, progressText, closeButton, detailPanel, detailCardInstance, detailDesc, closeDetail);
             
             // Sauvegarder
-            EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
+            string scenePath = "Assets/Scenes/CardCollectionMenu.unity";
+            EditorSceneManager.SaveScene(scene, scenePath);
             
-            Debug.Log("=== FIX TERMINE ===");
+            // Sauvegarder le prefab
+            string prefabPath = "Assets/Prefabs/CollectionCard.prefab";
+            PrefabUtility.SaveAsPrefabAsset(cardPrefab.gameObject, prefabPath);
             
-            EditorUtility.DisplayDialog("Scene corrigee", 
-                "Corrections appliquees !\n\n" +
-                "1. Cartes agrandies (220x300)\n" +
-                "2. SpriteAtlas assigne\n" +
-                "3. Panneau detail cree\n\n" +
-                "LANCE LA SCENE pour tester !", 
+            Debug.Log("=== SCENE COMPLETE CREEE ===");
+            Debug.Log("Scene: " + scenePath);
+            Debug.Log("Prefab: " + prefabPath);
+            
+            EditorUtility.DisplayDialog("Scene creee", 
+                "Menu Collection de Cartes cree !\n\n" +
+                "TOUT est configure :\n" +
+                "- Cartes avec ton prefab Carte 1\n" +
+                "- Filtres et tri fonctionnels\n" +
+                "- Panneau detail avec carte grosse\n\n" +
+                "LANCE LA SCENE !", 
                 "OK");
         }
         
         #endregion
 
-        #region Config Update
+        #region Canvas
         
-        private void UpdateConfig()
+        private GameObject CreateCanvas()
         {
-            Debug.Log("[Fix] Mise a jour du Config");
+            GameObject canvasGO = new GameObject("CardCollectionCanvas");
+            Canvas canvas = canvasGO.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 100;
             
-            SerializedObject so = new SerializedObject(config);
-            so.FindProperty("cardWidth").floatValue = 220f;
-            so.FindProperty("cardHeight").floatValue = 300f;
-            so.ApplyModifiedProperties();
+            CanvasScaler scaler = canvasGO.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = 0.5f;
             
-            Debug.Log("[Fix] Config mis a jour: 220x300");
+            canvasGO.AddComponent<GraphicRaycaster>();
+            
+            return canvasGO;
         }
         
         #endregion
 
-        #region Card Prefab
+        #region UI Elements
         
-        private void RecreateCardPrefab()
+        private void CreateBackground(Transform parent)
         {
-            Debug.Log("[Fix] Recreation du prefab de carte");
+            GameObject bgGO = new GameObject("Background");
+            bgGO.transform.SetParent(parent, false);
             
-            // Trouver le prefab existant
-            CollectionCard existingPrefab = FindPrefabInScene();
+            RectTransform rect = bgGO.AddComponent<RectTransform>();
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.sizeDelta = Vector2.zero;
             
-            if (existingPrefab == null)
-            {
-                Debug.LogWarning("[Fix] Prefab CollectionCard non trouve, on le cree");
-                CreateNewCardPrefab();
-                return;
-            }
-            
-            // Mettre a jour le prefab existant
-            UpdateCardPrefab(existingPrefab);
+            Image img = bgGO.AddComponent<Image>();
+            img.color = config.BackgroundColor;
         }
 
-        private CollectionCard FindPrefabInScene()
+        private void CreateTitle(Transform parent)
         {
-            // Chercher dans les assets
-            string[] guids = AssetDatabase.FindAssets("t:Prefab CollectionCard");
-            if (guids.Length > 0)
-            {
-                string path = AssetDatabase.GUIDToAssetPath(guids[0]);
-                GameObject prefabAsset = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-                return prefabAsset?.GetComponent<CollectionCard>();
-            }
-            return null;
+            GameObject titleGO = new GameObject("Title");
+            titleGO.transform.SetParent(parent, false);
+            
+            RectTransform rect = titleGO.AddComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0, 1);
+            rect.anchorMax = new Vector2(0, 1);
+            rect.pivot = new Vector2(0, 1);
+            rect.anchoredPosition = new Vector2(50, -30);
+            rect.sizeDelta = new Vector2(500, 60);
+            
+            TMP_Text text = titleGO.AddComponent<TextMeshProUGUI>();
+            text.text = "Collection de cartes";
+            text.fontSize = 48;
+            text.fontStyle = FontStyles.Bold;
+            text.color = Color.white;
         }
 
-        private void CreateNewCardPrefab()
+        private void CreateProgressBar(Transform parent, out Image fillImage, out TMP_Text progressText)
+        {
+            GameObject progressGO = new GameObject("ProgressBar");
+            progressGO.transform.SetParent(parent, false);
+            
+            RectTransform rect = progressGO.AddComponent<RectTransform>();
+            rect.anchorMin = new Vector2(1, 1);
+            rect.anchorMax = new Vector2(1, 1);
+            rect.pivot = new Vector2(1, 1);
+            rect.anchoredPosition = new Vector2(-50, -30);
+            rect.sizeDelta = new Vector2(250, 40);
+            
+            Image bg = progressGO.AddComponent<Image>();
+            bg.color = new Color(0.2f, 0.2f, 0.2f, 1f);
+            
+            GameObject fillGO = new GameObject("Fill");
+            fillGO.transform.SetParent(progressGO.transform, false);
+            
+            RectTransform fillRect = fillGO.AddComponent<RectTransform>();
+            fillRect.anchorMin = Vector2.zero;
+            fillRect.anchorMax = Vector2.one;
+            fillRect.sizeDelta = Vector2.zero;
+            
+            fillImage = fillGO.AddComponent<Image>();
+            fillImage.color = config.VioletPastel;
+            fillImage.type = Image.Type.Filled;
+            fillImage.fillMethod = Image.FillMethod.Horizontal;
+            fillImage.fillAmount = 0f;
+            
+            GameObject textGO = new GameObject("Text");
+            textGO.transform.SetParent(progressGO.transform, false);
+            
+            RectTransform textRect = textGO.AddComponent<RectTransform>();
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.sizeDelta = Vector2.zero;
+            
+            progressText = textGO.AddComponent<TextMeshProUGUI>();
+            progressText.text = "0 / 0 cartes";
+            progressText.fontSize = 18;
+            progressText.alignment = TextAlignmentOptions.Center;
+            progressText.color = Color.white;
+        }
+
+        private void CreateFilterButtons(Transform parent, out Button all, out Button unlocked, out Button locked)
+        {
+            GameObject filterContainerGO = new GameObject("FilterButtons");
+            filterContainerGO.transform.SetParent(parent, false);
+            
+            RectTransform containerRect = filterContainerGO.AddComponent<RectTransform>();
+            containerRect.anchorMin = new Vector2(0, 1);
+            containerRect.anchorMax = new Vector2(0, 1);
+            containerRect.pivot = new Vector2(0, 1);
+            containerRect.anchoredPosition = new Vector2(50, -110);
+            containerRect.sizeDelta = new Vector2(600, 50);
+            
+            HorizontalLayoutGroup layout = filterContainerGO.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = 10;
+            layout.childControlWidth = false;
+            layout.childControlHeight = false;
+            
+            all = CreateButton(filterContainerGO.transform, "Toutes", 180);
+            unlocked = CreateButton(filterContainerGO.transform, "Debloquees", 180);
+            locked = CreateButton(filterContainerGO.transform, "Verrouillees", 180);
+        }
+
+        private void CreateSortButtons(Transform parent, out Button name, out Button damage, out Button unlock)
+        {
+            GameObject sortContainerGO = new GameObject("SortButtons");
+            sortContainerGO.transform.SetParent(parent, false);
+            
+            RectTransform containerRect = sortContainerGO.AddComponent<RectTransform>();
+            containerRect.anchorMin = new Vector2(1, 1);
+            containerRect.anchorMax = new Vector2(1, 1);
+            containerRect.pivot = new Vector2(1, 1);
+            containerRect.anchoredPosition = new Vector2(-50, -110);
+            containerRect.sizeDelta = new Vector2(500, 50);
+            
+            HorizontalLayoutGroup layout = sortContainerGO.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = 10;
+            layout.childControlWidth = false;
+            layout.childControlHeight = false;
+            
+            name = CreateButton(sortContainerGO.transform, "Nom", 150);
+            damage = CreateButton(sortContainerGO.transform, "Degats", 150);
+            unlock = CreateButton(sortContainerGO.transform, "Unlock", 150);
+        }
+
+        private Button CreateButton(Transform parent, string label, float width)
+        {
+            GameObject btnGO = new GameObject(label + "Button");
+            btnGO.transform.SetParent(parent, false);
+            
+            RectTransform rect = btnGO.AddComponent<RectTransform>();
+            rect.sizeDelta = new Vector2(width, 50);
+            
+            Image img = btnGO.AddComponent<Image>();
+            img.color = new Color(0.2f, 0.2f, 0.2f, 1f);
+            
+            Button btn = btnGO.AddComponent<Button>();
+            ColorBlock colors = btn.colors;
+            colors.normalColor = new Color(0.2f, 0.2f, 0.2f, 1f);
+            colors.highlightedColor = config.VioletPastel;
+            colors.pressedColor = config.VioletPastel * 0.8f;
+            btn.colors = colors;
+            
+            GameObject textGO = new GameObject("Text");
+            textGO.transform.SetParent(btnGO.transform, false);
+            
+            RectTransform textRect = textGO.AddComponent<RectTransform>();
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.sizeDelta = Vector2.zero;
+            
+            TMP_Text text = textGO.AddComponent<TextMeshProUGUI>();
+            text.text = label;
+            text.fontSize = 20;
+            text.fontStyle = FontStyles.Bold;
+            text.alignment = TextAlignmentOptions.Center;
+            text.color = Color.white;
+            
+            return btn;
+        }
+
+        private Button CreateCloseButton(Transform parent)
+        {
+            GameObject btnGO = new GameObject("CloseButton");
+            btnGO.transform.SetParent(parent, false);
+            
+            RectTransform rect = btnGO.AddComponent<RectTransform>();
+            rect.anchorMin = new Vector2(1, 0);
+            rect.anchorMax = new Vector2(1, 0);
+            rect.pivot = new Vector2(1, 0);
+            rect.anchoredPosition = new Vector2(-50, 50);
+            rect.sizeDelta = new Vector2(200, 60);
+            
+            Image img = btnGO.AddComponent<Image>();
+            img.color = new Color(0.2f, 0.2f, 0.2f, 1f);
+            
+            Button btn = btnGO.AddComponent<Button>();
+            ColorBlock colors = btn.colors;
+            colors.normalColor = new Color(0.2f, 0.2f, 0.2f, 1f);
+            colors.highlightedColor = config.VioletPastel;
+            colors.pressedColor = config.VioletPastel * 0.8f;
+            btn.colors = colors;
+            
+            GameObject textGO = new GameObject("Text");
+            textGO.transform.SetParent(btnGO.transform, false);
+            
+            RectTransform textRect = textGO.AddComponent<RectTransform>();
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.sizeDelta = Vector2.zero;
+            
+            TMP_Text text = textGO.AddComponent<TextMeshProUGUI>();
+            text.text = "Retour";
+            text.fontSize = 24;
+            text.fontStyle = FontStyles.Bold;
+            text.alignment = TextAlignmentOptions.Center;
+            text.color = Color.white;
+            
+            return btn;
+        }
+        
+        #endregion
+
+        #region ScrollView
+        
+        private void CreateScrollView(Transform parent, out Transform cardsContainer, out Scrollbar scrollbar)
+        {
+            GameObject scrollViewGO = new GameObject("ScrollView");
+            scrollViewGO.transform.SetParent(parent, false);
+            
+            RectTransform scrollRect = scrollViewGO.AddComponent<RectTransform>();
+            scrollRect.anchorMin = new Vector2(0.5f, 0.5f);
+            scrollRect.anchorMax = new Vector2(0.5f, 0.5f);
+            scrollRect.pivot = new Vector2(0.5f, 0.5f);
+            scrollRect.anchoredPosition = new Vector2(0, -60);
+            scrollRect.sizeDelta = new Vector2(1500, 600);
+            
+            ScrollRect scroll = scrollViewGO.AddComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Elastic;
+            
+            // Viewport avec sprite
+            GameObject viewportGO = new GameObject("Viewport");
+            viewportGO.transform.SetParent(scrollViewGO.transform, false);
+            
+            RectTransform viewportRect = viewportGO.AddComponent<RectTransform>();
+            viewportRect.anchorMin = Vector2.zero;
+            viewportRect.anchorMax = Vector2.one;
+            viewportRect.sizeDelta = new Vector2(-30, 0);
+            viewportRect.anchoredPosition = new Vector2(-15, 0);
+            
+            Image viewportImg = viewportGO.AddComponent<Image>();
+            Texture2D whiteTex = new Texture2D(1, 1);
+            whiteTex.SetPixel(0, 0, Color.white);
+            whiteTex.Apply();
+            viewportImg.sprite = Sprite.Create(whiteTex, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f));
+            viewportImg.color = Color.white;
+            
+            Mask mask = viewportGO.AddComponent<Mask>();
+            mask.showMaskGraphic = false;
+            
+            scroll.viewport = viewportRect;
+            
+            // Content
+            GameObject contentGO = new GameObject("Content");
+            contentGO.transform.SetParent(viewportGO.transform, false);
+            
+            RectTransform contentRect = contentGO.AddComponent<RectTransform>();
+            contentRect.anchorMin = new Vector2(0f, 1f);
+            contentRect.anchorMax = new Vector2(1f, 1f);
+            contentRect.pivot = new Vector2(0.5f, 1f);
+            contentRect.anchoredPosition = Vector2.zero;
+            contentRect.sizeDelta = new Vector2(0, 600);
+            
+            GridLayoutGroup grid = contentGO.AddComponent<GridLayoutGroup>();
+            grid.cellSize = new Vector2(config.CardWidth, config.CardHeight);
+            grid.spacing = new Vector2(config.HorizontalSpacing, config.VerticalSpacing);
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = config.CardsPerRow;
+            grid.childAlignment = TextAnchor.UpperCenter;
+            grid.padding = new RectOffset(20, 20, 20, 20);
+            
+            ContentSizeFitter fitter = contentGO.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            
+            scroll.content = contentRect;
+            
+            // Scrollbar
+            scrollbar = CreateVerticalScrollbar(scrollViewGO.transform);
+            scroll.verticalScrollbar = scrollbar;
+            
+            cardsContainer = contentGO.transform;
+        }
+
+        private Scrollbar CreateVerticalScrollbar(Transform parent)
+        {
+            GameObject scrollbarGO = new GameObject("Scrollbar");
+            scrollbarGO.transform.SetParent(parent, false);
+            
+            RectTransform rect = scrollbarGO.AddComponent<RectTransform>();
+            rect.anchorMin = new Vector2(1f, 0f);
+            rect.anchorMax = new Vector2(1f, 1f);
+            rect.pivot = new Vector2(1f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(20, 0);
+            
+            Image bg = scrollbarGO.AddComponent<Image>();
+            bg.color = new Color(0.2f, 0.2f, 0.2f, 1f);
+            
+            Scrollbar scrollbar = scrollbarGO.AddComponent<Scrollbar>();
+            scrollbar.direction = Scrollbar.Direction.BottomToTop;
+            
+            GameObject slidingAreaGO = new GameObject("Sliding Area");
+            slidingAreaGO.transform.SetParent(scrollbarGO.transform, false);
+            
+            RectTransform slidingRect = slidingAreaGO.AddComponent<RectTransform>();
+            slidingRect.anchorMin = Vector2.zero;
+            slidingRect.anchorMax = Vector2.one;
+            slidingRect.sizeDelta = new Vector2(-4, -4);
+            
+            GameObject handleGO = new GameObject("Handle");
+            handleGO.transform.SetParent(slidingAreaGO.transform, false);
+            
+            RectTransform handleRect = handleGO.AddComponent<RectTransform>();
+            handleRect.anchorMin = Vector2.zero;
+            handleRect.anchorMax = Vector2.one;
+            handleRect.sizeDelta = Vector2.zero;
+            
+            Image handleImg = handleGO.AddComponent<Image>();
+            handleImg.color = config.VioletPastel;
+            
+            scrollbar.handleRect = handleRect;
+            scrollbar.targetGraphic = handleImg;
+            
+            return scrollbar;
+        }
+        
+        #endregion
+
+        #region Collection Card Prefab
+        
+        private CollectionCard CreateCollectionCardPrefab()
         {
             GameObject cardGO = new GameObject("CollectionCard");
             
             RectTransform rect = cardGO.AddComponent<RectTransform>();
-            rect.sizeDelta = new Vector2(220f, 300f);
+            rect.sizeDelta = new Vector2(config.CardWidth, config.CardHeight);
             
-            // Background
-            Image cardBg = cardGO.AddComponent<Image>();
-            cardBg.color = config.CardBackgroundColor;
+            // Instancier ton prefab Carte 1 dedans
+            GameObject carte1Instance = Instantiate(carte1Prefab, cardGO.transform);
+            carte1Instance.name = "Carte1";
             
-            Outline outline = cardGO.AddComponent<Outline>();
-            outline.effectColor = new Color(0.85f, 0.85f, 0.85f, 1f);
-            outline.effectDistance = new Vector2(2, -2);
-            outline.enabled = false;
-            
-            // Card Image
-            GameObject imageGO = new GameObject("CardImage");
-            imageGO.transform.SetParent(cardGO.transform, false);
-            
-            RectTransform imageRect = imageGO.AddComponent<RectTransform>();
-            imageRect.anchorMin = new Vector2(0.5f, 1);
-            imageRect.anchorMax = new Vector2(0.5f, 1);
-            imageRect.pivot = new Vector2(0.5f, 1);
-            imageRect.anchoredPosition = new Vector2(0, -20);
-            imageRect.sizeDelta = new Vector2(180, 180);
-            
-            Image cardImg = imageGO.AddComponent<Image>();
-            cardImg.color = new Color(0.8f, 0.8f, 0.8f, 1f);
-            
-            // Card Name
-            GameObject nameGO = new GameObject("CardName");
-            nameGO.transform.SetParent(cardGO.transform, false);
-            
-            RectTransform nameRect = nameGO.AddComponent<RectTransform>();
-            nameRect.anchorMin = new Vector2(0, 0);
-            nameRect.anchorMax = new Vector2(1, 0);
-            nameRect.pivot = new Vector2(0.5f, 0);
-            nameRect.anchoredPosition = new Vector2(0, 20);
-            nameRect.sizeDelta = new Vector2(-20, 40);
-            
-            TMP_Text nameText = nameGO.AddComponent<TextMeshProUGUI>();
-            nameText.text = "Card Name";
-            nameText.fontSize = 20;
-            nameText.fontStyle = FontStyles.Bold;
-            nameText.alignment = TextAlignmentOptions.Center;
-            nameText.color = config.TextColor;
+            RectTransform carte1Rect = carte1Instance.GetComponent<RectTransform>();
+            if (carte1Rect != null)
+            {
+                carte1Rect.anchorMin = new Vector2(0.5f, 0.5f);
+                carte1Rect.anchorMax = new Vector2(0.5f, 0.5f);
+                carte1Rect.pivot = new Vector2(0.5f, 0.5f);
+                carte1Rect.anchoredPosition = Vector2.zero;
+                // Garder sa taille originale
+            }
             
             // Lock Overlay
             GameObject overlayGO = new GameObject("LockOverlay");
@@ -241,7 +532,6 @@ namespace Editor
             Image overlayImg = overlayGO.AddComponent<Image>();
             overlayImg.color = new Color(0f, 0f, 0f, 1f);
             
-            // Lock Text
             GameObject lockTextGO = new GameObject("LockText");
             lockTextGO.transform.SetParent(overlayGO.transform, false);
             
@@ -257,197 +547,86 @@ namespace Editor
             lockText.alignment = TextAlignmentOptions.Center;
             lockText.color = new Color(0.7f, 0.7f, 0.7f, 1f);
             
-            // Component
+            // Outline pour glow
+            Outline outline = cardGO.AddComponent<Outline>();
+            outline.effectColor = config.GlowColor;
+            outline.effectDistance = config.GlowDistance;
+            outline.enabled = false;
+            
+            // Component CollectionCard
             CollectionCard card = cardGO.AddComponent<CollectionCard>();
             
+            CardController cardController = carte1Instance.GetComponent<CardController>();
+            
             SerializedObject so = new SerializedObject(card);
-            so.FindProperty("cardBackground").objectReferenceValue = cardBg;
-            so.FindProperty("cardImage").objectReferenceValue = cardImg;
-            so.FindProperty("lockOverlay").objectReferenceValue = overlayImg;
-            so.FindProperty("lockText").objectReferenceValue = lockText;
-            so.FindProperty("cardNameText").objectReferenceValue = nameText;
+            so.FindProperty("cardController").objectReferenceValue = cardController;
+            so.FindProperty("lockOverlay").objectReferenceValue = overlayGO;
             so.FindProperty("glowOutline").objectReferenceValue = outline;
             so.FindProperty("config").objectReferenceValue = config;
-            so.FindProperty("atlasSprites").objectReferenceValue = spriteAtlas;
             so.ApplyModifiedProperties();
             
-            // Sauvegarder comme prefab
-            string prefabPath = "Assets/Prefabs/CollectionCard.prefab";
-            PrefabUtility.SaveAsPrefabAsset(cardGO, prefabPath);
-            DestroyImmediate(cardGO);
-            
-            Debug.Log("[Fix] Nouveau prefab cree: " + prefabPath);
-        }
-
-        private void UpdateCardPrefab(CollectionCard prefab)
-        {
-            SerializedObject so = new SerializedObject(prefab);
-            so.FindProperty("atlasSprites").objectReferenceValue = spriteAtlas;
-            so.FindProperty("config").objectReferenceValue = config;
-            so.ApplyModifiedProperties();
-            
-            RectTransform rect = prefab.GetComponent<RectTransform>();
-            if (rect != null)
-            {
-                rect.sizeDelta = new Vector2(220f, 300f);
-            }
-            
-            Debug.Log("[Fix] Prefab mis a jour");
-        }
-        
-        #endregion
-
-        #region Sprite Atlas Assignment
-        
-        private void AssignSpriteAtlas()
-        {
-            Debug.Log("[Fix] Assignment du SpriteAtlas");
-            
-            CardCollectionView view = FindObjectOfType<CardCollectionView>();
-            if (view == null)
-            {
-                Debug.LogError("[Fix] CardCollectionView non trouve !");
-                return;
-            }
-            
-            SerializedObject so = new SerializedObject(view);
-            so.FindProperty("atlasSprites").objectReferenceValue = spriteAtlas;
-            so.ApplyModifiedProperties();
-            
-            Debug.Log("[Fix] SpriteAtlas assigne dans la View");
+            return card;
         }
         
         #endregion
 
         #region Detail Panel
         
-        private void CreateDetailPanel()
+        private void CreateDetailPanel(Transform parent, out GameObject panel, out GameObject cardInstance,
+            out TMP_Text description, out Button closeButton)
         {
-            Debug.Log("[Fix] Creation du panneau detail");
+            panel = new GameObject("CardDetailPanel");
+            panel.transform.SetParent(parent, false);
+            panel.SetActive(false);
             
-            // Chercher le canvas
-            Canvas canvas = FindObjectOfType<Canvas>();
-            if (canvas == null)
-            {
-                Debug.LogError("[Fix] Canvas non trouve !");
-                return;
-            }
-            
-            // Supprimer l'ancien panneau s'il existe
-            Transform oldPanel = canvas.transform.Find("CardDetailPanel");
-            if (oldPanel != null)
-            {
-                DestroyImmediate(oldPanel.gameObject);
-                Debug.Log("[Fix] Ancien panneau supprime");
-            }
-            
-            // Creer le nouveau panneau
-            GameObject panelGO = new GameObject("CardDetailPanel");
-            panelGO.transform.SetParent(canvas.transform, false);
-            panelGO.SetActive(false);
-            
-            RectTransform panelRect = panelGO.AddComponent<RectTransform>();
+            RectTransform panelRect = panel.AddComponent<RectTransform>();
             panelRect.anchorMin = Vector2.zero;
             panelRect.anchorMax = Vector2.one;
             panelRect.sizeDelta = Vector2.zero;
             
-            Image panelBg = panelGO.AddComponent<Image>();
+            Image panelBg = panel.AddComponent<Image>();
             panelBg.color = new Color(0f, 0f, 0f, 0.85f);
             
-            // Container
             GameObject containerGO = new GameObject("DetailContainer");
-            containerGO.transform.SetParent(panelGO.transform, false);
+            containerGO.transform.SetParent(panel.transform, false);
             
             RectTransform containerRect = containerGO.AddComponent<RectTransform>();
             containerRect.anchorMin = new Vector2(0.5f, 0.5f);
             containerRect.anchorMax = new Vector2(0.5f, 0.5f);
             containerRect.pivot = new Vector2(0.5f, 0.5f);
             containerRect.anchoredPosition = Vector2.zero;
-            containerRect.sizeDelta = new Vector2(1200, 700);
+            containerRect.sizeDelta = new Vector2(1400, 800);
             
             Image containerBg = containerGO.AddComponent<Image>();
             containerBg.color = new Color(0.95f, 0.95f, 0.95f, 1f);
             
-            // Instancier le prefab "Carte 1" a gauche
-            GameObject cardInstance = Instantiate(cardPrefab, containerGO.transform);
+            // Instancier Carte 1 GROSSE a gauche
+            cardInstance = Instantiate(carte1Prefab, containerGO.transform);
             cardInstance.name = "CardInstance";
             
             RectTransform cardRect = cardInstance.GetComponent<RectTransform>();
-            if (cardRect != null)
-            {
-                cardRect.anchorMin = new Vector2(0, 0.5f);
-                cardRect.anchorMax = new Vector2(0, 0.5f);
-                cardRect.pivot = new Vector2(0, 0.5f);
-                cardRect.anchoredPosition = new Vector2(80, 0);
-                // Garder la taille originale du prefab
-            }
+            cardRect.anchorMin = new Vector2(0, 0.5f);
+            cardRect.anchorMax = new Vector2(0, 0.5f);
+            cardRect.pivot = new Vector2(0, 0.5f);
+            cardRect.anchoredPosition = new Vector2(80, 0);
+            cardRect.sizeDelta = new Vector2(350, 500); // GROSSE
             
-            // Zone droite - Nom
-            GameObject nameGO = new GameObject("CardNameText");
-            nameGO.transform.SetParent(containerGO.transform, false);
-            
-            RectTransform nameRect = nameGO.AddComponent<RectTransform>();
-            nameRect.anchorMin = new Vector2(0.35f, 0.85f);
-            nameRect.anchorMax = new Vector2(0.95f, 0.95f);
-            nameRect.offsetMin = Vector2.zero;
-            nameRect.offsetMax = Vector2.zero;
-            
-            TMP_Text nameText = nameGO.AddComponent<TextMeshProUGUI>();
-            nameText.text = "Nom de la carte";
-            nameText.fontSize = 48;
-            nameText.fontStyle = FontStyles.Bold;
-            nameText.alignment = TextAlignmentOptions.Center;
-            nameText.color = Color.black;
-            
-            // Zone droite - Attaque
-            GameObject atkGO = new GameObject("AttackNameText");
-            atkGO.transform.SetParent(containerGO.transform, false);
-            
-            RectTransform atkRect = atkGO.AddComponent<RectTransform>();
-            atkRect.anchorMin = new Vector2(0.35f, 0.75f);
-            atkRect.anchorMax = new Vector2(0.95f, 0.85f);
-            atkRect.offsetMin = Vector2.zero;
-            atkRect.offsetMax = Vector2.zero;
-            
-            TMP_Text atkText = atkGO.AddComponent<TextMeshProUGUI>();
-            atkText.text = "Nom de l'attaque";
-            atkText.fontSize = 32;
-            atkText.alignment = TextAlignmentOptions.Center;
-            atkText.color = new Color(0.3f, 0.3f, 0.3f, 1f);
-            
-            // Zone droite - Degats
-            GameObject dmgGO = new GameObject("DamageText");
-            dmgGO.transform.SetParent(containerGO.transform, false);
-            
-            RectTransform dmgRect = dmgGO.AddComponent<RectTransform>();
-            dmgRect.anchorMin = new Vector2(0.35f, 0.65f);
-            dmgRect.anchorMax = new Vector2(0.95f, 0.75f);
-            dmgRect.offsetMin = Vector2.zero;
-            dmgRect.offsetMax = Vector2.zero;
-            
-            TMP_Text dmgText = dmgGO.AddComponent<TextMeshProUGUI>();
-            dmgText.text = "Degats: 50";
-            dmgText.fontSize = 28;
-            dmgText.fontStyle = FontStyles.Bold;
-            dmgText.alignment = TextAlignmentOptions.Center;
-            dmgText.color = Color.black;
-            
-            // Zone droite - Description
+            // Description a droite
             GameObject descGO = new GameObject("DescriptionText");
             descGO.transform.SetParent(containerGO.transform, false);
             
             RectTransform descRect = descGO.AddComponent<RectTransform>();
             descRect.anchorMin = new Vector2(0.35f, 0.2f);
-            descRect.anchorMax = new Vector2(0.95f, 0.65f);
+            descRect.anchorMax = new Vector2(0.95f, 0.9f);
             descRect.offsetMin = new Vector2(20, 20);
             descRect.offsetMax = new Vector2(-20, -20);
             
-            TMP_Text descText = descGO.AddComponent<TextMeshProUGUI>();
-            descText.text = "Description de la carte ici...";
-            descText.fontSize = 22;
-            descText.alignment = TextAlignmentOptions.TopLeft;
-            descText.enableWordWrapping = true;
-            descText.color = Color.black;
+            description = descGO.AddComponent<TextMeshProUGUI>();
+            description.text = "Description de la carte ici...";
+            description.fontSize = 24;
+            description.alignment = TextAlignmentOptions.TopLeft;
+            description.enableWordWrapping = true;
+            description.color = Color.black;
             
             // Bouton Fermer
             GameObject btnGO = new GameObject("CloseButton");
@@ -463,12 +642,12 @@ namespace Editor
             Image btnImg = btnGO.AddComponent<Image>();
             btnImg.color = new Color(0.2f, 0.2f, 0.2f, 1f);
             
-            Button btn = btnGO.AddComponent<Button>();
-            ColorBlock colors = btn.colors;
+            closeButton = btnGO.AddComponent<Button>();
+            ColorBlock colors = closeButton.colors;
             colors.normalColor = new Color(0.2f, 0.2f, 0.2f, 1f);
             colors.highlightedColor = config.VioletPastel;
             colors.pressedColor = config.VioletPastel * 0.8f;
-            btn.colors = colors;
+            closeButton.colors = colors;
             
             GameObject btnTextGO = new GameObject("Text");
             btnTextGO.transform.SetParent(btnGO.transform, false);
@@ -484,20 +663,48 @@ namespace Editor
             btnText.fontStyle = FontStyles.Bold;
             btnText.alignment = TextAlignmentOptions.Center;
             btnText.color = Color.white;
+        }
+        
+        #endregion
+
+        #region Controller and View
+        
+        private void CreateControllerAndView(Transform parent, Transform cardsContainer, CollectionCard cardPrefab,
+            Scrollbar scrollbar, Button filterAll, Button filterUnlocked, Button filterLocked,
+            Button sortName, Button sortDamage, Button sortUnlock, Image progressFill, TMP_Text progressText,
+            Button closeButton, GameObject detailPanel, GameObject detailCardInstance, TMP_Text detailDesc, Button closeDetail)
+        {
+            GameObject controllerGO = new GameObject("Controller");
+            controllerGO.transform.SetParent(parent, false);
             
-            // Assigner dans la View
-            CardCollectionView view = FindObjectOfType<CardCollectionView>();
-            if (view != null)
-            {
-                SerializedObject so = new SerializedObject(view);
-                so.FindProperty("cardDetailPanel").objectReferenceValue = panelGO;
-                so.FindProperty("cardPrefabInstance").objectReferenceValue = cardInstance;
-                so.FindProperty("detailDescription").objectReferenceValue = descText;
-                so.FindProperty("closeDetailButton").objectReferenceValue = btn;
-                so.ApplyModifiedProperties();
-                
-                Debug.Log("[Fix] Panneau detail cree et assigne");
-            }
+            CardCollectionController controller = controllerGO.AddComponent<CardCollectionController>();
+            CardCollectionView view = controllerGO.AddComponent<CardCollectionView>();
+            
+            SerializedObject controllerSO = new SerializedObject(controller);
+            controllerSO.FindProperty("config").objectReferenceValue = config;
+            controllerSO.ApplyModifiedProperties();
+            
+            CardController detailCardController = detailCardInstance.GetComponent<CardController>();
+            
+            SerializedObject viewSO = new SerializedObject(view);
+            viewSO.FindProperty("controller").objectReferenceValue = controller;
+            viewSO.FindProperty("cardsContainer").objectReferenceValue = cardsContainer;
+            viewSO.FindProperty("cardPrefab").objectReferenceValue = cardPrefab;
+            viewSO.FindProperty("progressText").objectReferenceValue = progressText;
+            viewSO.FindProperty("progressFillImage").objectReferenceValue = progressFill;
+            viewSO.FindProperty("closeButton").objectReferenceValue = closeButton;
+            viewSO.FindProperty("verticalScrollbar").objectReferenceValue = scrollbar;
+            viewSO.FindProperty("filterAllButton").objectReferenceValue = filterAll;
+            viewSO.FindProperty("filterUnlockedButton").objectReferenceValue = filterUnlocked;
+            viewSO.FindProperty("filterLockedButton").objectReferenceValue = filterLocked;
+            viewSO.FindProperty("sortNameButton").objectReferenceValue = sortName;
+            viewSO.FindProperty("sortDamageButton").objectReferenceValue = sortDamage;
+            viewSO.FindProperty("sortUnlockButton").objectReferenceValue = sortUnlock;
+            viewSO.FindProperty("cardDetailPanel").objectReferenceValue = detailPanel;
+            viewSO.FindProperty("cardDetailController").objectReferenceValue = detailCardController;
+            viewSO.FindProperty("detailDescription").objectReferenceValue = detailDesc;
+            viewSO.FindProperty("closeDetailButton").objectReferenceValue = closeDetail;
+            viewSO.ApplyModifiedProperties();
         }
         
         #endregion

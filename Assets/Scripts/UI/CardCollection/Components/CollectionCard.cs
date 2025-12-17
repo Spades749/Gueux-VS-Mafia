@@ -2,14 +2,12 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.U2D;
 using UnityEngine.EventSystems;
-using TMPro;
 
 namespace UI.CardCollection.Components
 {
     /// <summary>
-    /// Component pour une carte dans la collection
+    /// Component pour une carte dans la collection - utilise le prefab Carte 1
     /// </summary>
     public class CollectionCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
@@ -21,16 +19,14 @@ namespace UI.CardCollection.Components
 
         #region Serialized Fields
         
-        [Header("UI References")]
-        [SerializeField] private Image cardBackground;
-        [SerializeField] private Image cardImage;
-        [SerializeField] private Image lockOverlay;
-        [SerializeField] private TMP_Text lockText;
-        [SerializeField] private TMP_Text cardNameText;
-        [SerializeField] private Outline glowOutline;
+        [Header("Card Controller")]
+        [SerializeField] private CardController cardController;
         
-        [Header("Sprite Atlas")]
-        [SerializeField] private SpriteAtlas atlasSprites;
+        [Header("Lock Overlay")]
+        [SerializeField] private GameObject lockOverlay;
+        
+        [Header("Glow")]
+        [SerializeField] private Outline glowOutline;
         
         [Header("Configuration")]
         [SerializeField] private CardCollectionConfig config;
@@ -50,6 +46,12 @@ namespace UI.CardCollection.Components
         private void Awake()
         {
             originalScale = transform.localScale;
+            
+            // Si pas de CardController, essayer de le trouver
+            if (cardController == null)
+            {
+                cardController = GetComponentInChildren<CardController>();
+            }
         }
         
         #endregion
@@ -59,11 +61,10 @@ namespace UI.CardCollection.Components
         /// <summary>
         /// Initialise la carte avec les donnees
         /// </summary>
-        public void Initialize(CardData data, CardCollectionConfig config, SpriteAtlas atlas)
+        public void Initialize(CardData data, CardCollectionConfig config)
         {
             this.cardData = data;
             this.config = config;
-            this.atlasSprites = atlas;
             
             UpdateDisplay();
         }
@@ -79,53 +80,16 @@ namespace UI.CardCollection.Components
         {
             if (cardData == null || config == null) return;
             
-            // Background
-            if (cardBackground != null)
+            // Utiliser CardController pour afficher la carte (comme dans ton jeu)
+            if (cardController != null && cardData.IsUnlocked)
             {
-                cardBackground.color = config.CardBackgroundColor;
-            }
-            
-            // Card image
-            if (cardImage != null && atlasSprites != null)
-            {
-                if (cardData.IsUnlocked)
-                {
-                    cardImage.enabled = true;
-                    // Recuperer le sprite depuis l'atlas avec le nom de la carte
-                    Sprite sprite = atlasSprites.GetSprite(cardData.CardName);
-                    if (sprite != null)
-                    {
-                        cardImage.sprite = sprite;
-                    }
-                    else
-                    {
-                        Debug.LogWarning($"[CollectionCard] Sprite '{cardData.CardName}' non trouve dans l'atlas");
-                    }
-                }
-                else
-                {
-                    cardImage.enabled = false;
-                }
-            }
-            
-            // Card name
-            if (cardNameText != null)
-            {
-                if (cardData.IsUnlocked)
-                {
-                    cardNameText.text = cardData.CardName;
-                    cardNameText.color = config.TextColor;
-                }
-                else
-                {
-                    cardNameText.text = "";
-                }
+                cardController.Init(cardData.CardName, cardData.AttackName, cardData.Damage, cardData.CardName);
             }
             
             // Lock overlay
             if (lockOverlay != null)
             {
-                lockOverlay.gameObject.SetActive(!cardData.IsUnlocked);
+                lockOverlay.SetActive(!cardData.IsUnlocked);
             }
             
             // Glow (desactive par defaut)

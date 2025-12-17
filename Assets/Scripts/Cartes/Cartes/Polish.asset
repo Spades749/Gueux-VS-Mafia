@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 039421d18b923584ca28872d7c1fec6e, type: 3}
-  m_Name: Barbe
+  m_Name: Polish
   m_EditorClassIdentifier: 
-  _cardName: Barbe
-  _attackName: 'Le pardon du roi Roger  '
-  _damage: 0
+  _cardName: Polish
+  _attackName: Manque de calcium
+  _damage: -10
   _unlocked: 1
   _description: 

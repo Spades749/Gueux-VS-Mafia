@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   allCards:
   - {fileID: 11400000, guid: 4d395d5d1c3c8544080a475e2d2e33e1, type: 2}
+  - {fileID: 11400000, guid: 519d7533bc19a0e4cae36d8f4c169834, type: 2}
+  - {fileID: 11400000, guid: 5d3d68071ccf6814e8ddb9399494e442, type: 2}
   - {fileID: 11400000, guid: fdde899d0b6011f4d8803f95659b17a5, type: 2}
   - {fileID: 11400000, guid: f2767fd6a23aac743b6be5318970dbf9, type: 2}
   - {fileID: 11400000, guid: 8f1ed4c175f775e4fb7c3a139e023ed2, type: 2}
@@ -26,13 +28,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4382223beac54cd41b8b2b7bd3bfe4e1, type: 2}
   - {fileID: 11400000, guid: e512dde1289b37e44949be546b6dab6b, type: 2}
   - {fileID: 11400000, guid: 1f25ab23f6656a841beffefc97247ba4, type: 2}
+  - {fileID: 11400000, guid: 1b6a871eec812ee40a72c2f973e946fb, type: 2}
   - {fileID: 11400000, guid: 859f54e5171370344809883b9b7f6143, type: 2}
   - {fileID: 11400000, guid: d21011a280b37014f900e42cec1c5620, type: 2}
+  - {fileID: 11400000, guid: 51b9eb9d4b087424abfb5451323c6a2d, type: 2}
   - {fileID: 11400000, guid: 862d3772753f524448240a5a7d647230, type: 2}
   - {fileID: 11400000, guid: 24ce55e50024cf44b8cb19a1b598b431, type: 2}
   - {fileID: 11400000, guid: 1c358c0b712795949bfbee34fe3d9aaa, type: 2}
   - {fileID: 11400000, guid: 8c0aa51d08bd10344b0ced7415aae71c, type: 2}
-  - {fileID: 11400000, guid: 519d7533bc19a0e4cae36d8f4c169834, type: 2}
   backgroundColor: {r: 0.15, g: 0.15, b: 0.15, a: 0.95}
   violetPastel: {r: 0.72, g: 0.58, b: 0.96, a: 1}
   cardBackgroundColor: {r: 1, g: 1, b: 1, a: 1}
