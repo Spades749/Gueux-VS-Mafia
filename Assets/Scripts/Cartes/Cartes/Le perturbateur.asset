@@ -16,3 +16,6 @@ MonoBehaviour:
   _attackName: Front kick
   _damage: 0
   _unlocked: 1
+  _description: "D\xE9l\xE9gu\xE9 des gueux, se prend les balles de kalash \xE0 leur
+    place. Le perturbateur perturbe tellement qu'il est capable de cacher l'humour
+    noir de ces coll\xE8gues."

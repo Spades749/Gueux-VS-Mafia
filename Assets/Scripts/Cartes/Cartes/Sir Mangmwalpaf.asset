@@ -16,3 +16,4 @@ MonoBehaviour:
   _attackName: PaffPatrouille
   _damage: 0
   _unlocked: 1
+  _description: "La photo parle d'elle-m\xEAme."

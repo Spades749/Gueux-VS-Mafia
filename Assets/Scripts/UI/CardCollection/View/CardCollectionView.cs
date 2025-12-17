@@ -51,10 +51,31 @@ namespace UI.CardCollection.View
         #region Private Fields
         
         private List<CollectionCard> instantiatedCards = new List<CollectionCard>();
+        private float originalFontSizeCardName;
+        private float originalFontSizeAtkName;
+        private float originalFontSizeDamage;
+        private bool fontsInitialized = false;
         
         #endregion
 
         #region Unity Lifecycle
+        
+        private void Awake()
+        {
+            // CORRECTION : Initialiser le Model dans Awake au lieu de Start
+            if (controller != null)
+            {
+                // Le controller initialise le Model dans son Awake
+                Debug.Log("[CardCollectionView] Awake - Controller pret");
+            }
+            
+            // Configurer la description avec la bonne taille
+            if (detailDescription != null)
+            {
+                detailDescription.fontSize = 28f;
+                detailDescription.alignment = TextAlignmentOptions.MidlineLeft;
+            }
+        }
         
         private void Start()
         {
@@ -80,7 +101,7 @@ namespace UI.CardCollection.View
             }
             else
             {
-                Debug.LogError("[CardCollectionView] Controller ou Model NULL dans OnEnable !");
+                Debug.LogWarning("[CardCollectionView] Controller ou Model NULL dans OnEnable - Normal si appele avant Awake");
             }
             
             CollectionCard.OnCardClicked += OnCardClicked;
@@ -280,9 +301,16 @@ namespace UI.CardCollection.View
                 return;
             }
             
-            // Instancier les cartes
+            // Instancier les cartes (SEULEMENT les valides)
             foreach (CardData cardData in cards)
             {
+                // VALIDATION : Ignorer les cartes null ou invalides
+                if (cardData == null || string.IsNullOrEmpty(cardData.CardName))
+                {
+                    Debug.LogWarning("[CardCollectionView] CardData invalide ignore");
+                    continue;
+                }
+                
                 CollectionCard card = Instantiate(cardPrefab, cardsContainer);
                 card.Initialize(cardData, controller.Config);
                 instantiatedCards.Add(card);
@@ -340,6 +368,26 @@ namespace UI.CardCollection.View
         #region Card Detail Panel
         
         /// <summary>
+        /// Sauvegarde les tailles de police originales
+        /// </summary>
+        private void InitializeFontSizes()
+        {
+            if (fontsInitialized || cardDetailController == null) return;
+            
+            CardView cardView = cardDetailController.GetComponent<CardView>();
+            if (cardView != null)
+            {
+                // Recuperer les TMP_Text via reflection ou serialized fields
+                // Pour l'instant on utilise des valeurs par defaut
+                originalFontSizeCardName = 24f;
+                originalFontSizeAtkName = 18f;
+                originalFontSizeDamage = 20f;
+                
+                fontsInitialized = true;
+            }
+        }
+        
+        /// <summary>
         /// Affiche les details d'une carte
         /// </summary>
         private void ShowCardDetail(CardData cardData)
@@ -354,12 +402,21 @@ namespace UI.CardCollection.View
             
             cardDetailPanel.SetActive(true);
             
+            // Initialiser les tailles originales si pas encore fait
+            InitializeFontSizes();
+            
             // Mettre a jour le CardController avec les donnees de la carte
             if (cardDetailController != null)
             {
-                // Utiliser Init() pour afficher la carte avec le bon sprite et textes
                 cardDetailController.Init(cardData.CardName, cardData.AttackName, cardData.Damage, cardData.CardName);
-                Debug.Log($"[CardCollectionView] CardController.Init appele avec: {cardData.CardName}, {cardData.AttackName}, {cardData.Damage}");
+                Debug.Log($"[CardCollectionView] CardController.Init appele");
+                
+                // Agrandir les textes proportionnellement
+                if (controller != null && controller.Config != null)
+                {
+                    float scaleFactor = controller.Config.GetDetailScaleFactor();
+                    ScaleCardTexts(scaleFactor);
+                }
             }
             else
             {
@@ -374,6 +431,36 @@ namespace UI.CardCollection.View
             else
             {
                 Debug.LogWarning("[CardCollectionView] detailDescription NULL");
+            }
+        }
+
+        /// <summary>
+        /// Agrandi les textes de la carte proportionnellement
+        /// </summary>
+        private void ScaleCardTexts(float scaleFactor)
+        {
+            if (cardDetailController == null) return;
+            
+            CardView cardView = cardDetailController.GetComponent<CardView>();
+            if (cardView == null) return;
+            
+            // Trouver tous les TMP_Text dans la carte
+            TMP_Text[] texts = cardDetailController.GetComponentsInChildren<TMP_Text>();
+            
+            foreach (TMP_Text text in texts)
+            {
+                if (text.name.Contains("Name") || text.name.Contains("Nom"))
+                {
+                    text.fontSize = originalFontSizeCardName * scaleFactor;
+                }
+                else if (text.name.Contains("Atk"))
+                {
+                    text.fontSize = originalFontSizeAtkName * scaleFactor;
+                }
+                else if (text.name.Contains("Dmg") || text.name.Contains("Damage"))
+                {
+                    text.fontSize = originalFontSizeDamage * scaleFactor;
+                }
             }
         }
 

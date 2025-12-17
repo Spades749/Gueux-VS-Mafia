@@ -7,7 +7,7 @@ using UnityEngine.EventSystems;
 namespace UI.CardCollection.Components
 {
     /// <summary>
-    /// Component pour une carte dans la collection - utilise le prefab Carte 1
+    /// Component pour une carte dans la collection
     /// </summary>
     public class CollectionCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
@@ -52,6 +52,9 @@ namespace UI.CardCollection.Components
             {
                 cardController = GetComponentInChildren<CardController>();
             }
+            
+            // FORCE la desactivation de CardDrag et CardHover au runtime
+            ForceDisableDragAndHover();
         }
         
         #endregion
@@ -63,6 +66,21 @@ namespace UI.CardCollection.Components
         /// </summary>
         public void Initialize(CardData data, CardCollectionConfig config)
         {
+            // VALIDATION : Ignorer les CardData null ou invalides
+            if (data == null)
+            {
+                Debug.LogWarning("[CollectionCard] CardData NULL - Carte ignoree");
+                Destroy(gameObject);
+                return;
+            }
+            
+            if (string.IsNullOrEmpty(data.CardName))
+            {
+                Debug.LogWarning("[CollectionCard] CardData avec nom vide - Carte ignoree");
+                Destroy(gameObject);
+                return;
+            }
+            
             this.cardData = data;
             this.config = config;
             
@@ -80,22 +98,85 @@ namespace UI.CardCollection.Components
         {
             if (cardData == null || config == null) return;
             
-            // Utiliser CardController pour afficher la carte (comme dans ton jeu)
-            if (cardController != null && cardData.IsUnlocked)
+            if (cardData.IsUnlocked)
             {
-                cardController.Init(cardData.CardName, cardData.AttackName, cardData.Damage, cardData.CardName);
+                // Carte debloquee : afficher normalement
+                if (cardController != null)
+                {
+                    cardController.gameObject.SetActive(true);
+                    cardController.Init(cardData.CardName, cardData.AttackName, cardData.Damage, cardData.CardName);
+                    
+                    // CORRECTION : Scaler le CardController pour remplir EXACTEMENT 284x400
+                    ScaleCardToFillParent();
+                }
+                
+                if (lockOverlay != null)
+                {
+                    lockOverlay.SetActive(false);
+                }
             }
-            
-            // Lock overlay
-            if (lockOverlay != null)
+            else
             {
-                lockOverlay.SetActive(!cardData.IsUnlocked);
+                // Carte verrouillée : masquer le CardController, afficher l'overlay
+                if (cardController != null)
+                {
+                    cardController.gameObject.SetActive(false);
+                }
+                
+                if (lockOverlay != null)
+                {
+                    lockOverlay.SetActive(true);
+                }
             }
             
             // Glow (desactive par defaut)
             if (glowOutline != null)
             {
                 glowOutline.enabled = false;
+            }
+        }
+        
+        /// <summary>
+        /// Scale le CardController pour remplir EXACTEMENT la taille du parent
+        /// </summary>
+        private void ScaleCardToFillParent()
+        {
+            if (cardController == null || config == null) return;
+            
+            RectTransform cardRect = cardController.GetComponent<RectTransform>();
+            if (cardRect == null) return;
+            
+            // SOLUTION : Forcer la taille du RectTransform directement
+            cardRect.anchorMin = Vector2.zero;
+            cardRect.anchorMax = Vector2.one;
+            cardRect.sizeDelta = Vector2.zero;
+            cardRect.anchoredPosition = Vector2.zero;
+            cardRect.localScale = Vector3.one;
+            
+            Debug.Log($"[CollectionCard] CardController force a remplir le parent (284x400)");
+        }
+        
+        /// <summary>
+        /// Force la desactivation de CardDrag et CardHover
+        /// </summary>
+        private void ForceDisableDragAndHover()
+        {
+            if (cardController == null) return;
+            
+            // Desactiver CardDrag
+            var cardDrag = cardController.GetComponent<CardDrag>();
+            if (cardDrag != null)
+            {
+                cardDrag.enabled = false;
+                Debug.Log("[CollectionCard] CardDrag force desactive");
+            }
+            
+            // Desactiver CardHover
+            var cardHover = cardController.GetComponent<Cartes.CardHover>();
+            if (cardHover != null)
+            {
+                cardHover.enabled = false;
+                Debug.Log("[CollectionCard] CardHover force desactive");
             }
         }
         

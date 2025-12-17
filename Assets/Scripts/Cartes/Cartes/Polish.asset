@@ -16,4 +16,5 @@ MonoBehaviour:
   _attackName: Manque de calcium
   _damage: -10
   _unlocked: 1
-  _description: 
+  _description: "Herbivore originel, n'aime pas la bagarre et a un manque cons\xE9quent
+    de calcium."

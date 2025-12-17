@@ -38,12 +38,12 @@ namespace UI.CardCollection
 
         #region Layout
         
-        [Header("Layout - Cartes encore plus grosses")]
-        [SerializeField] private int cardsPerRow = 7;
-        [SerializeField] private float cardWidth = 180f;
-        [SerializeField] private float cardHeight = 260f;
-        [SerializeField] private float horizontalSpacing = 15f;
-        [SerializeField] private float verticalSpacing = 15f;
+        [Header("Layout - 5 cartes par rangee")]
+        [SerializeField] private int cardsPerRow = 5;
+        [SerializeField] private float cardWidth = 284f;
+        [SerializeField] private float cardHeight = 400f;
+        [SerializeField] private float horizontalSpacing = 20f;
+        [SerializeField] private float verticalSpacing = 20f;
         
         public int CardsPerRow => cardsPerRow;
         public float CardWidth => cardWidth;
@@ -67,6 +67,25 @@ namespace UI.CardCollection
         public Color GlowColor => glowColor;
         public Vector2 GlowDistance => glowDistance;
         public Vector2 GlowSpread => glowSpread;
+        
+        #endregion
+
+        #region Detail Panel
+        
+        [Header("Detail Panel - Carte plus grosse")]
+        [SerializeField] private float detailCardWidth = 350f;
+        [SerializeField] private float detailCardHeight = 500f;
+        
+        public float DetailCardWidth => detailCardWidth;
+        public float DetailCardHeight => detailCardHeight;
+        
+        /// <summary>
+        /// Calcule le scale factor pour agrandir les textes proportionnellement
+        /// </summary>
+        public float GetDetailScaleFactor()
+        {
+            return detailCardWidth / cardWidth;
+        }
         
         #endregion
     }

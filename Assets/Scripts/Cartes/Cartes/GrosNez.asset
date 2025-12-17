@@ -16,3 +16,5 @@ MonoBehaviour:
   _attackName: Coup de nez
   _damage: 0
   _unlocked: 1
+  _description: "Tellement son nez est gargantuesque, il est capable d'aspirer ses
+    ennemis par ses narines. Il est aussi le fr\xE8re de Piffman."
