@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cardName: Cow
   _attackName: Acide sulfurique
-  _damage: 15
+  _damage: 25
   _unlocked: 1
   _description: "Fatgum son 2\xE8me surnom, sa salive est tellement puante qu'elle
     en devient de l'acide sulfurique."

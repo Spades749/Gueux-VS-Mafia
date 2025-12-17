@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cardName: Piffman
   _attackName: LecheLePiff
-  _damage: 0
+  _damage: 20
   _unlocked: 1
   _description: "Fr\xE8re de GrosNez, lui l\xE8che le piff."

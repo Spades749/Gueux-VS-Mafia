@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cardName: "D\xE9d\xE9d\xE9gradation"
   _attackName: 'Dededepression  '
-  _damage: 0
+  _damage: 20
   _unlocked: 1
   _description: "Injustement critiqu\xE9 mais jamais \xE9gal\xE9."

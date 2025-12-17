@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cardName: Noa le politicien
   _attackName: Ben voyons!
-  _damage: 0
+  _damage: 35
   _unlocked: 1
   _description: "Fan du Z, s'amuse \xE0 d\xE9battre en tant que Bardella's Fan #1."

@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cardName: Furek the honored one
   _attackName: 'Retraite Flamboyante  '
-  _damage: 0
+  _damage: 35
   _unlocked: 1
   _description: "Tellement chill qu'il est au ch\xF4mage depuiiiiiiiiiiiiiiiis."

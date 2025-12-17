@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cardName: Fathi le Magnifique
   _attackName: 'Giga-Paff  '
-  _damage: 0
+  _damage: 50
   _unlocked: 1
   _description: "Fathi a pour habitude d'uriner dans des bouteilles et de manger
     des croquettes. N\xE9anmois, il est toujours pr\xE9sent pour d\xE9gainer et appliquer

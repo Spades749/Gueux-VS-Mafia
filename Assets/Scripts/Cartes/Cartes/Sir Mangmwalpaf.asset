@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cardName: Sir Mangmwalpaf
   _attackName: PaffPatrouille
-  _damage: 0
+  _damage: 60
   _unlocked: 1
   _description: "La photo parle d'elle-m\xEAme."

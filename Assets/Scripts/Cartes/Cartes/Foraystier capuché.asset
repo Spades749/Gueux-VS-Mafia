@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 039421d18b923584ca28872d7c1fec6e, type: 3}
   m_Name: "Foraystier capuch\xE9"
   m_EditorClassIdentifier: 
-  _cardName: 
-  _attackName: 
-  _damage: 0
+  _cardName: "Foraystier capuch\xE9"
+  _attackName: Saut de l'ange
+  _damage: 20
   _unlocked: 1
+  _description: "Perch\xE9 sur les arbres, le foraystier capuch\xE9 attend son heure."

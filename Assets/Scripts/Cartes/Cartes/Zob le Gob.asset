@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Zob le Gob
   m_EditorClassIdentifier: 
   _cardName: Zob Le Gob
-  _attackName: 
-  _damage: 0
+  _attackName: Iron IV
+  _damage: 5
   _unlocked: 1
   _description: "Iron depuis son enfance, un jour on esp\xE8re qu'il atteindra le
     gold sur un jeu."

@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cardName: Mage Blanc
   _attackName: Illumination
-  _damage: 0
+  _damage: 30
   _unlocked: 1
   _description: OTP Shaco + Gooner + ratio.

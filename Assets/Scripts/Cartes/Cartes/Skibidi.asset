@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cardName: Skibidi
   _attackName: Regard noir
-  _damage: 0
+  _damage: 25
   _unlocked: 1
   _description: "Un mec de la g\xE9n\xE9ration Z qui aurait d\xFB naitre en g\xE9n\xE9ration
     Alpha."

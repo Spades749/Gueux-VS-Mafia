@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cardName: Ben le singe codeur
   _attackName: Responsiv blast
-  _damage: 0
+  _damage: 9999
   _unlocked: 0
   _description: "Aime se taper ses meilleurs game Wild Rift en cours pendant que
     ses gueux d'\xE9tudiants bossent le MVC."
