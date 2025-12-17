@@ -27,6 +27,6 @@ MonoBehaviour:
   borderGlowSize: 10
   combatSceneName: Combat
   collectionSceneName: Collection
-  achievementsSceneName: Achievements
+  achievementsSceneName: AchievementsMenu
   optionsSceneName: OptionsMenu
   backgroundVideoPath: Videos/Background.mp4

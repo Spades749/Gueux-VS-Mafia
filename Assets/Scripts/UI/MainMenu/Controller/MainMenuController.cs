@@ -14,6 +14,7 @@ namespace UI.MainMenu.Controller
         private readonly MainMenuModel model;
         private readonly MainMenuConfig config;
         private bool isOptionsMenuOpen = false;
+        private bool isAchievementsMenuOpen = false;
         
         #endregion
 
@@ -67,8 +68,22 @@ namespace UI.MainMenu.Controller
 
         private void HandleAchievementsRequested()
         {
-            Debug.Log("Achievements menu not yet implemented");
-            // SceneLoader.Instance.LoadScene(config.AchievementsSceneName);
+            if (SceneLoader.Instance == null)
+            {
+                return;
+            }
+            
+            // Toggle Options Menu (additive)
+            if (isAchievementsMenuOpen)
+            {
+                SceneLoader.Instance.UnloadScene(config.AchievementsSceneName);
+                isAchievementsMenuOpen = false;
+            }
+            else
+            {
+                SceneLoader.Instance.LoadSceneAdditive(config.AchievementsSceneName);
+                isAchievementsMenuOpen = true;
+            }
         }
 
         private void HandleOptionsRequested()
