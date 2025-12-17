@@ -6,14 +6,16 @@ using UnityEngine.UI;
 public class CardDropFight : MonoBehaviour, IDropHandler
 {
     public static event Action EDropCard;
-    public static event Action<int> EAttack;
+    public static event Action<CardController> EAttack;
 
     public void OnDrop(PointerEventData eventData)
     {
         GameObject dropped = eventData.pointerDrag;
-        Card card = dropped.gameObject.GetComponent<Card>();
+        CardController card = dropped.GetComponent<CardController>();
+
         EDropCard?.Invoke();
-        EAttack?.Invoke(card.Damage);
+        EAttack?.Invoke(card);
+
         Destroy(dropped);
     }
 }
