@@ -1,46 +1,50 @@
-using Fight;
+using System;
 using UnityEngine;
 
-namespace Player
+public class Player : MonoBehaviour
 {
-    public class Player : MonoBehaviour
+    public static event Action<int, int> EUpdateHealthBar;
+
+    [SerializeField] private Animator _animator;
+    private int _health;
+    private int _maxHealth;
+    void Start()
     {
-        [SerializeField] private float moveSpeed = 30f;
+        _health = 100;
+        _maxHealth = _health;
+        CardDropFight.EDropCard += Attack;
+        Enemy.EDamagePlayer += Damage;
+    }
 
-        Vector3 basePos;
-        Vector3 targetPos;
+    private void OnDestroy()
+    {
+        CardDropFight.EDropCard -= Attack;
+        Enemy.EDamagePlayer -= Damage;
+    }
+    void Update()
+    { 
+    }
 
-        void Start()
+    void Attack()
+    {
+        _animator.SetTrigger("attack");
+
+
+        // Instantiate card => Random Card form dictio 
+        //  - Invoke in Main ?
+        //  - Init Here ? 
+    }
+
+    void Damage(int amount)
+    {
+        if (_health - amount <= 0)
         {
-            CardDropFight.EAttack += Attack;
-        }
+            
+            return;
+        } 
 
-        private void OnDestroy()
-        {
-            CardDropFight.EAttack -= Attack;
-        }
+        _health -= amount;
+        EUpdateHealthBar?.Invoke(_health, _maxHealth);
 
-        // Update is called once per frame
-        void Update()
-        { 
-        }
-
-        void Attack()
-        {
-            Vector3 newPosition = transform.localPosition;
-            newPosition.x = Mathf.Lerp(
-                transform.localPosition.x,
-                targetPos.x,
-                moveSpeed * Time.deltaTime
-            );
-            transform.localPosition = newPosition;
-
-            newPosition.x = Mathf.Lerp(
-                transform.localPosition.x,
-                targetPos.x,
-                moveSpeed * Time.deltaTime
-            );
-            transform.localPosition = newPosition;
-        }
     }
 }

@@ -1,0 +1,1261 @@
+fileFormatVersion: 2
+guid: 62d045cc72a46be469c89947ea6b1259
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3406533003106649413
+    second: gold_2_0
+  - first:
+      213: 1231310990303450285
+    second: gold_2_1
+  - first:
+      213: 1222623988329500839
+    second: gold_2_2
+  - first:
+      213: -5688066460072422066
+    second: gold_2_3
+  - first:
+      213: 8372404016256807319
+    second: gold_2_4
+  - first:
+      213: -7006862120094385143
+    second: gold_2_5
+  - first:
+      213: -1053512747235601760
+    second: gold_2_6
+  - first:
+      213: -8671066449217805312
+    second: gold_2_7
+  - first:
+      213: 2416953300484555738
+    second: gold_2_8
+  - first:
+      213: 863873258970604214
+    second: gold_2_9
+  - first:
+      213: -1994641003250040782
+    second: gold_2_10
+  - first:
+      213: -1074318759376123290
+    second: gold_2_11
+  - first:
+      213: -2536974677165658821
+    second: gold_2_12
+  - first:
+      213: 4048348080782197481
+    second: gold_2_13
+  - first:
+      213: -214997633029184888
+    second: gold_2_14
+  - first:
+      213: -1378126264394376158
+    second: gold_2_15
+  - first:
+      213: -4391552051032467070
+    second: gold_2_16
+  - first:
+      213: -7692613677363519239
+    second: gold_2_17
+  - first:
+      213: -7796486204337518049
+    second: gold_2_18
+  - first:
+      213: 827681869272015303
+    second: gold_2_19
+  - first:
+      213: 2584640293234516722
+    second: gold_2_20
+  - first:
+      213: -6186835018517547418
+    second: gold_2_21
+  - first:
+      213: -9022337135548127048
+    second: gold_2_22
+  - first:
+      213: -5485209770510438201
+    second: gold_2_23
+  - first:
+      213: -690819295585461559
+    second: gold_2_24
+  - first:
+      213: 191437227027786924
+    second: gold_2_25
+  - first:
+      213: -6815535227428550911
+    second: gold_2_26
+  - first:
+      213: 7726063537935117221
+    second: gold_2_27
+  - first:
+      213: 1272777871542035828
+    second: gold_2_28
+  - first:
+      213: 419915608371933467
+    second: gold_2_29
+  - first:
+      213: -6483172836085836287
+    second: gold_2_30
+  - first:
+      213: 6750149998473861197
+    second: gold_2_31
+  - first:
+      213: 3371222500517362426
+    second: gold_2_32
+  - first:
+      213: -963422318041170601
+    second: gold_2_33
+  - first:
+      213: -3328892362994949760
+    second: gold_2_34
+  - first:
+      213: -9116555400088275677
+    second: gold_2_35
+  - first:
+      213: 4871227086010509021
+    second: gold_2_36
+  - first:
+      213: 6037799162053737181
+    second: gold_2_37
+  - first:
+      213: -3215956042303146620
+    second: gold_2_38
+  - first:
+      213: 5518597626869396723
+    second: gold_2_39
+  - first:
+      213: -3971915795723175242
+    second: gold_2_40
+  - first:
+      213: 4668516457732116038
+    second: gold_2_41
+  - first:
+      213: -2934593963577044216
+    second: gold_2_42
+  - first:
+      213: -7233988649882864577
+    second: gold_2_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gold_2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 345
+        width: 16
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54501ddb7bf664f20800000000000000
+      internalID: 3406533003106649413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_1
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 341
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4521962de761110800000000000000
+      internalID: 1231310990303450285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_2
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 344
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a050462a02a7f010800000000000000
+      internalID: 1222623988329500839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_3
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 342
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e45d194f0bdef01b0800000000000000
+      internalID: -5688066460072422066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_4
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 345
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7917a090811c03470800000000000000
+      internalID: 8372404016256807319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_5
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 341
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90c32a59600a2ce90800000000000000
+      internalID: -7006862120094385143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_6
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 341
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a21da6fcbb2161f0800000000000000
+      internalID: -1053512747235601760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_7
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 342
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 004a096710f2aa780800000000000000
+      internalID: -8671066449217805312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_8
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 316
+        width: 41
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad30712a83eba8120800000000000000
+      internalID: 2416953300484555738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_9
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 345
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b2e6ebe6281dfb00800000000000000
+      internalID: 863873258970604214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_10
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 341
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2304ada539c9154e0800000000000000
+      internalID: -1994641003250040782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_11
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 344
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66a09d3c7c04711f0800000000000000
+      internalID: -1074318759376123290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_12
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 342
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3d216bf8fadaccd0800000000000000
+      internalID: -2536974677165658821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_13
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 341
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e24822612f9e2830800000000000000
+      internalID: 4048348080782197481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_14
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 341
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 882eeb7bacc240df0800000000000000
+      internalID: -214997633029184888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_15
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 342
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22c1323d679efdce0800000000000000
+      internalID: -1378126264394376158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_16
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 345
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28952915da21e03c0800000000000000
+      internalID: -4391552051032467070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_17
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 342
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0af6e1e985e3590800000000000000
+      internalID: -7692613677363519239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_18
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 340
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a8a3eca115dc390800000000000000
+      internalID: -7796486204337518049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_19
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 342
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c16dfc56448c7b00800000000000000
+      internalID: 827681869272015303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_20
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 340
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2a76617ac7ed320800000000000000
+      internalID: 2584640293234516722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_21
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 344
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66670557452f32aa0800000000000000
+      internalID: -6186835018517547418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_22
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 342
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b8a6d77d283ac280800000000000000
+      internalID: -9022337135548127048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_23
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 345
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c0393e86ce90e3b0800000000000000
+      internalID: -5485209770510438201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_24
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 341
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca94a2c287b966f0800000000000000
+      internalID: -690819295585461559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_25
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 344
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cace6c9c42f18a200800000000000000
+      internalID: 191437227027786924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_26
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 342
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 107c5f622da5a61a0800000000000000
+      internalID: -6815535227428550911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_27
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 340
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab68b27add783b60800000000000000
+      internalID: 7726063537935117221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_28
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 340
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 475ad3f0bb0d9a110800000000000000
+      internalID: 1272777871542035828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_29
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 341
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b11b6a06507d3d500800000000000000
+      internalID: 419915608371933467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_30
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 342
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10654a7a7a42706a0800000000000000
+      internalID: -6483172836085836287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_31
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 345
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4853a7e8a95dad50800000000000000
+      internalID: 6750149998473861197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_32
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 341
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afa3422b00df8ce20800000000000000
+      internalID: 3371222500517362426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_33
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 344
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75df874918c31a2f0800000000000000
+      internalID: -963422318041170601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_34
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 342
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 081ec2878066dc1d0800000000000000
+      internalID: -3328892362994949760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_35
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 341
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 325b19a4a2d7b7180800000000000000
+      internalID: -9116555400088275677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 465
+        height: 342
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd6eae1d9331a9340800000000000000
+      internalID: 4871227086010509021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_37
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 322
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda3d5729529ac350800000000000000
+      internalID: 6037799162053737181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_38
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 303
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 485ff35b401ae53d0800000000000000
+      internalID: -3215956042303146620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_39
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 213
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f43dd78d4ff59c40800000000000000
+      internalID: 5518597626869396723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_40
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 162
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ba382eb0abe0e8c0800000000000000
+      internalID: -3971915795723175242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_41
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 141
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64e0033cbf6e9c040800000000000000
+      internalID: 4668516457732116038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_42
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 123
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8031cf8965a3647d0800000000000000
+      internalID: -2934593963577044216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gold_2_43
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 38
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f34368676a5bb9b90800000000000000
+      internalID: -7233988649882864577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gold_2_0: 3406533003106649413
+      gold_2_1: 1231310990303450285
+      gold_2_10: -1994641003250040782
+      gold_2_11: -1074318759376123290
+      gold_2_12: -2536974677165658821
+      gold_2_13: 4048348080782197481
+      gold_2_14: -214997633029184888
+      gold_2_15: -1378126264394376158
+      gold_2_16: -4391552051032467070
+      gold_2_17: -7692613677363519239
+      gold_2_18: -7796486204337518049
+      gold_2_19: 827681869272015303
+      gold_2_2: 1222623988329500839
+      gold_2_20: 2584640293234516722
+      gold_2_21: -6186835018517547418
+      gold_2_22: -9022337135548127048
+      gold_2_23: -5485209770510438201
+      gold_2_24: -690819295585461559
+      gold_2_25: 191437227027786924
+      gold_2_26: -6815535227428550911
+      gold_2_27: 7726063537935117221
+      gold_2_28: 1272777871542035828
+      gold_2_29: 419915608371933467
+      gold_2_3: -5688066460072422066
+      gold_2_30: -6483172836085836287
+      gold_2_31: 6750149998473861197
+      gold_2_32: 3371222500517362426
+      gold_2_33: -963422318041170601
+      gold_2_34: -3328892362994949760
+      gold_2_35: -9116555400088275677
+      gold_2_36: 4871227086010509021
+      gold_2_37: 6037799162053737181
+      gold_2_38: -3215956042303146620
+      gold_2_39: 5518597626869396723
+      gold_2_4: 8372404016256807319
+      gold_2_40: -3971915795723175242
+      gold_2_41: 4668516457732116038
+      gold_2_42: -2934593963577044216
+      gold_2_43: -7233988649882864577
+      gold_2_5: -7006862120094385143
+      gold_2_6: -1053512747235601760
+      gold_2_7: -8671066449217805312
+      gold_2_8: 2416953300484555738
+      gold_2_9: 863873258970604214
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
