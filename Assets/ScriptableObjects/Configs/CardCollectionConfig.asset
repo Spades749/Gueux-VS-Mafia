@@ -36,6 +36,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 24ce55e50024cf44b8cb19a1b598b431, type: 2}
   - {fileID: 11400000, guid: 1c358c0b712795949bfbee34fe3d9aaa, type: 2}
   - {fileID: 11400000, guid: 8c0aa51d08bd10344b0ced7415aae71c, type: 2}
+  - {fileID: 11400000, guid: 33404bfc2f9461c4780b645a54a1d9ca, type: 2}
   backgroundColor: {r: 0.15, g: 0.15, b: 0.15, a: 0.95}
   violetPastel: {r: 0.72, g: 0.58, b: 0.96, a: 1}
   cardBackgroundColor: {r: 1, g: 1, b: 1, a: 1}
@@ -51,3 +52,5 @@ MonoBehaviour:
   glowColor: {r: 0.72, g: 0.58, b: 0.96, a: 1}
   glowDistance: {x: 0, y: 0}
   glowSpread: {x: 5, y: 5}
+  detailCardWidth: 350
+  detailCardHeight: 500
