@@ -16,4 +16,4 @@ MonoBehaviour:
   _attackName: 'Allocation familiale '
   _damage: 25
   _unlocked: 1
-  _description: 
+  _description: Hacker, il a leak les infos de la CAF.
