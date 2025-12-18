@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 039421d18b923584ca28872d7c1fec6e, type: 3}
+  m_Name: Racaillou
+  m_EditorClassIdentifier: 
+  _cardName: Racaillou
+  _attackName: Aypierre prime
+  _damage: 60
+  _unlocked: 1
+  _description: "O\xF9 sont ses beaux cheveux ? Seul Aypierre sait, trouvez les !
+    Il les a laiss\xE9 quelque part dans ce monde."

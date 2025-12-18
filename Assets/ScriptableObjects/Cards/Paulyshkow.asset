@@ -15,7 +15,7 @@ MonoBehaviour:
   _cardName: Paulyshkow
   _attackName: "5g de coca\xEFne"
   _damage: 999
-  _unlocked: 1
+  _unlocked: 0
   _description: "Fusion de Polish et de Cow, l'acide sulfurique et le calcium ont
     fusionn\xE9 pour former de la coca\xEFne. Leur forme final fait tellement de
     d\xE9g\xE2ts mentaux qu'ils en one shot n'importe quel adversaire."
