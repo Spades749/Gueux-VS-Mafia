@@ -18,5 +18,6 @@ public class PlayerHealthBar : MonoBehaviour
     private void UpdateHealthBar(int _current, int max)
     {
         _hpBar.fillAmount = (float)_current / max;
+        Debug.Log("Degat");
     }
 }

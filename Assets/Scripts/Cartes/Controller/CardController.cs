@@ -5,7 +5,7 @@ public class CardController : MonoBehaviour
     private CardModel _model;
     private CardView _view;
 
-    public int Damage => _model?.Damage ?? 0;
+    public int Damage => _model?.Damage ?? 10;
     public Sprite Sprite => _view?.CurrentSprite;
 
     private void Awake()
