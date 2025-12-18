@@ -46,6 +46,7 @@ namespace Core
         #region Private Fields
         
         private AchievementsModel achievementsModel;
+        public AchievementsModel AchievementsModel => achievementsModel;
         private bool isInitialized = false;
         
         #endregion

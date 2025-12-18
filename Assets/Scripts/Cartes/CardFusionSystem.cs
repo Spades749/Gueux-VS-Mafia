@@ -63,13 +63,13 @@ public class CardFusionSystem : MonoBehaviour, IDropHandler
         // Polish + Cow = Polyshkow
         if ((card1 == "Polish" && card2 == "Cow") || (card1 == "Cow" && card2 == "Polish"))
         {
-            return "Polyshkow";
+            return "Paulyshkow";
         }
         
         // Polosh (typo possible) + Cow = Polyshkow
         if ((card1 == "Polosh" && card2 == "Cow") || (card1 == "Cow" && card2 == "Polosh"))
         {
-            return "Polyshkow";
+            return "Paulyshkow";
         }
         
         // Ajouter d'autres recettes ici

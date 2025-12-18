@@ -6,7 +6,8 @@ using TMPro;
 namespace UI.Achievements
 {
     /// <summary>
-    /// Notification de succes style Steam en bas a droite
+    /// Notification de succes style Steam en HAUT a droite
+    /// Slide depuis la droite, reste 5 secondes, repart vers la droite
     /// </summary>
     public class AchievementNotification : MonoBehaviour
     {
@@ -14,6 +15,7 @@ namespace UI.Achievements
         
         [Header("UI References")]
         [SerializeField] private RectTransform notificationPanel;
+        [SerializeField] private Image backgroundImage;
         [SerializeField] private Image iconImage;
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private TMP_Text achievementNameText;
@@ -21,11 +23,14 @@ namespace UI.Achievements
         
         [Header("Animation Settings")]
         [SerializeField] private float displayDuration = 5f;
-        [SerializeField] private float slideSpeed = 1000f;
+        [SerializeField] private float slideSpeed = 1200f;
         [SerializeField] private float fadeDuration = 0.3f;
         
         [Header("Audio")]
         [SerializeField] private AudioClip notificationSound;
+        
+        [Header("Debug")]
+        [SerializeField] private bool showDebugLogs = true;
         
         #endregion
 
@@ -34,6 +39,7 @@ namespace UI.Achievements
         private Vector2 hiddenPosition;
         private Vector2 visiblePosition;
         private Coroutine currentNotificationCoroutine;
+        private bool isInitialized = false;
         
         #endregion
 
@@ -41,6 +47,33 @@ namespace UI.Achievements
         
         private void Awake()
         {
+            InitializeComponent();
+        }
+
+        private void OnEnable()
+        {
+            // S'abonner a l'event de l'AchievementManager
+            Core.AchievementManager.OnAchievementUnlocked += ShowNotification;
+            
+            if (showDebugLogs)
+            {
+                Debug.Log("[AchievementNotification] Subscribed to AchievementManager.OnAchievementUnlocked");
+            }
+        }
+
+        private void OnDisable()
+        {
+            // Se desabonner
+            Core.AchievementManager.OnAchievementUnlocked -= ShowNotification;
+        }
+        
+        #endregion
+
+        #region Initialization
+        
+        private void InitializeComponent()
+        {
+            // Auto-assign si necessaire
             if (notificationPanel == null)
             {
                 notificationPanel = GetComponent<RectTransform>();
@@ -59,33 +92,39 @@ namespace UI.Achievements
             CalculatePositions();
             
             // Cacher au depart
-            HideImmediate();
+            canvasGroup.alpha = 0f;
+            notificationPanel.anchoredPosition = hiddenPosition;
+            
+            isInitialized = true;
+            
+            if (showDebugLogs)
+            {
+                Debug.Log("[AchievementNotification] Initialized - Ready");
+            }
         }
 
-        private void OnEnable()
-        {
-            Core.AchievementManager.OnAchievementUnlocked += ShowNotification;
-        }
-
-        private void OnDisable()
-        {
-            Core.AchievementManager.OnAchievementUnlocked -= ShowNotification;
-        }
-        
-        #endregion
-
-        #region Position Calculation
-        
         private void CalculatePositions()
         {
             if (notificationPanel == null) return;
             
-            // Position visible : en bas a droite
-            visiblePosition = new Vector2(-20f, 20f); // 20px de marge
+            // HAUT DROITE
+            notificationPanel.anchorMin = new Vector2(1f, 1f); // Coin haut droite
+            notificationPanel.anchorMax = new Vector2(1f, 1f);
+            notificationPanel.pivot = new Vector2(1f, 1f);
+            
+            // Position visible : en haut a droite avec marge
+            visiblePosition = new Vector2(-20f, -20f); // -20px du bord
             
             // Position cachee : hors ecran a droite
             float panelWidth = notificationPanel.rect.width;
-            hiddenPosition = new Vector2(panelWidth + 50f, 20f);
+            hiddenPosition = new Vector2(panelWidth + 50f, -20f);
+            
+            if (showDebugLogs)
+            {
+                Debug.Log($"[AchievementNotification] Positions calculated:");
+                Debug.Log($"  Visible: {visiblePosition}");
+                Debug.Log($"  Hidden: {hiddenPosition}");
+            }
         }
         
         #endregion
@@ -97,45 +136,60 @@ namespace UI.Achievements
         /// </summary>
         public void ShowNotification(string achievementId, string achievementTitle, Sprite icon)
         {
-            // Arreter l'ancienne notification si elle existe
+            if (!isInitialized)
+            {
+                Debug.LogError("[AchievementNotification] Not initialized!");
+                return;
+            }
+            
+            if (showDebugLogs)
+            {
+                Debug.Log($"[AchievementNotification] ShowNotification: {achievementTitle}");
+            }
+            
+            // Arreter l'ancienne notification
             if (currentNotificationCoroutine != null)
             {
                 StopCoroutine(currentNotificationCoroutine);
             }
             
-            // Demarrer la nouvelle notification
+            // Demarrer la nouvelle
             currentNotificationCoroutine = StartCoroutine(ShowNotificationCoroutine(achievementId, achievementTitle, icon));
         }
 
         private IEnumerator ShowNotificationCoroutine(string achievementId, string achievementTitle, Sprite icon)
         {
             // Setup du contenu
-            SetupNotificationContent(achievementTitle, icon);
+            SetupContent(achievementTitle, icon);
             
             // Jouer le son
-            PlayNotificationSound();
+            PlaySound();
             
             // Position initiale (cachee)
             notificationPanel.anchoredPosition = hiddenPosition;
             canvasGroup.alpha = 1f;
-            gameObject.SetActive(true);
             
-            // Slide depuis la droite
+            // SLIDE IN depuis la droite
             yield return StartCoroutine(SlideToPosition(visiblePosition));
+            
+            if (showDebugLogs)
+            {
+                Debug.Log("[AchievementNotification] Notification visible - waiting...");
+            }
             
             // Attendre
             yield return new WaitForSeconds(displayDuration);
             
-            // Fade out + slide vers la droite
-            yield return StartCoroutine(FadeAndSlideOut());
+            // SLIDE OUT vers la droite
+            yield return StartCoroutine(SlideAndFadeOut());
             
-            // Cacher
-            gameObject.SetActive(false);
+            // Reset
+            canvasGroup.alpha = 0f;
             
             currentNotificationCoroutine = null;
         }
 
-        private void SetupNotificationContent(string achievementTitle, Sprite icon)
+        private void SetupContent(string achievementTitle, Sprite icon)
         {
             // Titre
             if (titleText != null)
@@ -159,26 +213,11 @@ namespace UI.Achievements
                 }
                 else
                 {
-                    // Icone par defaut (cercle violet)
+                    // Couleur violette par defaut
                     iconImage.sprite = null;
                     iconImage.color = new Color(0.72f, 0.58f, 0.96f, 1f);
                 }
             }
-        }
-
-        private void HideImmediate()
-        {
-            if (notificationPanel != null)
-            {
-                notificationPanel.anchoredPosition = hiddenPosition;
-            }
-            
-            if (canvasGroup != null)
-            {
-                canvasGroup.alpha = 0f;
-            }
-            
-            gameObject.SetActive(false);
         }
         
         #endregion
@@ -198,7 +237,7 @@ namespace UI.Achievements
                 elapsed += Time.deltaTime;
                 float t = elapsed / duration;
                 
-                // Ease out
+                // Ease out cubic
                 t = 1f - Mathf.Pow(1f - t, 3f);
                 
                 notificationPanel.anchoredPosition = Vector2.Lerp(startPosition, targetPosition, t);
@@ -209,7 +248,7 @@ namespace UI.Achievements
             notificationPanel.anchoredPosition = targetPosition;
         }
 
-        private IEnumerator FadeAndSlideOut()
+        private IEnumerator SlideAndFadeOut()
         {
             Vector2 startPosition = notificationPanel.anchoredPosition;
             float startAlpha = canvasGroup.alpha;
@@ -238,12 +277,11 @@ namespace UI.Achievements
 
         #region Audio
         
-        private void PlayNotificationSound()
+        private void PlaySound()
         {
             if (notificationSound != null && Audio.AudioManager.Instance != null)
             {
-                // Jouer le son via AudioManager
-                Audio.AudioManager.Instance.PlayButtonClick(); // Utiliser le son de click pour l'instant
+                Audio.AudioManager.Instance.PlayButtonClick();
             }
         }
         
@@ -252,17 +290,12 @@ namespace UI.Achievements
         #region Public API
         
         /// <summary>
-        /// Force la fermeture de la notification
+        /// Test manuel de la notification
         /// </summary>
-        public void ForceClose()
+        [ContextMenu("Test Notification")]
+        public void TestNotification()
         {
-            if (currentNotificationCoroutine != null)
-            {
-                StopCoroutine(currentNotificationCoroutine);
-                currentNotificationCoroutine = null;
-            }
-            
-            HideImmediate();
+            ShowNotification("test", "Test Notification !", null);
         }
         
         #endregion

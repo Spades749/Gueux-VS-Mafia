@@ -241,13 +241,37 @@ namespace Core
 
         private UI.Achievements.Model.AchievementData GetAchievementData(string id)
         {
-            if (GameManager.Instance != null)
+            if (GameManager.Instance != null && GameManager.Instance.AchievementsModel != null)
             {
-                // Acceder au AchievementsModel via le GameManager
-                // Pour simplifier, on retourne null et la notification utilisera des valeurs par defaut
-                return null;
+                var achievement = GameManager.Instance.AchievementsModel.GetAchievementById(id);
+
+                if (achievement != null)
+                {
+                    Debug.Log($"[AchievementManager] Found achievement: {achievement.title}");
+                    return achievement;
+                }
+                else
+                {
+                    Debug.LogWarning($"[AchievementManager] Achievement not found: {id}");
+                }
             }
-            return null;
+            
+            Debug.LogWarning($"[AchievementManager] GameManager null, using fallback for: {id}");
+            return new UI.Achievements.Model.AchievementData(id, GetFallbackTitle(id), "Achievement unlocked");
+        }
+
+        private string GetFallbackTitle(string id)
+        {
+            switch (id)
+            {
+                case "noob": return "Noob";
+                case "iron_iv": return "Iron IV";
+                case "one_punch_gueux": return "One Punch Gueux";
+                case "rapace_prime": return "Rapace Prime";
+                case "ben": return "Ben";
+                case "fusion": return "Fuuuuuuuuuuusion !";
+                default: return id;
+            }
         }
         
         #endregion

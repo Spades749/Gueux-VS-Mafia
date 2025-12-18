@@ -10,6 +10,7 @@ namespace UI.Achievements.View
 {
     /// <summary>
     /// Vue du menu Succes avec ScrollView horizontal
+    /// MODIFIE : Ajout du bouton Reset (BUILD-SAFE)
     /// </summary>
     public class AchievementsMenuView : MonoBehaviour
     {
@@ -24,6 +25,10 @@ namespace UI.Achievements.View
         [SerializeField] private TMP_Text progressText;
         [SerializeField] private Image progressFillImage;
         [SerializeField] private Button closeButton;
+        [SerializeField] private Button resetButton; // NOUVEAU
+        [SerializeField] private GameObject confirmationPanel; // NOUVEAU : Panel de confirmation
+        [SerializeField] private Button confirmYesButton; // NOUVEAU
+        [SerializeField] private Button confirmNoButton; // NOUVEAU
         [SerializeField] private Scrollbar horizontalScrollbar;
         
         [Header("Input")]
@@ -38,6 +43,12 @@ namespace UI.Achievements.View
             InitializeView();
             SetupListeners();
             UpdateProgressBar();
+            
+            // Cacher le panel de confirmation au depart
+            if (confirmationPanel != null)
+            {
+                confirmationPanel.SetActive(false);
+            }
         }
 
         private void OnEnable()
@@ -76,6 +87,21 @@ namespace UI.Achievements.View
             {
                 closeButton.onClick.RemoveListener(OnCloseClicked);
             }
+            
+            if (resetButton != null)
+            {
+                resetButton.onClick.RemoveListener(OnResetClicked);
+            }
+            
+            if (confirmYesButton != null)
+            {
+                confirmYesButton.onClick.RemoveListener(OnConfirmYes);
+            }
+            
+            if (confirmNoButton != null)
+            {
+                confirmNoButton.onClick.RemoveListener(OnConfirmNo);
+            }
         }
         
         #endregion
@@ -111,6 +137,23 @@ namespace UI.Achievements.View
             if (closeButton != null)
             {
                 closeButton.onClick.AddListener(OnCloseClicked);
+            }
+            
+            // NOUVEAU : Bouton Reset
+            if (resetButton != null)
+            {
+                resetButton.onClick.AddListener(OnResetClicked);
+            }
+            
+            // NOUVEAU : Boutons de confirmation
+            if (confirmYesButton != null)
+            {
+                confirmYesButton.onClick.AddListener(OnConfirmYes);
+            }
+            
+            if (confirmNoButton != null)
+            {
+                confirmNoButton.onClick.AddListener(OnConfirmNo);
             }
         }
         
@@ -187,11 +230,112 @@ namespace UI.Achievements.View
         }
 
         /// <summary>
+        /// NOUVEAU : Callback du bouton Reset
+        /// </summary>
+        private void OnResetClicked()
+        {
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayButtonClick();
+            }
+            
+            // Afficher le panel de confirmation
+            if (confirmationPanel != null)
+            {
+                confirmationPanel.SetActive(true);
+            }
+            else
+            {
+                // Si pas de panel, reset direct (MODE DEBUG)
+                Debug.LogWarning("[AchievementsMenuView] No confirmation panel - Resetting directly");
+                ResetAllAchievements();
+            }
+        }
+
+        /// <summary>
+        /// NOUVEAU : Confirmation Oui
+        /// </summary>
+        private void OnConfirmYes()
+        {
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayButtonClick();
+            }
+            
+            // Cacher le panel
+            if (confirmationPanel != null)
+            {
+                confirmationPanel.SetActive(false);
+            }
+            
+            // Reset
+            ResetAllAchievements();
+        }
+
+        /// <summary>
+        /// NOUVEAU : Confirmation Non
+        /// </summary>
+        private void OnConfirmNo()
+        {
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayButtonClick();
+            }
+            
+            // Cacher le panel
+            if (confirmationPanel != null)
+            {
+                confirmationPanel.SetActive(false);
+            }
+        }
+
+        /// <summary>
         /// Callback de la touche Echap
         /// </summary>
         private void OnEscapePerformed(InputAction.CallbackContext context)
         {
-            CloseMenu();
+            // Si panel confirmation ouvert, le fermer
+            if (confirmationPanel != null && confirmationPanel.activeSelf)
+            {
+                confirmationPanel.SetActive(false);
+            }
+            else
+            {
+                CloseMenu();
+            }
+        }
+        
+        #endregion
+
+        #region Reset Achievements
+        
+        /// <summary>
+        /// Reset tous les succes
+        /// </summary>
+        private void ResetAllAchievements()
+        {
+            // Reset le controller
+            if (controller != null)
+            {
+                controller.ResetAllAchievements();
+            }
+            
+            // Reset les progress data
+            global::Achievements.AchievementProgressData.ResetAll();
+            
+            // Refresh toutes les cartes
+            foreach (var card in achievementCards)
+            {
+                if (card != null)
+                {
+                    card.Refresh();
+                }
+            }
+            
+            // Mettre a jour la progress bar
+            UpdateProgressBar();
+            
+            Debug.Log("[AchievementsMenuView] Tous les succès ont été reset !");
         }
         
         #endregion
