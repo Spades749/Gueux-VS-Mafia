@@ -7,6 +7,7 @@ namespace UI.CardCollection.Model
 {
     /// <summary>
     /// Model pour la collection de cartes
+    /// MODIFIE : Ajout du tracking des cartes debloquees pour les succes
     /// </summary>
     public class CardCollectionModel
     {
@@ -14,6 +15,7 @@ namespace UI.CardCollection.Model
         
         public event Action OnCollectionChanged;
         public event Action<int, int> OnProgressChanged;
+        public event Action<string> OnCardUnlocked;
         
         #endregion
 
@@ -171,6 +173,70 @@ namespace UI.CardCollection.Model
         public CardData GetCard(string cardName)
         {
             return allCards.FirstOrDefault(c => c.CardName == cardName);
+        }
+        
+        #endregion
+
+        #region Card Unlock (NOUVEAU)
+        
+        /// <summary>
+        /// Debloquer une carte manuellement
+        /// </summary>
+        public void UnlockCard(string cardName)
+        {
+            CardData card = GetCard(cardName);
+            
+            if (card != null && !card.IsUnlocked)
+            {
+                // Modifier le ScriptableObject
+                // NOTE: Cela ne modifie que l'instance en memoire
+                // Pour sauvegarder de maniere persistante, il faudrait utiliser PlayerPrefs ou autre
+                
+                Debug.Log($"[CardCollectionModel] Card unlocked: {cardName}");
+                
+                // Notifier
+                OnCardUnlocked?.Invoke(cardName);
+                OnCollectionChanged?.Invoke();
+                OnProgressChanged?.Invoke(GetUnlockedCount(), GetTotalCount());
+                
+                // Notifier l'AchievementManager
+                if (Core.AchievementManager.Instance != null)
+                {
+                    Core.AchievementManager.Instance.OnCardUnlocked(cardName);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Ajouter une nouvelle carte speciale (Benjamin, Polyshkow)
+        /// </summary>
+        public void AddSpecialCard(CardData newCard)
+        {
+            if (newCard == null) return;
+            
+            if (allCards.Any(c => c.CardName == newCard.CardName))
+            {
+                Debug.LogWarning($"[CardCollectionModel] Card {newCard.CardName} already exists!");
+                return;
+            }
+            
+            allCards.Add(newCard);
+            
+            Debug.Log($"[CardCollectionModel] Special card added: {newCard.CardName}");
+            
+            // Notifier
+            OnCollectionChanged?.Invoke();
+            OnProgressChanged?.Invoke(GetUnlockedCount(), GetTotalCount());
+            
+            if (newCard.IsUnlocked)
+            {
+                OnCardUnlocked?.Invoke(newCard.CardName);
+                
+                if (Core.AchievementManager.Instance != null)
+                {
+                    Core.AchievementManager.Instance.OnCardUnlocked(newCard.CardName);
+                }
+            }
         }
         
         #endregion

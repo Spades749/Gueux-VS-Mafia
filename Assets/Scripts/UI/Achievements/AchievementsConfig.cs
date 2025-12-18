@@ -4,81 +4,67 @@ using UI.Achievements.Model;
 namespace UI.Achievements
 {
     /// <summary>
-    /// Configuration du menu Succes
+    /// Configuration des succes avec les 6 nouveaux succes
     /// </summary>
-    [CreateAssetMenu(fileName = "AchievementsConfig", menuName = "Gueux VS Mafia/Achievements/Achievements Config")]
+    [CreateAssetMenu(fileName = "AchievementsConfig", menuName = "Gueux VS Mafia/Achievements Config")]
     public class AchievementsConfig : ScriptableObject
     {
-        #region Achievements Definition
-
-        [Header("Succes")]
-        [Tooltip("Liste des 4 succes du jeu")]
+        #region Achievements
+        
+        [Header("Achievements")]
         public AchievementData[] achievements = new AchievementData[]
         {
-            new AchievementData("first_boss", "Premier Boss Vaincu", "Battez votre premier boss"),
-            new AchievementData("first_death", "Première Défaite", "Perdez votre premier combat"),
-            new AchievementData("one_tap", "One Tap", "Éliminez un ennemi en un coup"),
-            new AchievementData("all_cards", "Collection Complète", "Obtenez 100% des cartes")
+            new AchievementData("noob", "Noob", "Faire sa premiÃ¨re mort"),
+            new AchievementData("iron_iv", "Iron IV", "Mourir 5 fois"),
+            new AchievementData("one_punch_gueux", "One Punch Gueux", "One shot un boss"),
+            new AchievementData("rapace_prime", "Rapace Prime", "DÃ©bloquer toutes les cartes"),
+            new AchievementData("ben", "Ben", "DÃ©bloquer Benjamin le singe codeur"),
+            new AchievementData("fusion", "Fuuuuuuuuuuusion !", "Fusionner Polish et Cow")
         };
-
+        
         #endregion
 
-        #region UI Colors - Violet Pastel Theme
-
-        [Header("Couleurs UI")]
-        public Color violetPastel = new Color(0.72f, 0.58f, 0.96f, 1f);
+        #region Colors
+        
+        [Header("Colors")]
         public Color backgroundColor = new Color(0.15f, 0.15f, 0.15f, 0.95f);
+        public Color violetPastel = new Color(0.72f, 0.58f, 0.96f, 1f);
         public Color cardBackgroundColor = Color.white;
-        public Color cardBorderColor = new Color(0.85f, 0.85f, 0.85f, 1f);
         public Color textColor = Color.black;
         public Color textLockedColor = new Color(0.5f, 0.5f, 0.5f, 1f);
-
+        
         #endregion
 
-        #region Card Dimensions
-
-        [Header("Dimensions des cartes")]
-        public Vector2 cardSize = new Vector2(250, 350);
-        public float cardSpacing = 30f;
-        public float iconSize = 150f;
-
-        #endregion
-
-        #region Progress Bar
-
-        [Header("Barre de Progression")]
-        public Vector2 progressBarPosition = new Vector2(-50, -50); // Haut droite
-        public Vector2 progressBarSize = new Vector2(250, 40);
-
+        #region Layout
+        
+        [Header("Layout")]
+        public float cardWidth = 300f;
+        public float cardHeight = 400f;
+        public float cardSpacing = 20f;
+        
         #endregion
 
         #region Hover Animation
-
-        [Header("Animation Hover")]
+        
+        [Header("Hover Animation")]
         public float hoverScale = 1.05f;
-        public float hoverDuration = 0.15f;
-
+        public float hoverDuration = 0.2f;
+        
         #endregion
 
-        #region Helper Methods
-
-        public int GetTotalAchievementsCount()
+        #region Validation
+        
+        private void OnValidate()
         {
-            return achievements.Length;
-        }
-
-        public AchievementData GetAchievementById(string id)
-        {
-            foreach (var achievement in achievements)
+            for (int i = 0; i < achievements.Length; i++)
             {
-                if (achievement.id == id)
+                if (string.IsNullOrEmpty(achievements[i].id))
                 {
-                    return achievement;
+                    Debug.LogWarning($"Achievement at index {i} has no ID!");
                 }
             }
-            return null;
         }
-
+        
         #endregion
     }
 }

@@ -1,5 +1,5 @@
 // WaveController.cs
-// Contrôleur qui gère le système de vagues et le spawn des ennemis
+// Controleur qui gere le systeme de vagues et le spawn des ennemis
 
 using System;
 using System.Collections;
@@ -7,7 +7,6 @@ using UnityEngine;
 
 public class WaveController : MonoBehaviour
 {
-
     public static event Action EOnPlayerVictory;
 
     private WaveModel _model;
@@ -15,7 +14,7 @@ public class WaveController : MonoBehaviour
 
     [Header("Spawn Settings")]
     [SerializeField] private GameObject _enemyPrefab;
-    [SerializeField] private GameObject _bossPrefab; // Optionnel : prefab différent pour le boss
+    [SerializeField] private GameObject _bossPrefab;
     [SerializeField] private Transform _spawnPoint;
     [SerializeField] private float _timeBetweenWaves = 2f;
 
@@ -38,19 +37,19 @@ public class WaveController : MonoBehaviour
 
     private void Start()
     {
-        // Initialise le modèle
+        // Initialise le modele
         _model = new WaveModel(_totalWaves, _enemiesPerWave);
 
-        // S'abonne aux événements du modèle
+        // S'abonne aux evenements du modele
         _model.OnWaveStart += OnWaveStart;
         _model.OnWaveComplete += OnWaveComplete;
         _model.OnGameComplete += OnGameComplete;
         _model.OnEnemyKilled += OnEnemyKilled;
 
-        // S'abonne à la mort des ennemis
+        // S'abonne a la mort des ennemis
         EnemyController.OnDeath += OnEnemyDeath;
 
-        // Démarre la première vague
+        // Demarre la premiere vague
         StartWave();
     }
 
@@ -88,7 +87,7 @@ public class WaveController : MonoBehaviour
             StartCoroutine(HideBossWarningAfterDelay(2f));
         }
 
-        // Récupère les stats de l'ennemi
+        // Recupere les stats de l'ennemi
         EnemyStats stats = _model.GetEnemyStats(isBoss);
 
         // Choisit le prefab (boss ou ennemi normal)
@@ -97,12 +96,14 @@ public class WaveController : MonoBehaviour
         // Spawn l'ennemi
         _currentEnemy = Instantiate(prefabToSpawn, _spawnPoint.transform);
         
+        // Determine le type
+        EnemyType enemyType = isBoss ? EnemyType.Boss : EnemyType.Normal;
 
-        // Configure l'ennemi avec les stats
+        // Configure l'ennemi avec les stats ET le type
         EnemyController enemyController = _currentEnemy.GetComponent<EnemyController>();
         if (enemyController != null)
         {
-            enemyController.InitializeWithStats(stats.Health, stats.Damage, stats.AtkDelay);
+            enemyController.InitializeWithStats(stats.Health, stats.Damage, stats.AtkDelay, enemyType);
         }
 
         _isSpawning = false;
@@ -112,10 +113,10 @@ public class WaveController : MonoBehaviour
     {
         _model.EnemyKilled();
 
-        // Spawn le prochain ennemi si la vague n'est pas terminée
+        // Spawn le prochain ennemi si la vague n'est pas terminee
         if (!_model.IsWaveComplete)
         {
-            Invoke(nameof(SpawnNextEnemy), 1f); // Délai avant le prochain spawn
+            Invoke(nameof(SpawnNextEnemy), 1f); // Delai avant le prochain spawn
         }
     }
 
@@ -136,7 +137,6 @@ public class WaveController : MonoBehaviour
 
         if (!_model.IsGameComplete)
         {
-            // Démarre la prochaine vague après un délai
             StartCoroutine(StartNextWaveAfterDelay());
         }
     }
@@ -146,6 +146,8 @@ public class WaveController : MonoBehaviour
         _view.HideWaveCompletePanel();
         _view.ShowGameCompletePanel();
         Debug.Log("Victory! All waves completed!");
+        
+        // Notifier la victoire
         EOnPlayerVictory?.Invoke();
     }
 
@@ -160,13 +162,19 @@ public class WaveController : MonoBehaviour
         yield return new WaitForSeconds(delay);
         _view.HideBossWarning();
     }
-
-    // Méthode publique pour recommencer le jeu
+    
     public void RestartGame()
     {
         _model.ResetWave();
         _view.HideGameCompletePanel();
         _view.HideWaveCompletePanel();
+        
+        // Reset l'AchievementManager pour la nouvelle run
+        if (Core.AchievementManager.Instance != null)
+        {
+            Core.AchievementManager.Instance.ResetRunProgress();
+        }
+        
         StartWave();
     }
 }

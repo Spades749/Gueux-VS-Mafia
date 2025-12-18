@@ -2666,7 +2666,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   achievementsConfig: {fileID: 11400000, guid: 1d1bf49615d34a84091f4dde1474ff25, type: 2}
-  debugUnlockFirstBossOnStart: 1
+  debugUnlockFirstBossOnStart: 0
   debugShowLogs: 1
 --- !u!1 &1257067432
 GameObject:
