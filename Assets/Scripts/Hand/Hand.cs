@@ -9,6 +9,7 @@ public class Main : MonoBehaviour
     void Start()
     {
         CardDropFight.EDropCard += NewCard;
+        CardFusionSystem.OnFusionComplete += NewCard;
 
         for (int i = 0; i < 5; i++)
         {
@@ -21,13 +22,18 @@ public class Main : MonoBehaviour
         CardDropFight.EDropCard -= NewCard;
     }
 
+    void NewCard(string x, string y, string z)
+    {
+        NewCard();
+    }
+
     private void NewCard()
     {
         int random = Random.Range(0, _cards.AllCards.Count);
 
         CardData cardData = _cards.AllCards[random];
         
-        if (cardData.CardName == "Paulyshkow")
+        if (!cardData.IsUnlocked)
         { 
             NewCard();
             return;

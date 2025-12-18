@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 5234118070206516649}
   - component: {fileID: 5129931973479191544}
   - component: {fileID: 2461268503188595764}
+  - component: {fileID: 4404189529703764357}
   m_Layer: 5
   m_Name: Carte 1
   m_TagString: Untagged
@@ -162,6 +163,20 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &4404189529703764357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 433222277320675067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b94c626fbc92b44db0854e65f5399b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fusionResultPrefab: {fileID: 5129931973479191544}
+  fusionSound: {fileID: 0}
 --- !u!1 &1054501069154698879
 GameObject:
   m_ObjectHideFlags: 0
