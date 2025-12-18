@@ -127,12 +127,12 @@ public class CardFusionSystem : MonoBehaviour, IDropHandler
     {
         switch (cardName)
         {
-            case "Polyshkow":
+            case "Paulyshkow":
                 return new CardFusionStats(
-                    "Polyshkow",
+                    "Paulyshkow",
                     "Fusion Attack",
-                    50, // Degats combines
-                    "Polyshkow"
+                    9999, // Degats combines
+                    "Paulyshkow"
                 );
             
             default:
