@@ -1,5 +1,5 @@
 // PlayerController.cs
-// Contrôleur qui gère la logique du joueur et fait le lien entre Model et View
+// Controleur qui gere la logique du joueur et fait le lien entre Model et View
 
 using System;
 using UnityEngine;
@@ -8,12 +8,10 @@ public class PlayerController : MonoBehaviour
 {
     private PlayerModel _model;
     private PlayerView _view;
-
-    // Event statique pour communiquer avec l'UI
+    
     public static event Action<int, int> EUpdateHealthBar;
     public static event Action EOnPlayerDeath;
-
-    // Paramètres initiaux
+    
     [SerializeField] private int _initialHealth = 100;
 
     private void Awake()
@@ -28,24 +26,23 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
-        // Initialise le modèle
         _model = new PlayerModel(_initialHealth);
 
-        // S'abonne aux événements du modèle
+        // S'abonne aux evenements du modele
         _model.OnHealthChanged += OnHealthChanged;
         _model.OnDeath += OnPlayerDeath;
 
-        // S'abonne aux événements externes
+        // S'abonne aux evenements externes
         CardDropFight.EDropCard += Attack;
         EnemyController.EDamagePlayer += Damage;
 
-        // Notifie l'UI de l'état initial
+        // Notifie l'UI de l'etat initial
         EUpdateHealthBar?.Invoke(_model.Health, _model.MaxHealth);
     }
 
     private void OnDestroy()
     {
-        // Désabonne les événements
+        // Desabonne les evenements
         if (_model != null)
         {
             _model.OnHealthChanged -= OnHealthChanged;
@@ -53,16 +50,12 @@ public class PlayerController : MonoBehaviour
         }
 
         CardDropFight.EDropCard -= Attack;
-        Enemy.EDamagePlayer -= Damage;
+        EnemyController.EDamagePlayer -= Damage;
     }
 
     private void Attack()
     {
         _view.PlayAttackAnimation();
-
-        // TODO: Instantiate card => Random Card from dictio
-        //  - Invoke in Main ?
-        //  - Init Here ?
     }
 
     private void Damage(int amount)
@@ -77,15 +70,25 @@ public class PlayerController : MonoBehaviour
 
     private void OnPlayerDeath()
     {
-        Debug.Log("Player is dead!");
+        Debug.Log("[PlayerController] Player is dead!");
+        
+        // Notifier l'event statique
+        EOnPlayerDeath?.Invoke();
+        
+        // Notifier l'AchievementManager
+        if (Core.AchievementManager.Instance != null)
+        {
+            // L'AchievementManager est deja abonne a EOnPlayerDeath
+            // Pas besoin d'appeler directement
+        }
     }
 
-    // Méthodes publiques pour accéder aux données
+    // Methodes publiques pour acceder aux donnees
     public int GetHealth() => _model.Health;
     public int GetMaxHealth() => _model.MaxHealth;
     public bool IsAlive() => _model.IsAlive;
 
-    // Méthode publique pour soigner le joueur
+    // Methode publique pour soigner le joueur
     public void Heal(int amount)
     {
         _model.Heal(amount);

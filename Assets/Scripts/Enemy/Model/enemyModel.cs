@@ -1,8 +1,4 @@
-// EnemyModel.cs
-// Contient uniquement les données et la logique métier de l'ennemi
-
 using System;
-using System.Diagnostics;
 
 public class EnemyModel
 {
@@ -10,23 +6,28 @@ public class EnemyModel
     public int MaxHealth { get; private set; }
     public int Damage { get; private set; }
     public float AtkDelay { get; private set; }
+    public EnemyType Type { get; private set; }
 
     public float HealthPercentage => (float)Health / MaxHealth;
     public bool IsAlive => Health > 0;
+    public bool IsBoss => Type == EnemyType.Boss;
 
     public event Action OnHealthChanged;
     public event Action OnDeath;
+    public event Action OnBossOneShot;
 
-    public EnemyModel(int health, int damage, float atkDelay)
+    public EnemyModel(int health, int damage, float atkDelay, EnemyType type = EnemyType.Normal)
     {
         Health = health;
         MaxHealth = health;
         Damage = damage;
         AtkDelay = atkDelay;
+        Type = type;
     }
 
     public void TakeDamage(int damage)
     {
+        int previousHealth = Health;
         Health -= damage;
 
         if (Health < 0)
@@ -38,6 +39,11 @@ public class EnemyModel
 
         if (Health <= 0)
         {
+            if (IsBoss && previousHealth == MaxHealth)
+            {
+                OnBossOneShot?.Invoke();
+            }
+            
             OnDeath?.Invoke();
         }
     }

@@ -5,6 +5,7 @@ public class Main : MonoBehaviour
 {
     [SerializeField] private CardController _card;
     [SerializeField] private CardCollectionConfig _cards;
+    
     void Start()
     {
         CardDropFight.EDropCard += NewCard;
@@ -20,18 +21,14 @@ public class Main : MonoBehaviour
         CardDropFight.EDropCard -= NewCard;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     private void NewCard()
     {
         int random = Random.Range(0, _cards.AllCards.Count);
 
         CardData cardData = _cards.AllCards[random];
-        if (cardData.CardName == "Paulyshkow"){
+        
+        if (cardData.CardName == "Paulyshkow")
+        { 
             NewCard();
             return;
         }

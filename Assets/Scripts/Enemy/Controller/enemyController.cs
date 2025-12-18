@@ -1,6 +1,3 @@
-// EnemyController.cs (Mise à jour)
-// Ajout de la méthode InitializeWithStats pour le système de vagues
-
 using System;
 using System.Collections;
 using UnityEngine;
@@ -10,15 +7,14 @@ public class EnemyController : MonoBehaviour
     private EnemyModel _model;
     private EnemyView _view;
     private Coroutine _attackCoroutine;
-
-    // Events statiques pour communiquer avec d'autres systèmes
+    
     public static event Action OnDeath;
     public static event Action<int> EDamagePlayer;
-
-    // Paramètres initiaux (peuvent être configurés dans l'Inspector)
+    
     [SerializeField] private int _initialHealth = 50;
     [SerializeField] private int _initialDamage = 1;
     [SerializeField] private float _initialAtkDelay = 5f;
+    [SerializeField] private EnemyType _enemyType = EnemyType.Normal;
 
     private void Awake()
     {
@@ -32,50 +28,47 @@ public class EnemyController : MonoBehaviour
 
     private void Start()
     {
-        // Si l'ennemi n'est pas initialisé via InitializeWithStats, utilise les valeurs par défaut
         if (_model == null)
         {
-            Initialize(_initialHealth, _initialDamage, _initialAtkDelay);
+            Initialize(_initialHealth, _initialDamage, _initialAtkDelay, _enemyType);
         }
     }
-
-    // NOUVELLE MÉTHODE : Permet d'initialiser l'ennemi avec des stats personnalisées
-    public void InitializeWithStats(int health, int damage, float atkDelay)
+    
+    public void InitializeWithStats(int health, int damage, float atkDelay, EnemyType type = EnemyType.Normal)
     {
-        Initialize(health, damage, atkDelay);
+        Initialize(health, damage, atkDelay, type);
     }
 
-    private void Initialize(int health, int damage, float atkDelay)
+    private void Initialize(int health, int damage, float atkDelay, EnemyType type)
     {
-        // Initialise le modèle
-        _model = new EnemyModel(health, damage, atkDelay);
+        _model = new EnemyModel(health, damage, atkDelay, type);
         
-        // S'abonne aux événements du modèle
         _model.OnHealthChanged += OnHealthChanged;
         _model.OnDeath += OnEnemyDeath;
+        _model.OnBossOneShot += OnBossOneShot;
         
-        // S'abonne aux événements externes
         CardDropFight.EAttack += Damage;
         
-        // Met à jour l'affichage initial
         _view.UpdateHealthBar(_model.HealthPercentage);
         
-        // Démarre la routine d'attaque
         _attackCoroutine = StartCoroutine(AttackRoutine());
+        
+        Debug.Log($"[EnemyController] Initialized: Type={type}, HP={health}, Damage={damage}");
     }
 
     private void OnDestroy()
     {
-        // Désabonne les événements
+        // Desabonne les evenements
         if (_model != null)
         {
             _model.OnHealthChanged -= OnHealthChanged;
             _model.OnDeath -= OnEnemyDeath;
+            _model.OnBossOneShot -= OnBossOneShot;
         }
         
         CardDropFight.EAttack -= Damage;
         
-        // Arrête la coroutine
+        // Arrete la coroutine
         if (_attackCoroutine != null)
         {
             StopCoroutine(_attackCoroutine);
@@ -116,8 +109,20 @@ public class EnemyController : MonoBehaviour
         Destroy(gameObject);
     }
 
-    // Méthodes publiques pour accéder aux données
+    private void OnBossOneShot()
+    {
+        Debug.Log("[EnemyController] BOSS ONE-SHOT!");
+        
+        if (Core.AchievementManager.Instance != null)
+        {
+            Core.AchievementManager.Instance.OnBossOneShot();
+        }
+    }
+
+    // Methodes publiques pour acceder aux donnees
     public int GetHealth() => _model?.Health ?? 0;
     public int GetMaxHealth() => _model?.MaxHealth ?? 0;
     public bool IsAlive() => _model?.IsAlive ?? false;
+    public bool IsBoss() => _model?.IsBoss ?? false;
+    public EnemyType GetEnemyType() => _model?.Type ?? EnemyType.Normal;
 }
