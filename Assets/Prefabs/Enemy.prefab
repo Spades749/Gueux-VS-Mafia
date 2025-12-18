@@ -161,6 +161,7 @@ GameObject:
   - component: {fileID: 3262972016379109422}
   - component: {fileID: 5976379387037856237}
   - component: {fileID: 3144916942752261222}
+  - component: {fileID: 3714014614944479538}
   m_Layer: 5
   m_Name: Enemy
   m_TagString: Untagged
@@ -216,8 +217,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa0dc16e1728483428e4205bf7f7bc49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _animator: {fileID: 0}
+  _animator: {fileID: 3714014614944479538}
   _hpBar: {fileID: 7031506970121805042}
+--- !u!95 &3714014614944479538
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4823659258294014453}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 842da0a593c60674392466591f432806, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8837416442768668131
 GameObject:
   m_ObjectHideFlags: 0

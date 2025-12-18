@@ -31,7 +31,10 @@ public class Main : MonoBehaviour
         int random = Random.Range(0, _cards.AllCards.Count);
 
         CardData cardData = _cards.AllCards[random];
-        if (cardData.CardName == "Paulyshkow"){ NewCard(); }
+        if (cardData.CardName == "Paulyshkow"){
+            NewCard();
+            return;
+        }
 
         CardController cardInstance = Instantiate(_card, transform);
         cardInstance.Init(cardData.CardName, cardData.AttackName, cardData.Damage, cardData.CardName);
