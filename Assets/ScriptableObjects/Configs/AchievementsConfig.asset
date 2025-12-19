@@ -16,37 +16,37 @@ MonoBehaviour:
   - id: noob
     title: Noob
     description: "Faire sa premi\xE8re mort"
-    icon: {fileID: 0}
-    isUnlocked: 0
+    icon: {fileID: -3534880527143660089, guid: f7a2565f7809cc543816ae1b9c436995, type: 3}
+    isUnlocked: 1
   - id: iron_iv
     title: Iron IV
     description: Mourir 5 fois
-    icon: {fileID: 0}
-    isUnlocked: 0
+    icon: {fileID: 4750651203034271755, guid: cd52719a65c078646bea58e34977981e, type: 3}
+    isUnlocked: 1
   - id: one_punch_gueux
     title: One Punch Gueux
     description: One shot un boss
-    icon: {fileID: 0}
+    icon: {fileID: 1733722359014469271, guid: a5e039495d7369d4fb3fab53cbf8138a, type: 3}
     isUnlocked: 1
   - id: rapace_prime
     title: Rapace Prime
     description: "D\xE9bloquer toutes les cartes"
-    icon: {fileID: 0}
-    isUnlocked: 0
+    icon: {fileID: -3016696668949872317, guid: 0a7510cdecb3f5f4faee0dfe50a1e65b, type: 3}
+    isUnlocked: 1
   - id: ben
     title: Ben
     description: "D\xE9bloquer Benjamin le singe codeur"
-    icon: {fileID: 0}
-    isUnlocked: 0
+    icon: {fileID: 21300000, guid: 07bcdc1481fc61641929aba4567b85b9, type: 3}
+    isUnlocked: 1
   - id: fusion
     title: Fuuuuuuuuuuusion !
     description: Fusionner Polish et Cow
-    icon: {fileID: 0}
+    icon: {fileID: 6865422375832517444, guid: ff35d2b3a46a4514f85c23032311b319, type: 3}
     isUnlocked: 1
   - id: developpeurs
     title: "D\xE9veloppeurs !"
     description: Entrer le Konami Code dans le menu principal
-    icon: {fileID: 0}
+    icon: {fileID: -4716443885295417026, guid: f6d00814ddaf7fc4291360661c556f20, type: 3}
     isUnlocked: 1
   backgroundColor: {r: 0.15, g: 0.15, b: 0.15, a: 0.95}
   violetPastel: {r: 0.72, g: 0.58, b: 0.96, a: 1}
