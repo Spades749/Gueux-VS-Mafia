@@ -205,7 +205,34 @@ MonoBehaviour:
   _initialHealth: 50
   _initialDamage: 1
   _initialAtkDelay: 5
+  _sprite: {fileID: 0}
   _enemyType: 1
+  _listSprite:
+  - {fileID: 21300000, guid: 197b36c6843c846459936c7ab9869146, type: 3}
+  - {fileID: 21300000, guid: fd232393cfb3bad47ae06eaef8d434de, type: 3}
+  - {fileID: 21300000, guid: 1c9532f886425264cb175aed48742d83, type: 3}
+  - {fileID: 21300000, guid: b3d8be9e07750e94abf65eae4e0c016c, type: 3}
+  - {fileID: 21300000, guid: 336522b83cca6d64ebfa4351e267c781, type: 3}
+  - {fileID: 21300000, guid: 9a68f86600617b84b9d6d96594083e6b, type: 3}
+  - {fileID: 21300000, guid: 0a2406127febf7349a7cd2b46e22e0e6, type: 3}
+  - {fileID: 21300000, guid: 7b57d5893d6313642802ab1b41cf0402, type: 3}
+  - {fileID: 21300000, guid: 82554c89da5a20c4ca1ec5d421eb65f8, type: 3}
+  - {fileID: 21300000, guid: b45e326a230e5d94fa94fa423e579bec, type: 3}
+  - {fileID: 21300000, guid: 024c967a194f3ac4f95d3004520e38bf, type: 3}
+  - {fileID: 21300000, guid: a97abc426eb51d644b0be0011c8a2d90, type: 3}
+  - {fileID: 21300000, guid: ec70371449df71640b6912b1ca4e57a5, type: 3}
+  - {fileID: 21300000, guid: ecaf3cdc89ff39d46afbd3d1ebfa59ac, type: 3}
+  - {fileID: 21300000, guid: c7992f4915990834eb002f7485d473ef, type: 3}
+  - {fileID: 21300000, guid: 5634ac2a06ff3464596b0715395a31de, type: 3}
+  - {fileID: 21300000, guid: 02f9886d2e1eeb24eba7a90b5e3d2c15, type: 3}
+  - {fileID: 21300000, guid: 5b5ea60577bc41a43bfddd91842b1a82, type: 3}
+  - {fileID: 21300000, guid: b2d33ba2cff2f5e479752641ea86fe64, type: 3}
+  - {fileID: 21300000, guid: ccdc1504b35be9040908f6448010e51b, type: 3}
+  - {fileID: 21300000, guid: ec7f8cae64b45a24b9603cace656d316, type: 3}
+  - {fileID: 21300000, guid: 412f0f3d784e39f4d83988738b653a11, type: 3}
+  - {fileID: 21300000, guid: b8742f31e808d9e4b9c5de37764dc746, type: 3}
+  - {fileID: 21300000, guid: 5b4f248b17631354986eeb63f2bddefd, type: 3}
+  - {fileID: 21300000, guid: e40ca408389d32345ba01c6b4981af84, type: 3}
 --- !u!114 &3144916942752261222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,6 +247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _animator: {fileID: 3714014614944479538}
   _hpBar: {fileID: 7031506970121805042}
+  _sprite: {fileID: 641769787793114624}
 --- !u!95 &3714014614944479538
 Animator:
   serializedVersion: 7

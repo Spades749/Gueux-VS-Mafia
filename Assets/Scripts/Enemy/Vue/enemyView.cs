@@ -8,6 +8,7 @@ public class EnemyView : MonoBehaviour
 {
     [SerializeField] private Animator _animator;
     [SerializeField] private Image _hpBar;
+    [SerializeField] private Image _sprite;
 
     public void UpdateHealthBar(float healthPercentage)
     {
@@ -15,6 +16,11 @@ public class EnemyView : MonoBehaviour
         {
             _hpBar.fillAmount = healthPercentage;
         }
+    }
+
+    public void UpdateSprite(Sprite sprite)
+    {
+        _sprite.sprite = sprite;
     }
 
     public void PlayAttackAnimation()

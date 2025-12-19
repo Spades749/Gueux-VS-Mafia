@@ -1,4 +1,6 @@
 using System;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class EnemyModel
 {
@@ -6,6 +8,7 @@ public class EnemyModel
     public int MaxHealth { get; private set; }
     public int Damage { get; private set; }
     public float AtkDelay { get; private set; }
+    public Sprite Sprite { get; private set; }
     public EnemyType Type { get; private set; }
 
     public float HealthPercentage => (float)Health / MaxHealth;
@@ -16,12 +19,13 @@ public class EnemyModel
     public event Action OnDeath;
     public event Action OnBossOneShot;
 
-    public EnemyModel(int health, int damage, float atkDelay, EnemyType type = EnemyType.Normal)
+    public EnemyModel(int health, int damage, float atkDelay, Sprite sprite, EnemyType type = EnemyType.Normal)
     {
         Health = health;
         MaxHealth = health;
         Damage = damage;
         AtkDelay = atkDelay;
+        Sprite = sprite;
         Type = type;
     }
 

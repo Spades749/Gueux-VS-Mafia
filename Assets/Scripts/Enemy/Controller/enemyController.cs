@@ -1,6 +1,9 @@
+using NUnit.Framework;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EnemyController : MonoBehaviour
 {
@@ -14,7 +17,9 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private int _initialHealth = 50;
     [SerializeField] private int _initialDamage = 1;
     [SerializeField] private float _initialAtkDelay = 5f;
+    [SerializeField] private Image _sprite;
     [SerializeField] private EnemyType _enemyType = EnemyType.Normal;
+    [SerializeField] private List<Sprite> _listSprite;
 
     private void Awake()
     {
@@ -41,7 +46,10 @@ public class EnemyController : MonoBehaviour
 
     private void Initialize(int health, int damage, float atkDelay, EnemyType type)
     {
-        _model = new EnemyModel(health, damage, atkDelay, type);
+        int random = UnityEngine.Random.Range(0, _listSprite.Count);
+        Sprite sprite = _listSprite[random];
+
+        _model = new EnemyModel(health, damage, atkDelay, sprite, type);
         
         _model.OnHealthChanged += OnHealthChanged;
         _model.OnDeath += OnEnemyDeath;
@@ -50,6 +58,7 @@ public class EnemyController : MonoBehaviour
         CardDropFight.EAttack += Damage;
         
         _view.UpdateHealthBar(_model.HealthPercentage);
+        _view.UpdateSprite(sprite);
         
         _attackCoroutine = StartCoroutine(AttackRoutine());
         
