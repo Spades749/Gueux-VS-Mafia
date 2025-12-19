@@ -13,7 +13,6 @@
 - [Scripts principaux](#scripts-principaux)
 - [Patterns utilisés](#patterns-utilisés)
 - [Technologies](#technologies)
-- [Installation](#installation)
 
 ---
 
