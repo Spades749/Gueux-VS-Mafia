@@ -6,7 +6,11 @@ using UnityEngine.UI;
 
 namespace Enemy.Vue
 {
-    public class EnemyView : MonoBehaviour
+    [SerializeField] private Animator _animator;
+    [SerializeField] private Image _hpBar;
+    [SerializeField] private Image _sprite;
+
+    public void UpdateHealthBar(float healthPercentage)
     {
         [SerializeField] private Animator _animator;
         [SerializeField] private Image _hpBar;
@@ -19,7 +23,14 @@ namespace Enemy.Vue
             }
         }
 
-        public void PlayAttackAnimation()
+    public void UpdateSprite(Sprite sprite)
+    {
+        _sprite.sprite = sprite;
+    }
+
+    public void PlayAttackAnimation()
+    {
+        if (_animator != null)
         {
             if (_animator != null)
             {
