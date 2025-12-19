@@ -8,7 +8,6 @@ namespace Core
 {
     /// <summary>
     /// Gestionnaire singleton pour le chargement de scenes
-    /// VERSION ULTIME : Protection totale contre le spam
     /// </summary>
     public class SceneLoader : MonoBehaviour
     {
@@ -147,7 +146,6 @@ namespace Core
 
         /// <summary>
         /// Toggle une scene additive
-        /// PROTECTION TOTALE : Bloque pendant toute la duree de l'operation
         /// </summary>
         public void ToggleSceneAdditive(string sceneName, Action<bool> onComplete = null)
         {

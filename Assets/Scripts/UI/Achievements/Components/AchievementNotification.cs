@@ -118,13 +118,6 @@ namespace UI.Achievements.Components
             // Position cachee : hors ecran a droite
             float panelWidth = notificationPanel.rect.width;
             hiddenPosition = new Vector2(panelWidth + 50f, -20f);
-            
-            if (showDebugLogs)
-            {
-                Debug.Log($"[AchievementNotification] Positions calculated:");
-                Debug.Log($"  Visible: {visiblePosition}");
-                Debug.Log($"  Hidden: {hiddenPosition}");
-            }
         }
         
         #endregion

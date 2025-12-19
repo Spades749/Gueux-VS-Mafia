@@ -5,9 +5,6 @@ namespace Cartes.Vue
 {
     public class CardHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        [SerializeField] private float hoverOffsetY = 50f;
-        [SerializeField] private float moveSpeed = 10f;
-
         Vector3 basePos;
         Vector3 targetPos;
 

@@ -67,8 +67,6 @@ namespace Core
             DontDestroyOnLoad(gameObject);
             
             SubscribeToEvents();
-            
-            Debug.Log("=== ACHIEVEMENT MANAGER INITIALIZED ===");
         }
 
         private void OnDestroy()
@@ -86,8 +84,6 @@ namespace Core
             EnemyController.OnDeath += OnEnemyDeath;
             WaveController.EOnPlayerVictory += OnPlayerVictory;
             CardFusionSystem.OnFusionComplete += OnCardFusion;
-            
-            Debug.Log("[AchievementManager] Subscribed to events");
         }
 
         private void UnsubscribeFromEvents()
@@ -109,7 +105,7 @@ namespace Core
             AchievementProgressData.IncrementDeathCount();
             int deathCount = AchievementProgressData.DeathCount;
             
-            Debug.Log($"[AchievementManager] Player died. Total deaths: {deathCount}");
+            Debug.Log($"[AchievementManager] Player died. Total deaths : {deathCount}");
             
             if (deathCount == 1)
             {
@@ -138,8 +134,6 @@ namespace Core
 
         private void OnPlayerVictory()
         {
-            Debug.Log($"[AchievementManager] Player victory! Died this run: {hasPlayerDiedThisRun}");
-            
             if (!hasPlayerDiedThisRun && !AchievementProgressData.PerfectRunAchieved)
             {
                 AchievementProgressData.PerfectRunAchieved = true;
@@ -153,8 +147,6 @@ namespace Core
 
         private void OnCardFusion(string card1Name, string card2Name, string resultCardName)
         {
-            Debug.Log($"[AchievementManager] Fusion: {card1Name} + {card2Name} = {resultCardName}");
-            
             bool isPolishCowFusion = 
                 (card1Name == "Polish" && card2Name == "Cow") ||
                 (card1Name == "Cow" && card2Name == "Polish") ||
@@ -172,12 +164,6 @@ namespace Core
 
         public void OnCardUnlocked(string cardName)
         {
-            // NOTE : Ce compteur n'est plus utilisé car il était incohérent
-            // On vérifie maintenant directement le nombre de cartes débloquées
-            // via CardUnlockManager ou CardCollectionModel
-            
-            Debug.Log($"[AchievementManager] Card unlocked callback: {cardName}");
-            
             // Vérifier le nombre total de cartes débloquées
             CheckRapacePrimeAchievement();
         }
@@ -195,11 +181,8 @@ namespace Core
                 int unlockedCount = collectionController.Model.GetUnlockedCount();
                 int totalCount = collectionController.Model.GetTotalCount();
                 
-                Debug.Log($"[AchievementManager] Cards: {unlockedCount}/{totalCount} unlocked");
-                
                 if (unlockedCount >= totalCount)
                 {
-                    Debug.Log("[AchievementManager] 🎉 ALL CARDS UNLOCKED! Triggering Rapace Prime achievement");
                     UnlockAchievement("rapace_prime");
                 }
             }
@@ -209,11 +192,8 @@ namespace Core
                 List<string> unlockedCards = CardUnlockManager.LoadUnlockedCards();
                 int unlockedCount = unlockedCards.Count;
                 
-                Debug.Log($"[AchievementManager] Cards (from PlayerPrefs): {unlockedCount}/{totalCardsInGame} unlocked");
-                
                 if (unlockedCount >= totalCardsInGame)
                 {
-                    Debug.Log("[AchievementManager] 🎉 ALL CARDS UNLOCKED! Triggering Rapace Prime achievement");
                     UnlockAchievement("rapace_prime");
                 }
             }
@@ -225,13 +205,9 @@ namespace Core
         
         private void UnlockAchievement(string achievementId)
         {
-            Debug.Log($"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-            Debug.Log($"🎯 UNLOCK ACHIEVEMENT: {achievementId}");
-            Debug.Log($"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-            
             if (GameManager.Instance == null)
             {
-                Debug.LogError("[AchievementManager] ❌ GameManager.Instance is NULL!");
+                Debug.LogError("[AchievementManager] GameManager.Instance is NULL!");
                 return;
             }
 
@@ -239,74 +215,54 @@ namespace Core
             
             if (wasAlreadyUnlocked)
             {
-                Debug.Log($"[AchievementManager] ⚠️ Achievement '{achievementId}' already unlocked - SKIPPING");
-                Debug.Log($"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
                 return;
             }
             
             // 1. Débloquer le succès dans GameManager
-            Debug.Log($"[AchievementManager] Step 1: Unlocking in GameManager...");
             GameManager.Instance.UnlockAchievement(achievementId);
-            Debug.Log($"[AchievementManager] ✅ Unlocked in GameManager");
             
             // 2. Récupérer les données du succès
-            Debug.Log($"[AchievementManager] Step 2: Getting achievement data...");
             var achievementData = GetAchievementData(achievementId);
             
             // 3. Déclencher l'event pour la notification
             if (achievementData != null)
             {
-                Debug.Log($"[AchievementManager] Step 3: Triggering notification event...");
-                Debug.Log($"[AchievementManager] Title: '{achievementData.title}'");
-                Debug.Log($"[AchievementManager] Description: '{achievementData.description}'");
-                Debug.Log($"[AchievementManager] Icon: {(achievementData.icon != null ? "YES" : "NULL")}");
                 
                 int subscriberCount = OnAchievementUnlocked != null ? OnAchievementUnlocked.GetInvocationList().Length : 0;
-                Debug.Log($"[AchievementManager] Subscribers listening: {subscriberCount}");
                 
                 if (subscriberCount == 0)
                 {
-                    Debug.LogWarning("[AchievementManager] ⚠️ NO SUBSCRIBERS! Notification won't show!");
+                    Debug.LogWarning("[AchievementManager]  NO SUBSCRIBERS! Notification won't show!");
                 }
                 
                 OnAchievementUnlocked?.Invoke(achievementId, achievementData.title, achievementData.icon);
-                Debug.Log($"[AchievementManager] ✅ Notification event invoked");
             }
             else
             {
-                Debug.LogError($"[AchievementManager] ❌ Could not get achievement data for: {achievementId}");
+                Debug.LogError($"[AchievementManager] Could not get achievement data for: {achievementId}");
             }
             
             // 4. Débloquer les cartes associées
-            Debug.Log($"[AchievementManager] Step 4: Checking for cards to unlock...");
             CheckAndUnlockCards(achievementId);
-            
-            Debug.Log($"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-            Debug.Log($"✅ ACHIEVEMENT UNLOCK COMPLETE: {achievementId}");
-            Debug.Log($"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
         }
 
         private void CheckAndUnlockCards(string achievementId)
         {
             if (!achievementToCardsMap.ContainsKey(achievementId))
             {
-                Debug.Log($"[AchievementManager] No cards mapped to achievement: {achievementId}");
                 return;
             }
             
             List<string> cardsToUnlock = achievementToCardsMap[achievementId];
-            Debug.Log($"[AchievementManager] 🎴 Found {cardsToUnlock.Count} card(s) to unlock:");
             
             foreach (string cardName in cardsToUnlock)
             {
                 Debug.Log($"[AchievementManager]   → '{cardName}'");
             }
             
-            // CORRECTION : Toujours utiliser CardUnlockManager pour la persistance
             // Le CardCollectionController les chargera au prochain affichage
             foreach (string cardName in cardsToUnlock)
             {
-                Debug.Log($"[AchievementManager] Unlocking card: '{cardName}'");
                 UnlockSpecialCard(cardName);
             }
         }
@@ -319,7 +275,6 @@ namespace Core
 
                 if (achievement != null)
                 {
-                    Debug.Log($"[AchievementManager] Found achievement in model: {achievement.title}");
                     return achievement;
                 }
                 else
@@ -333,7 +288,6 @@ namespace Core
             }
             
             // Fallback
-            Debug.Log($"[AchievementManager] Using fallback data for: {id}");
             return new UI.Achievements.Model.AchievementData(id, GetFallbackTitle(id), "Achievement unlocked");
         }
 
@@ -358,13 +312,7 @@ namespace Core
 
         private void UnlockSpecialCard(string cardName)
         {
-            Debug.Log($"[AchievementManager] === UNLOCK SPECIAL CARD: '{cardName}' ===");
-            
-            // STRATÉGIE DOUBLE :
-            // 1. Sauvegarder dans PlayerPrefs (persistance garantie)
-            // 2. Tenter de débloquer via CardCollectionController si disponible
-            
-            // ÉTAPE 1 : PlayerPrefs (TOUJOURS)
+            // ÉTAPE 1 : PlayerPrefs
             Debug.Log($"[AchievementManager] Saving '{cardName}' to PlayerPrefs...");
             CardUnlockManager.UnlockCard(cardName);
             Debug.Log($"[AchievementManager] ✅ Saved to PlayerPrefs");
@@ -385,18 +333,18 @@ namespace Core
                     
                     if (card.IsUnlocked)
                     {
-                        Debug.Log($"[AchievementManager] ⚠️ Card '{cardName}' already unlocked in model");
+                        Debug.Log($"[AchievementManager]  Card '{cardName}' already unlocked in model");
                     }
                     else
                     {
                         Debug.Log($"[AchievementManager] Unlocking '{cardName}' in model...");
                         collectionController.Model.UnlockCard(cardName);
-                        Debug.Log($"[AchievementManager] ✅ Card unlocked in model");
+                        Debug.Log($"[AchievementManager] Card unlocked in model");
                     }
                 }
                 else
                 {
-                    Debug.LogError($"[AchievementManager] ❌ Card '{cardName}' NOT FOUND in CardCollectionModel!");
+                    Debug.LogError($"[AchievementManager] Card '{cardName}' NOT FOUND in CardCollectionModel!");
                     Debug.LogError($"[AchievementManager] Available cards in model:");
                     
                     foreach (var c in collectionController.Model.AllCards)
@@ -426,7 +374,6 @@ namespace Core
         /// </summary>
         public void UnlockKonamiCodeAchievement()
         {
-            Debug.Log("[AchievementManager] 🎮 UnlockKonamiCodeAchievement called!");
             UnlockAchievement("developpeurs");
         }
         

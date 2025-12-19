@@ -65,14 +65,11 @@ namespace UI.CardCollection.View
         
         private void Awake()
         {
-            // CORRECTION : Initialiser le Model dans Awake au lieu de Start
             if (controller != null)
             {
-                // Le controller initialise le Model dans son Awake
                 Debug.Log("[CardCollectionView] Awake - Controller pret");
             }
             
-            // Configurer la description avec la bonne taille
             if (detailDescription != null)
             {
                 detailDescription.fontSize = 28f;
@@ -194,7 +191,6 @@ namespace UI.CardCollection.View
             if (sortNameButton != null)
             {
                 sortNameButton.onClick.AddListener(() => {
-                    Debug.Log("[CardCollectionView] BOUTON TRI NAME CLIQUE");
                     OnSortClicked(CardCollectionModel.SortType.Name);
                 });
             }
@@ -202,7 +198,6 @@ namespace UI.CardCollection.View
             if (sortDamageButton != null)
             {
                 sortDamageButton.onClick.AddListener(() => {
-                    Debug.Log("[CardCollectionView] BOUTON TRI DAMAGE CLIQUE");
                     OnSortClicked(CardCollectionModel.SortType.Damage);
                 });
             }

@@ -39,7 +39,7 @@ namespace UI.CardCollection
 
         #region Layout
         
-        [Header("Layout - 5 cartes par rangee")]
+        [Header("Layout")]
         [SerializeField] private int cardsPerRow = 5;
         [SerializeField] private float cardWidth = 284f;
         [SerializeField] private float cardHeight = 400f;
@@ -73,7 +73,7 @@ namespace UI.CardCollection
 
         #region Detail Panel
         
-        [Header("Detail Panel - Carte plus grosse")]
+        [Header("Detail Panel")]
         [SerializeField] private float detailCardWidth = 350f;
         [SerializeField] private float detailCardHeight = 500f;
         

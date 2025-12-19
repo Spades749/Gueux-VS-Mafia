@@ -8,7 +8,7 @@ using TMPro;
 namespace UI.Achievements.Components
 {
     /// <summary>
-    /// Component pour une carte de succes avec masque circulaire et overlay noir
+    /// Component pour une carte de succes
     /// </summary>
     public class AchievementCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {

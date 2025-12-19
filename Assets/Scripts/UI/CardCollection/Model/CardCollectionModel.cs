@@ -68,7 +68,7 @@ namespace UI.CardCollection.Model
 
         #endregion
 
-        #region Persistence (NOUVEAU)
+        #region Persistence
 
         /// <summary>
         /// Charge les cartes débloquées depuis PlayerPrefs et met à jour les CardData
@@ -221,7 +221,7 @@ namespace UI.CardCollection.Model
                 // Modifier le ScriptableObject en mémoire
                 card.SetUnlocked(true);
         
-                // NOUVEAU : Sauvegarder dans PlayerPrefs
+                // Sauvegarder dans PlayerPrefs
                 CardUnlockManager.UnlockCard(cardName);
         
                 Debug.Log($"[CardCollectionModel] Card unlocked: {cardName}");

@@ -3106,7 +3106,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   achievementsConfig: {fileID: 11400000, guid: 1d1bf49615d34a84091f4dde1474ff25, type: 2}
-  debugUnlockFirstBossOnStart: 0
   debugShowLogs: 1
 --- !u!1 &1257067432
 GameObject:
@@ -4466,7 +4465,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: -960, y: 0}
+  m_AnchoredPosition: {x: -960.00006, y: 0}
   m_SizeDelta: {x: 2000, y: 1080}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!1 &1985168163

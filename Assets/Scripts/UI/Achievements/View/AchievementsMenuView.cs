@@ -10,7 +10,6 @@ namespace UI.Achievements.View
 {
     /// <summary>
     /// Vue du menu Succes avec ScrollView horizontal
-    /// MODIFIE : Ajout du bouton Reset (BUILD-SAFE)
     /// </summary>
     public class AchievementsMenuView : MonoBehaviour
     {
@@ -139,13 +138,13 @@ namespace UI.Achievements.View
                 closeButton.onClick.AddListener(OnCloseClicked);
             }
             
-            // NOUVEAU : Bouton Reset
+            // Bouton Reset
             if (resetButton != null)
             {
                 resetButton.onClick.AddListener(OnResetClicked);
             }
             
-            // NOUVEAU : Boutons de confirmation
+            // Boutons de confirmation
             if (confirmYesButton != null)
             {
                 confirmYesButton.onClick.AddListener(OnConfirmYes);
@@ -253,7 +252,7 @@ namespace UI.Achievements.View
         }
 
         /// <summary>
-        /// NOUVEAU : Confirmation Oui
+        /// Confirmation Oui
         /// </summary>
         private void OnConfirmYes()
         {
@@ -273,7 +272,7 @@ namespace UI.Achievements.View
         }
 
         /// <summary>
-        /// NOUVEAU : Confirmation Non
+        /// Confirmation Non
         /// </summary>
         private void OnConfirmNo()
         {

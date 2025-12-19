@@ -56,7 +56,6 @@ namespace UI.CardCollection.Components
                 cardController = GetComponentInChildren<CardController>();
             }
             
-            // FORCE la desactivation de CardDrag et CardHover au runtime
             ForceDisableDragAndHover();
         }
         
@@ -69,7 +68,6 @@ namespace UI.CardCollection.Components
         /// </summary>
         public void Initialize(CardData data, CardCollectionConfig config)
         {
-            // VALIDATION : Ignorer les CardData null ou invalides
             if (data == null)
             {
                 Debug.LogWarning("[CollectionCard] CardData NULL - Carte ignoree");
@@ -109,7 +107,6 @@ namespace UI.CardCollection.Components
                     cardController.gameObject.SetActive(true);
                     cardController.Init(cardData.CardName, cardData.AttackName, cardData.Damage, cardData.CardName);
                     
-                    // CORRECTION : Scaler le CardController pour remplir EXACTEMENT 284x400
                     ScaleCardToFillParent();
                 }
                 

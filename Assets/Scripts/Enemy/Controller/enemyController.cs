@@ -138,8 +138,7 @@ namespace Enemy.Controller
         private void OnBossOneShot()
         {
             Debug.Log("[EnemyController] 🎯 BOSS ONE-SHOT DETECTED!");
-        
-            // FIX : Appeler AchievementManager
+            
             if (Core.AchievementManager.Instance != null)
             {
                 Debug.Log("[EnemyController] Notifying AchievementManager...");

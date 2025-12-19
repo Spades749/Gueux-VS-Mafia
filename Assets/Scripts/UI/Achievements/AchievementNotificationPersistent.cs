@@ -4,7 +4,6 @@ namespace UI.Achievements
 {
     /// <summary>
     /// Rend le GameObject AchievementNotification persistant entre les scenes
-    /// CORRIGE : Se detache du Canvas parent avant DontDestroyOnLoad
     /// </summary>
     public class AchievementNotificationPersistent : MonoBehaviour
     {
