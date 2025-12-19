@@ -49,8 +49,10 @@ namespace UI.CardCollection.Controller
                 Debug.LogError("[CardCollectionController] Config is null!");
                 return;
             }
-            
+    
             model = new CardCollectionModel(config.AllCards);
+    
+            Debug.Log($"[CardCollectionController] Model initialized with {model.GetUnlockedCount()}/{model.GetTotalCount()} unlocked cards");
         }
         
         #endregion

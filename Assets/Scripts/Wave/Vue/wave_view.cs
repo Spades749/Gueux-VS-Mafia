@@ -4,83 +4,86 @@
 using TMPro;
 using UnityEngine;
 
-public class WaveView : MonoBehaviour
+namespace Wave.Vue
 {
-    [SerializeField] private TMP_Text _waveText;
-    [SerializeField] private TMP_Text _enemyCountText;
-    [SerializeField] private GameObject _waveCompletePanel;
-    [SerializeField] private GameObject _gameCompletePanel;
-    [SerializeField] private TMP_Text _bossWarningText;
-
-    private void Start()
+    public class WaveView : MonoBehaviour
     {
-        HideWaveCompletePanel();
-        HideGameCompletePanel();
-        HideBossWarning();
-    }
+        [SerializeField] private TMP_Text _waveText;
+        [SerializeField] private TMP_Text _enemyCountText;
+        [SerializeField] private GameObject _waveCompletePanel;
+        [SerializeField] private GameObject _gameCompletePanel;
+        [SerializeField] private TMP_Text _bossWarningText;
 
-    public void UpdateWaveDisplay(int currentWave, int totalWaves)
-    {
-        if (_waveText != null)
+        private void Start()
         {
-            _waveText.text = $"Wave {currentWave}/{totalWaves}";
+            HideWaveCompletePanel();
+            HideGameCompletePanel();
+            HideBossWarning();
         }
-    }
 
-    public void UpdateEnemyCount(int enemiesKilled, int totalEnemies)
-    {
-        if (_enemyCountText != null)
+        public void UpdateWaveDisplay(int currentWave, int totalWaves)
         {
-            _enemyCountText.text = $"Enemies: {enemiesKilled}/{totalEnemies}";
+            if (_waveText != null)
+            {
+                _waveText.text = $"Wave {currentWave}/{totalWaves}";
+            }
         }
-    }
 
-    public void ShowWaveCompletePanel()
-    {
-        if (_waveCompletePanel != null)
+        public void UpdateEnemyCount(int enemiesKilled, int totalEnemies)
         {
-            _waveCompletePanel.SetActive(true);
+            if (_enemyCountText != null)
+            {
+                _enemyCountText.text = $"Enemies: {enemiesKilled}/{totalEnemies}";
+            }
         }
-    }
 
-    public void HideWaveCompletePanel()
-    {
-        if (_waveCompletePanel != null)
+        public void ShowWaveCompletePanel()
         {
-            _waveCompletePanel.SetActive(false);
+            if (_waveCompletePanel != null)
+            {
+                _waveCompletePanel.SetActive(true);
+            }
         }
-    }
 
-    public void ShowGameCompletePanel()
-    {
-        if (_gameCompletePanel != null)
+        public void HideWaveCompletePanel()
         {
-            _gameCompletePanel.SetActive(true);
+            if (_waveCompletePanel != null)
+            {
+                _waveCompletePanel.SetActive(false);
+            }
         }
-    }
 
-    public void HideGameCompletePanel()
-    {
-        if (_gameCompletePanel != null)
+        public void ShowGameCompletePanel()
         {
-            _gameCompletePanel.SetActive(false);
+            if (_gameCompletePanel != null)
+            {
+                _gameCompletePanel.SetActive(true);
+            }
         }
-    }
 
-    public void ShowBossWarning()
-    {
-        if (_bossWarningText != null)
+        public void HideGameCompletePanel()
         {
-            _bossWarningText.gameObject.SetActive(true);
-            _bossWarningText.text = "BOSS INCOMING!";
+            if (_gameCompletePanel != null)
+            {
+                _gameCompletePanel.SetActive(false);
+            }
         }
-    }
 
-    public void HideBossWarning()
-    {
-        if (_bossWarningText != null)
+        public void ShowBossWarning()
         {
-            _bossWarningText.gameObject.SetActive(false);
+            if (_bossWarningText != null)
+            {
+                _bossWarningText.gameObject.SetActive(true);
+                _bossWarningText.text = "BOSS INCOMING!";
+            }
+        }
+
+        public void HideBossWarning()
+        {
+            if (_bossWarningText != null)
+            {
+                _bossWarningText.gameObject.SetActive(false);
+            }
         }
     }
 }

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Cartes;
+using Core;
 using UnityEngine;
 
 namespace UI.CardCollection.Model
@@ -54,14 +56,42 @@ namespace UI.CardCollection.Model
         #endregion
 
         #region Constructor
-        
+
         public CardCollectionModel(List<CardData> cards)
         {
             allCards = new List<CardData>(cards);
             currentFilter = FilterType.All;
             currentSort = SortType.Name;
+            
+            LoadUnlockedCardsFromPrefs();
         }
+
+        #endregion
+
+        #region Persistence (NOUVEAU)
+
+        /// <summary>
+        /// Charge les cartes débloquées depuis PlayerPrefs et met à jour les CardData
+        /// </summary>
+        private void LoadUnlockedCardsFromPrefs()
+        {
+            List<string> unlockedCardNames = CardUnlockManager.LoadUnlockedCards();
+    
+            foreach (string cardName in unlockedCardNames)
+            {
+                CardData card = GetCard(cardName);
         
+                if (card != null)
+                {
+                    // IMPORTANT : Modifier le ScriptableObject en runtime (valable uniquement en mémoire)
+                    card.SetUnlocked(true);
+                    Debug.Log($"[CardCollectionModel] Loaded unlocked card: {cardName}");
+                }
+            }
+    
+            Debug.Log($"[CardCollectionModel] Loaded {unlockedCardNames.Count} unlocked cards from PlayerPrefs");
+        }
+
         #endregion
 
         #region Filtering
@@ -177,28 +207,30 @@ namespace UI.CardCollection.Model
         
         #endregion
 
-        #region Card Unlock (NOUVEAU)
+        #region Card Unlock
         
         /// <summary>
-        /// Debloquer une carte manuellement
+        /// Débloquer une carte manuellement
         /// </summary>
         public void UnlockCard(string cardName)
         {
             CardData card = GetCard(cardName);
-            
+    
             if (card != null && !card.IsUnlocked)
             {
-                // Modifier le ScriptableObject
-                // NOTE: Cela ne modifie que l'instance en memoire
-                // Pour sauvegarder de maniere persistante, il faudrait utiliser PlayerPrefs ou autre
-                
+                // Modifier le ScriptableObject en mémoire
+                card.SetUnlocked(true);
+        
+                // NOUVEAU : Sauvegarder dans PlayerPrefs
+                CardUnlockManager.UnlockCard(cardName);
+        
                 Debug.Log($"[CardCollectionModel] Card unlocked: {cardName}");
-                
+        
                 // Notifier
                 OnCardUnlocked?.Invoke(cardName);
                 OnCollectionChanged?.Invoke();
                 OnProgressChanged?.Invoke(GetUnlockedCount(), GetTotalCount());
-                
+        
                 // Notifier l'AchievementManager
                 if (Core.AchievementManager.Instance != null)
                 {

@@ -1,4 +1,5 @@
 using Core;
+using UI.MainMenu.Components;
 using UI.MainMenu.Model;
 using UnityEngine;
 
@@ -13,6 +14,9 @@ namespace UI.MainMenu.Controller
         
         private readonly MainMenuModel model;
         private readonly MainMenuConfig config;
+        private readonly GameObject rootObject;
+        private KonamiCodeDetector konamiCodeDetector;
+        
         private bool isOptionsMenuOpen = false;
         private bool isAchievementsMenuOpen = false;
         private bool iSCollectionMenuOpen = false;
@@ -21,12 +25,14 @@ namespace UI.MainMenu.Controller
 
         #region Constructor
         
-        public MainMenuController(MainMenuModel model, MainMenuConfig config)
+        public MainMenuController(MainMenuModel model, MainMenuConfig config, GameObject rootObject)
         {
             this.model = model;
             this.config = config;
+            this.rootObject = rootObject;
             
             SubscribeToModelEvents();
+            SetupKonamiCode();
         }
         
         #endregion
@@ -53,6 +59,41 @@ namespace UI.MainMenu.Controller
         
         #endregion
 
+        #region Konami Code Setup
+        
+        private void SetupKonamiCode()
+        {
+            // Créer le KonamiCodeDetector
+            GameObject konamiGO = new GameObject("KonamiCodeDetector");
+            konamiGO.transform.SetParent(rootObject.transform);
+            konamiCodeDetector = konamiGO.AddComponent<KonamiCodeDetector>();
+            
+            // S'abonner à l'event
+            KonamiCodeDetector.OnKonamiCodeDetected += HandleKonamiCodeDetected;
+            
+            Debug.Log("[MainMenuController] KonamiCodeDetector initialized");
+        }
+
+        private void HandleKonamiCodeDetected()
+        {
+            Debug.Log("🎉 [MainMenuController] Konami Code detected!");
+            
+            // Jouer un son (optionnel, si la méthode existe)
+            if (Audio.AudioManager.Instance != null)
+            {
+                // Utilise un son existant comme le button click
+                Audio.AudioManager.Instance.PlayButtonClick();
+            }
+        }
+
+        public void Cleanup()
+        {
+            // Se désabonner du Konami Code
+            KonamiCodeDetector.OnKonamiCodeDetected -= HandleKonamiCodeDetected;
+        }
+        
+        #endregion
+
         #region Event Handlers
         
         private void HandlePlayRequested()
@@ -68,7 +109,7 @@ namespace UI.MainMenu.Controller
                 return;
             }
             
-            // Toggle Options Menu (additive)
+            // Toggle Collection Menu (additive)
             if (iSCollectionMenuOpen)
             {
                 SceneLoader.Instance.UnloadScene(config.CollectionSceneName);
@@ -88,7 +129,7 @@ namespace UI.MainMenu.Controller
                 return;
             }
             
-            // Toggle Options Menu (additive)
+            // Toggle Achievements Menu (additive)
             if (isAchievementsMenuOpen)
             {
                 SceneLoader.Instance.UnloadScene(config.AchievementsSceneName);

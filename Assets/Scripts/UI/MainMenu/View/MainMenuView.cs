@@ -84,6 +84,7 @@ namespace UI.MainMenu.View
             if (controller != null)
             {
                 controller.UnsubscribeFromModelEvents();
+                controller.Cleanup(); // NOUVEAU : cleanup du Konami Code
             }
         }
         
@@ -94,7 +95,7 @@ namespace UI.MainMenu.View
         private void InitializeMVC()
         {
             model = new MainMenuModel();
-            controller = new MainMenuController(model, config);
+            controller = new MainMenuController(model, config, gameObject); // MODIFIÉ : passe le gameObject
         }
 
         private void SetupButtons()

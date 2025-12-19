@@ -321,7 +321,7 @@ namespace UI.Achievements.View
             }
             
             // Reset les progress data
-            global::Achievements.AchievementProgressData.ResetAll();
+            global::UI.Achievements.AchievementProgressData.ResetAll();
             
             // Refresh toutes les cartes
             foreach (var card in achievementCards)

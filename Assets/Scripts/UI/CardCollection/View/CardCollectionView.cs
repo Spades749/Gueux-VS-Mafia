@@ -1,4 +1,7 @@
 ﻿using System.Collections.Generic;
+using Cartes;
+using Cartes.Controller;
+using Cartes.Vue;
 using UI.CardCollection.Components;
 using UI.CardCollection.Controller;
 using UI.CardCollection.Model;

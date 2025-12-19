@@ -17,12 +17,12 @@ MonoBehaviour:
     title: Noob
     description: "Faire sa premi\xE8re mort"
     icon: {fileID: 0}
-    isUnlocked: 1
+    isUnlocked: 0
   - id: iron_iv
     title: Iron IV
     description: Mourir 5 fois
     icon: {fileID: 0}
-    isUnlocked: 1
+    isUnlocked: 0
   - id: one_punch_gueux
     title: One Punch Gueux
     description: One shot un boss
@@ -37,12 +37,17 @@ MonoBehaviour:
     title: Ben
     description: "D\xE9bloquer Benjamin le singe codeur"
     icon: {fileID: 0}
-    isUnlocked: 1
+    isUnlocked: 0
   - id: fusion
     title: Fuuuuuuuuuuusion !
     description: Fusionner Polish et Cow
     icon: {fileID: 0}
-    isUnlocked: 0
+    isUnlocked: 1
+  - id: developpeurs
+    title: "D\xE9veloppeurs !"
+    description: Entrer le Konami Code dans le menu principal
+    icon: {fileID: 0}
+    isUnlocked: 1
   backgroundColor: {r: 0.15, g: 0.15, b: 0.15, a: 0.95}
   violetPastel: {r: 0.72, g: 0.58, b: 0.96, a: 1}
   cardBackgroundColor: {r: 1, g: 1, b: 1, a: 1}

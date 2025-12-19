@@ -3,56 +3,59 @@
 
 using System;
 
-public class PlayerModel
+namespace Player.Model
 {
-    public int Health { get; private set; }
-    public int MaxHealth { get; private set; }
-
-    public float HealthPercentage => (float)Health / MaxHealth;
-    public bool IsAlive => Health > 0;
-
-    public event Action OnHealthChanged;
-    public event Action OnDeath;
-
-    public PlayerModel(int health)
+    public class PlayerModel
     {
-        Health = health;
-        MaxHealth = health;
-    }
+        public int Health { get; private set; }
+        public int MaxHealth { get; private set; }
 
-    public void TakeDamage(int amount)
-    {
-        Health -= amount;
+        public float HealthPercentage => (float)Health / MaxHealth;
+        public bool IsAlive => Health > 0;
 
-        if (Health < 0)
+        public event Action OnHealthChanged;
+        public event Action OnDeath;
+
+        public PlayerModel(int health)
         {
-            Health = 0;
+            Health = health;
+            MaxHealth = health;
         }
 
-        OnHealthChanged?.Invoke();
-
-        if (Health <= 0)
+        public void TakeDamage(int amount)
         {
-            OnDeath?.Invoke();
+            Health -= amount;
+
+            if (Health < 0)
+            {
+                Health = 0;
+            }
+
+            OnHealthChanged?.Invoke();
+
+            if (Health <= 0)
+            {
+                OnDeath?.Invoke();
+            }
         }
-    }
 
-    public void Heal(int amount)
-    {
-        Health += amount;
-
-        if (Health > MaxHealth)
+        public void Heal(int amount)
         {
-            Health = MaxHealth;
+            Health += amount;
+
+            if (Health > MaxHealth)
+            {
+                Health = MaxHealth;
+            }
+
+            OnHealthChanged?.Invoke();
         }
 
-        OnHealthChanged?.Invoke();
-    }
-
-    public void SetMaxHealth(int maxHealth)
-    {
-        MaxHealth = maxHealth;
-        Health = maxHealth;
-        OnHealthChanged?.Invoke();
+        public void SetMaxHealth(int maxHealth)
+        {
+            MaxHealth = maxHealth;
+            Health = maxHealth;
+            OnHealthChanged?.Invoke();
+        }
     }
 }

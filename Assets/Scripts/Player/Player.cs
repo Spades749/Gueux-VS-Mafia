@@ -1,50 +1,54 @@
 using System;
+using Fight;
 using UnityEngine;
 
-public class Player : MonoBehaviour
+namespace Player
 {
-    public static event Action<int, int> EUpdateHealthBar;
-
-    [SerializeField] private Animator _animator;
-    private int _health;
-    private int _maxHealth;
-    void Start()
+    public class Player : MonoBehaviour
     {
-        _health = 100;
-        _maxHealth = _health;
-        CardDropFight.EDropCard += Attack;
-        Enemy.EDamagePlayer += Damage;
-    }
+        public static event Action<int, int> EUpdateHealthBar;
 
-    private void OnDestroy()
-    {
-        CardDropFight.EDropCard -= Attack;
-        Enemy.EDamagePlayer -= Damage;
-    }
-    void Update()
-    { 
-    }
-
-    void Attack()
-    {
-        _animator.SetTrigger("attack");
-
-
-        // Instantiate card => Random Card form dictio 
-        //  - Invoke in Main ?
-        //  - Init Here ? 
-    }
-
-    void Damage(int amount)
-    {
-        if (_health - amount <= 0)
+        [SerializeField] private Animator _animator;
+        private int _health;
+        private int _maxHealth;
+        void Start()
         {
+            _health = 100;
+            _maxHealth = _health;
+            CardDropFight.EDropCard += Attack;
+            Enemy.Enemy.EDamagePlayer += Damage;
+        }
+
+        private void OnDestroy()
+        {
+            CardDropFight.EDropCard -= Attack;
+            Enemy.Enemy.EDamagePlayer -= Damage;
+        }
+        void Update()
+        { 
+        }
+
+        void Attack()
+        {
+            _animator.SetTrigger("attack");
+
+
+            // Instantiate card => Random Card form dictio 
+            //  - Invoke in Main ?
+            //  - Init Here ? 
+        }
+
+        void Damage(int amount)
+        {
+            if (_health - amount <= 0)
+            {
             
-            return;
-        } 
+                return;
+            } 
 
-        _health -= amount;
-        EUpdateHealthBar?.Invoke(_health, _maxHealth);
+            _health -= amount;
+            EUpdateHealthBar?.Invoke(_health, _maxHealth);
 
+        }
     }
 }

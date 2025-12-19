@@ -19,7 +19,8 @@ namespace UI.Achievements
             new AchievementData("one_punch_gueux", "One Punch Gueux", "One shot un boss"),
             new AchievementData("rapace_prime", "Rapace Prime", "Débloquer toutes les cartes"),
             new AchievementData("ben", "Ben", "Débloquer Benjamin le singe codeur"),
-            new AchievementData("fusion", "Fuuuuuuuuuuusion !", "Fusionner Polish et Cow")
+            new AchievementData("fusion", "Fuuuuuuuuuuusion !", "Fusionner Polish et Cow"),
+            new AchievementData("developpeurs", "Développeurs !", "Entrer le Konami Code dans le menu principal")
         };
         
         #endregion

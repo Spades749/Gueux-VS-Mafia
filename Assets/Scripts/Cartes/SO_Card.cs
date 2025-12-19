@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// ScriptableObject pour une carte
+/// </summary>
 [CreateAssetMenu(fileName = "NewCard", menuName = "Cartes/Carte")]
 public class CardData : ScriptableObject
 {
@@ -21,8 +24,24 @@ public class CardData : ScriptableObject
     public string CardName => _cardName;
     public string AttackName => _attackName;
     public int Damage => _damage;
-    public bool IsUnlocked => _unlocked;
     public string Description => _description;
+    public bool IsUnlocked 
+    { 
+        get => _unlocked;
+        private set => _unlocked = value;
+    }
+    
+    #endregion
+    
+    #region Public Methods
+    
+    /// <summary>
+    /// Définit l'état de déverrouillage (runtime uniquement)
+    /// </summary>
+    public void SetUnlocked(bool unlocked)
+    {
+        _unlocked = unlocked;
+    }
     
     #endregion
 }

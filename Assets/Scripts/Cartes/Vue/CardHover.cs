@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace Cartes
+namespace Cartes.Vue
 {
     public class CardHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {

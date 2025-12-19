@@ -1,12 +1,12 @@
-using TMPro;
-using UnityEngine;
-
-public class AnimationModel
+namespace AtK_Animation.Model
 {
-    public string Text {  get; private set; }
-
-    public AnimationModel(string text)
+    public class AnimationModel
     {
-        Text = text;
+        public string Text {  get; private set; }
+
+        public AnimationModel(string text)
+        {
+            Text = text;
+        }
     }
 }

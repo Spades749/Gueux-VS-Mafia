@@ -1,28 +1,30 @@
-using System;
 using TMPro;
 using UnityEngine;
 
-public class AnimationView : MonoBehaviour
+namespace AtK_Animation.View
 {
-    [SerializeField] TMP_Text _text;
-    [SerializeField] Animator _animator;
-    void Start()
+    public class AnimationView : MonoBehaviour
     {
+        [SerializeField] TMP_Text _text;
+        [SerializeField] Animator _animator;
+        void Start()
+        {
         
-    }
+        }
 
-    public void Delete()
-    {
-        Destroy(gameObject);
-    }
+        public void Delete()
+        {
+            Destroy(gameObject);
+        }
 
-    internal void UpdateDisplay(string text)
-    {
-        _text.text = text;
-    }
+        internal void UpdateDisplay(string text)
+        {
+            _text.text = text;
+        }
 
-    public void ShowDamage()
-    {
-        //_animator.SetTrigger("text");
+        public void ShowDamage()
+        {
+            //_animator.SetTrigger("text");
+        }
     }
 }

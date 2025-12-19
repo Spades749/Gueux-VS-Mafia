@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Achievements
+namespace UI.Achievements
 {
     /// <summary>
     /// Gestion de la progression des succes avec PlayerPrefs

@@ -4,37 +4,40 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EnemyView : MonoBehaviour
+namespace Enemy.Vue
 {
-    [SerializeField] private Animator _animator;
-    [SerializeField] private Image _hpBar;
-
-    public void UpdateHealthBar(float healthPercentage)
+    public class EnemyView : MonoBehaviour
     {
-        if (_hpBar != null)
+        [SerializeField] private Animator _animator;
+        [SerializeField] private Image _hpBar;
+
+        public void UpdateHealthBar(float healthPercentage)
         {
-            _hpBar.fillAmount = healthPercentage;
+            if (_hpBar != null)
+            {
+                _hpBar.fillAmount = healthPercentage;
+            }
         }
-    }
 
-    public void PlayAttackAnimation()
-    {
-        if (_animator != null)
+        public void PlayAttackAnimation()
         {
-            _animator.SetTrigger("attack");
+            if (_animator != null)
+            {
+                _animator.SetTrigger("attack");
+            }
         }
-    }
 
-    public void PlayDeathAnimation()
-    {
-        if (_animator != null)
+        public void PlayDeathAnimation()
         {
-            _animator.SetTrigger("death");
+            if (_animator != null)
+            {
+                _animator.SetTrigger("death");
+            }
         }
-    }
 
-    public void Hide()
-    {
-        gameObject.SetActive(false);
+        public void Hide()
+        {
+            gameObject.SetActive(false);
+        }
     }
 }

@@ -1,5 +1,8 @@
 ﻿using System;
 using System.Collections;
+using Cartes;
+using Cartes.Controller;
+using Cartes.Vue;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -146,14 +149,11 @@ namespace UI.CardCollection.Components
             RectTransform cardRect = cardController.GetComponent<RectTransform>();
             if (cardRect == null) return;
             
-            // SOLUTION : Forcer la taille du RectTransform directement
             cardRect.anchorMin = Vector2.zero;
             cardRect.anchorMax = Vector2.one;
             cardRect.sizeDelta = Vector2.zero;
             cardRect.anchoredPosition = Vector2.zero;
             cardRect.localScale = Vector3.one;
-            
-            Debug.Log($"[CollectionCard] CardController force a remplir le parent (284x400)");
         }
         
         /// <summary>
@@ -163,20 +163,16 @@ namespace UI.CardCollection.Components
         {
             if (cardController == null) return;
             
-            // Desactiver CardDrag
             var cardDrag = cardController.GetComponent<CardDrag>();
             if (cardDrag != null)
             {
                 cardDrag.enabled = false;
-                Debug.Log("[CollectionCard] CardDrag force desactive");
             }
             
-            // Desactiver CardHover
-            var cardHover = cardController.GetComponent<Cartes.CardHover>();
+            var cardHover = cardController.GetComponent<CardHover>();
             if (cardHover != null)
             {
                 cardHover.enabled = false;
-                Debug.Log("[CollectionCard] CardHover force desactive");
             }
         }
         

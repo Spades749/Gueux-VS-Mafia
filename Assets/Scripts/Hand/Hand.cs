@@ -1,45 +1,51 @@
+using Cartes;
+using Cartes.Controller;
+using Fight;
 using UI.CardCollection;
 using UnityEngine;
 
-public class Main : MonoBehaviour
+namespace Hand
 {
-    [SerializeField] private CardController _card;
-    [SerializeField] private CardCollectionConfig _cards;
-    
-    void Start()
+    public class Main : MonoBehaviour
     {
-        CardDropFight.EDropCard += NewCard;
-        CardFusionSystem.OnFusionComplete += NewCard;
+        [SerializeField] private CardController _card;
+        [SerializeField] private CardCollectionConfig _cards;
+    
+        void Start()
+        {
+            CardDropFight.EDropCard += NewCard;
+            CardFusionSystem.OnFusionComplete += NewCard;
 
-        for (int i = 0; i < 5; i++)
+            for (int i = 0; i < 5; i++)
+            {
+                NewCard();
+            }
+        }
+
+        private void OnDestroy()
+        {
+            CardDropFight.EDropCard -= NewCard;
+        }
+
+        void NewCard(string x, string y, string z)
         {
             NewCard();
         }
-    }
 
-    private void OnDestroy()
-    {
-        CardDropFight.EDropCard -= NewCard;
-    }
+        private void NewCard()
+        {
+            int random = Random.Range(0, _cards.AllCards.Count);
 
-    void NewCard(string x, string y, string z)
-    {
-        NewCard();
-    }
-
-    private void NewCard()
-    {
-        int random = Random.Range(0, _cards.AllCards.Count);
-
-        CardData cardData = _cards.AllCards[random];
+            CardData cardData = _cards.AllCards[random];
         
-        if (!cardData.IsUnlocked)
-        { 
-            NewCard();
-            return;
-        }
+            if (!cardData.IsUnlocked)
+            { 
+                NewCard();
+                return;
+            }
 
-        CardController cardInstance = Instantiate(_card, transform);
-        cardInstance.Init(cardData.CardName, cardData.AttackName, cardData.Damage, cardData.CardName);
+            CardController cardInstance = Instantiate(_card, transform);
+            cardInstance.Init(cardData.CardName, cardData.AttackName, cardData.Damage, cardData.CardName);
+        }
     }
 }

@@ -5,7 +5,53 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e7f4e2d4-5d8c-4298-ab7e-07df85d39c9d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Editor/PauseMenuWizard.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Editor/PauseMenuWizard.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Core/CardUnlockManager.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Core/CardUnlockManager.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/Components/KonamiCodeDetector.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/Components/KonamiCodeDetector.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.lyo-3g-gamegear-s1p7-10/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.lyo-3g-gamegear-s1p7-10/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/AchievementsMenu.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/AchievementsMenu.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/ScriptableObjects/Configs/AchievementsConfig.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/ScriptableObjects/Configs/AchievementsConfig.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/AtK Animation/Controller/AniamtionController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/AtK Animation/Controller/AniamtionController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/AtK Animation/Model/AnimationModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/AtK Animation/Model/AnimationModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/AtK Animation/View/AnimationView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/AtK Animation/View/AnimationView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/CardFusionSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/CardFusionSystem.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Controller/CardController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Controller/CardController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Model/Card.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Model/Card.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Model/CardModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Model/CardModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/SO_Card.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/SO_Card.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Vue/CardDrag.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Vue/CardDrag.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Vue/CardHover.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Vue/CardHover.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Cartes/Vue/CardView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Cartes/Vue/CardView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/AchievementManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/AchievementManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/GameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/GameManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Controller/enemyController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Controller/enemyController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Enemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Enemy.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/EnemyType.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Model/enemyModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Model/enemyModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Vue/enemyView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Vue/enemyView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Fight/CardDropFight.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Fight/CardDropFight.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Hand/Hand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Hand/Hand.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Controller/player_controller.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Controller/player_controller.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Model/player_model.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Model/player_model.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Player.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Vue/PlayerHealthBar.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Vue/PlayerHealthBar.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Vue/PlayerSpriteChange.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Vue/PlayerSpriteChange.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Vue/player_view.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Vue/player_view.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/Achievements/AchievementProgressData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/Achievements/AchievementProgressData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/Achievements/AchievementsConfig.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/Achievements/AchievementsConfig.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/Achievements/Components/AchievementNotification.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/Achievements/Components/AchievementNotification.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/Achievements/View/AchievementsMenuView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/Achievements/View/AchievementsMenuView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/CardCollectionConfig.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/CardCollectionConfig.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Components/CollectionCard.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Components/CollectionCard.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Controller/CardCollectionController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Controller/CardCollectionController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Model/CardCollectionModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/Model/CardCollectionModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/View/CardCollectionView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/CardCollection/View/CardCollectionView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/Controller/MainMenuController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/Controller/MainMenuController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/View/MainMenuView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/View/MainMenuView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Wave/Controller/wave_controller.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Wave/Controller/wave_controller.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Wave/Model/wave_model.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Wave/Model/wave_model.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Wave/Vue/wave_view.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Wave/Vue/wave_view.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,11 +63,12 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Audio/AudioConfig.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/CardUnlockManager.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/Components/BottomButton.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/Components/KonamiCodeDetector.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/UI/MainMenu/MainMenuConfig.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/UI/Options/Controller/OptionsMenuController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/UI/Options/OptionsConfig.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/UI/Options/OptionsMenuManager.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/UI/Options/View/OptionsMenuView.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="ProjectColorInfo">{
@@ -133,7 +180,7 @@
       <workItem from="1765966966319" duration="2403000" />
       <workItem from="1766049283499" duration="541000" />
       <workItem from="1766070207637" duration="4333000" />
-      <workItem from="1766103014113" duration="3103000" />
+      <workItem from="1766103014113" duration="8735000" />
     </task>
     <servers />
   </component>

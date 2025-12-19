@@ -1,23 +1,26 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PlayerHealthBar : MonoBehaviour
+namespace Player.Vue
 {
-    [SerializeField] private Image _hpBar;
-
-    void Start()
+    public class PlayerHealthBar : MonoBehaviour
     {
-        Player.EUpdateHealthBar += UpdateHealthBar;   
-    }
+        [SerializeField] private Image _hpBar;
 
-    private void OnDestroy()
-    {
-        Player.EUpdateHealthBar -= UpdateHealthBar;
-    }
+        void Start()
+        {
+            Player.EUpdateHealthBar += UpdateHealthBar;   
+        }
 
-    private void UpdateHealthBar(int _current, int max)
-    {
-        _hpBar.fillAmount = (float)_current / max;
-        Debug.Log("Degat");
+        private void OnDestroy()
+        {
+            Player.EUpdateHealthBar -= UpdateHealthBar;
+        }
+
+        private void UpdateHealthBar(int _current, int max)
+        {
+            _hpBar.fillAmount = (float)_current / max;
+            Debug.Log("Degat");
+        }
     }
 }

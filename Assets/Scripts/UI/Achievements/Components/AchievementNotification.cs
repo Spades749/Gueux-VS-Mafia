@@ -1,9 +1,9 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
-namespace UI.Achievements
+namespace UI.Achievements.Components
 {
     /// <summary>
     /// Notification de succes style Steam en HAUT a droite

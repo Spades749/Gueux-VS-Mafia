@@ -1,24 +1,29 @@
+using Cartes.Controller;
+using Fight;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PlayerSpriteChange : MonoBehaviour
+namespace Player.Vue
 {
-    [SerializeField] private Image _sprite;
-
-    void Start()
+    public class PlayerSpriteChange : MonoBehaviour
     {
-        CardDropFight.EAttack += ChangeSprite;
+        [SerializeField] private Image _sprite;
+
+        void Start()
+        {
+            CardDropFight.EAttack += ChangeSprite;
+
+        }
+
+        private void OnDestroy()
+        {
+            CardDropFight.EAttack -= ChangeSprite;
+        }
+
+        private void ChangeSprite(CardController card)
+        {
+            _sprite.sprite = card.Sprite;
+        }
 
     }
-
-    private void OnDestroy()
-    {
-        CardDropFight.EAttack -= ChangeSprite;
-    }
-
-    private void ChangeSprite(CardController card)
-    {
-        _sprite.sprite = card.Sprite;
-    }
-
 }
