@@ -1,19 +1,13 @@
-// EnemyView.cs
-// Gère l'affichage de l'ennemi (animations, barre de vie, etc.)
-
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Enemy.Vue
 {
-    [SerializeField] private Animator _animator;
-    [SerializeField] private Image _hpBar;
-    [SerializeField] private Image _sprite;
-
-    public void UpdateHealthBar(float healthPercentage)
+    public class EnemyView : MonoBehaviour
     {
         [SerializeField] private Animator _animator;
         [SerializeField] private Image _hpBar;
+        [SerializeField] private Image _sprite;
 
         public void UpdateHealthBar(float healthPercentage)
         {
@@ -23,14 +17,15 @@ namespace Enemy.Vue
             }
         }
 
-    public void UpdateSprite(Sprite sprite)
-    {
-        _sprite.sprite = sprite;
-    }
+        public void UpdateSprite(Sprite sprite)
+        {
+            if (_sprite != null)
+            {
+                _sprite.sprite = sprite;
+            }
+        }
 
-    public void PlayAttackAnimation()
-    {
-        if (_animator != null)
+        public void PlayAttackAnimation()
         {
             if (_animator != null)
             {

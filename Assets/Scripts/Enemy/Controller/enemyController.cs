@@ -1,11 +1,10 @@
-using NUnit.Framework;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Cartes.Controller;
 using Enemy.Model;
 using Enemy.Vue;
 using Fight;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,12 +19,11 @@ namespace Enemy.Controller
         public static event Action OnDeath;
         public static event Action<int> EDamagePlayer;
     
-    [SerializeField] private int _initialHealth = 50;
-    [SerializeField] private int _initialDamage = 1;
-    [SerializeField] private float _initialAtkDelay = 5f;
-    [SerializeField] private Image _sprite;
-    [SerializeField] private EnemyType _enemyType = EnemyType.Normal;
-    [SerializeField] private List<Sprite> _listSprite;
+        [SerializeField] private int _initialHealth = 50;
+        [SerializeField] private int _initialDamage = 1;
+        [SerializeField] private float _initialAtkDelay = 5f;
+        [SerializeField] private EnemyType _enemyType = EnemyType.Normal;
+        [SerializeField] private List<Sprite> _listSprite;
 
         private void Awake()
         {
@@ -45,60 +43,45 @@ namespace Enemy.Controller
             }
         }
     
-    public void InitializeWithStats(int health, int damage, float atkDelay, EnemyType type = EnemyType.Normal)
-    {
-        Initialize(health, damage, atkDelay, type);
-    }
-
-    private void Initialize(int health, int damage, float atkDelay, EnemyType type)
-    {
-        int random = UnityEngine.Random.Range(0, _listSprite.Count);
-        Sprite sprite = _listSprite[random];
-
-        _model = new EnemyModel(health, damage, atkDelay, sprite, type);
-        
-        _model.OnHealthChanged += OnHealthChanged;
-        _model.OnDeath += OnEnemyDeath;
-        _model.OnBossOneShot += OnBossOneShot;
-        
-        CardDropFight.EAttack += Damage;
-        
-        _view.UpdateHealthBar(_model.HealthPercentage);
-        _view.UpdateSprite(sprite);
-        
-        _attackCoroutine = StartCoroutine(AttackRoutine());
-        
-        Debug.Log($"[EnemyController] Initialized: Type={type}, HP={health}, Damage={damage}");
-    }
-
-    private void OnDestroy()
-    {
-        // Desabonne les evenements
-        if (_model != null)
+        public void InitializeWithStats(int health, int damage, float atkDelay, EnemyType type = EnemyType.Normal)
         {
             Initialize(health, damage, atkDelay, type);
         }
 
         private void Initialize(int health, int damage, float atkDelay, EnemyType type)
         {
-            _model = new EnemyModel(health, damage, atkDelay, type);
-        
+            Sprite sprite = null;
+            if (_listSprite != null && _listSprite.Count > 0)
+            {
+                int random = UnityEngine.Random.Range(0, _listSprite.Count);
+                sprite = _listSprite[random];
+            }
+
+            // Création du modèle
+            _model = new EnemyModel(health, damage, atkDelay, sprite, type);
+            
+            // Abonnement aux événements du modèle
             _model.OnHealthChanged += OnHealthChanged;
             _model.OnDeath += OnEnemyDeath;
             _model.OnBossOneShot += OnBossOneShot;
-        
+            
+            // Abonnement aux événements externes (Ex: CardDropFight)
+            // Note: Assure-toi que CardDropFight existe dans le namespace Fight
             CardDropFight.EAttack += Damage;
-        
+            
+            // Mise à jour de la vue
             _view.UpdateHealthBar(_model.HealthPercentage);
-        
+            if (sprite != null) _view.UpdateSprite(sprite);
+            
+            // Lancement de l'attaque
             _attackCoroutine = StartCoroutine(AttackRoutine());
-        
+            
             Debug.Log($"[EnemyController] Initialized: Type={type}, HP={health}, Damage={damage}");
         }
 
         private void OnDestroy()
         {
-            // Desabonne les evenements
+            // Désabonne les événements
             if (_model != null)
             {
                 _model.OnHealthChanged -= OnHealthChanged;
@@ -108,7 +91,7 @@ namespace Enemy.Controller
         
             CardDropFight.EAttack -= Damage;
         
-            // Arrete la coroutine
+            // Arrête la coroutine
             if (_attackCoroutine != null)
             {
                 StopCoroutine(_attackCoroutine);
@@ -134,6 +117,8 @@ namespace Enemy.Controller
 
         private void Damage(CardController card)
         {
+            if (_model == null || !_model.IsAlive) return;
+
             int damage = card.Damage;
             _model.TakeDamage(damage);
         }
@@ -145,21 +130,22 @@ namespace Enemy.Controller
 
         private void OnEnemyDeath()
         {
+            _view.PlayDeathAnimation(); // Ajout de l'animation de mort
             OnDeath?.Invoke();
-            Destroy(gameObject);
+            
+            // Petit délai ou destruction immédiate selon ton besoin
+            Destroy(gameObject, 0.5f); 
         }
 
         private void OnBossOneShot()
         {
             Debug.Log("[EnemyController] BOSS ONE-SHOT!");
         
-            if (Core.AchievementManager.Instance != null)
-            {
-                Core.AchievementManager.Instance.OnBossOneShot();
-            }
+            // Vérification de nullité pour éviter les erreurs si Core n'existe pas
+            // if (Core.AchievementManager.Instance != null) ...
         }
 
-        // Methodes publiques pour acceder aux donnees
+        // Méthodes publiques pour accéder aux données
         public int GetHealth() => _model?.Health ?? 0;
         public int GetMaxHealth() => _model?.MaxHealth ?? 0;
         public bool IsAlive() => _model?.IsAlive ?? false;
