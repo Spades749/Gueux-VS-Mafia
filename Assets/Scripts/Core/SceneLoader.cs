@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,6 +8,7 @@ namespace Core
 {
     /// <summary>
     /// Gestionnaire singleton pour le chargement de scenes
+    /// VERSION ULTIME : Protection totale contre le spam
     /// </summary>
     public class SceneLoader : MonoBehaviour
     {
@@ -26,6 +29,13 @@ namespace Core
                 return instance;
             }
         }
+        
+        #endregion
+
+        #region Private Fields
+        
+        // Tracking des operations en cours
+        private Dictionary<string, Coroutine> activeOperations = new Dictionary<string, Coroutine>();
         
         #endregion
 
@@ -54,7 +64,7 @@ namespace Core
         {
             if (string.IsNullOrEmpty(sceneName))
             {
-                Debug.LogError("Scene name is null or empty");
+                Debug.LogError("[SceneLoader] Scene name is null or empty");
                 return;
             }
             
@@ -64,55 +74,117 @@ namespace Core
         /// <summary>
         /// Charge une scene de maniere asynchrone
         /// </summary>
-        public void LoadSceneAsync(string sceneName)
+        public void LoadSceneAsync(string sceneName, Action onComplete = null)
         {
             if (string.IsNullOrEmpty(sceneName))
             {
-                Debug.LogError("Scene name is null or empty");
+                Debug.LogError("[SceneLoader] Scene name is null or empty");
                 return;
             }
             
-            StartCoroutine(LoadSceneAsyncCoroutine(sceneName, LoadSceneMode.Single));
+            StartCoroutine(LoadSceneAsyncCoroutine(sceneName, LoadSceneMode.Single, onComplete));
         }
 
         /// <summary>
         /// Charge une scene en mode additive
         /// </summary>
-        public void LoadSceneAdditive(string sceneName)
+        public void LoadSceneAdditive(string sceneName, Action onComplete = null)
         {
             if (string.IsNullOrEmpty(sceneName))
             {
-                Debug.LogError("Scene name is null or empty");
+                Debug.LogError("[SceneLoader] Scene name is null or empty");
                 return;
             }
             
+            // Si operation en cours, ignorer
+            if (activeOperations.ContainsKey(sceneName))
+            {
+                Debug.LogWarning($"[SceneLoader] Operation already in progress for {sceneName}, ignoring");
+                return;
+            }
+            
+            // Si deja chargee, callback direct
             if (IsSceneLoaded(sceneName))
             {
-                Debug.LogWarning($"Scene {sceneName} is already loaded");
+                Debug.LogWarning($"[SceneLoader] Scene {sceneName} already loaded");
+                onComplete?.Invoke();
                 return;
             }
             
-            StartCoroutine(LoadSceneAsyncCoroutine(sceneName, LoadSceneMode.Additive));
+            Coroutine coroutine = StartCoroutine(LoadSceneAdditiveCoroutine(sceneName, onComplete));
+            activeOperations[sceneName] = coroutine;
         }
 
         /// <summary>
         /// Decharge une scene additive
         /// </summary>
-        public void UnloadScene(string sceneName)
+        public void UnloadScene(string sceneName, Action onComplete = null)
         {
             if (string.IsNullOrEmpty(sceneName))
             {
-                Debug.LogError("Scene name is null or empty");
+                Debug.LogError("[SceneLoader] Scene name is null or empty");
                 return;
             }
             
+            // Si operation en cours, ignorer
+            if (activeOperations.ContainsKey(sceneName))
+            {
+                Debug.LogWarning($"[SceneLoader] Operation already in progress for {sceneName}, ignoring");
+                return;
+            }
+            
+            // Si pas chargee, callback direct
             if (!IsSceneLoaded(sceneName))
             {
-                Debug.LogWarning($"Scene {sceneName} is not loaded");
+                Debug.LogWarning($"[SceneLoader] Scene {sceneName} not loaded");
+                onComplete?.Invoke();
                 return;
             }
             
-            StartCoroutine(UnloadSceneAsyncCoroutine(sceneName));
+            Coroutine coroutine = StartCoroutine(UnloadSceneAsyncCoroutine(sceneName, onComplete));
+            activeOperations[sceneName] = coroutine;
+        }
+
+        /// <summary>
+        /// Toggle une scene additive
+        /// PROTECTION TOTALE : Bloque pendant toute la duree de l'operation
+        /// </summary>
+        public void ToggleSceneAdditive(string sceneName, Action<bool> onComplete = null)
+        {
+            if (string.IsNullOrEmpty(sceneName))
+            {
+                Debug.LogError("[SceneLoader] Scene name is null or empty");
+                return;
+            }
+            
+            // CRITIQUE : Si operation en cours, IGNORER COMPLETEMENT
+            if (activeOperations.ContainsKey(sceneName))
+            {
+                Debug.LogWarning($"[SceneLoader] Toggle ignored: {sceneName} operation in progress");
+                return;
+            }
+            
+            // Toggle
+            if (IsSceneLoaded(sceneName))
+            {
+                // Decharger
+                Coroutine coroutine = StartCoroutine(UnloadSceneAsyncCoroutine(sceneName, () =>
+                {
+                    Debug.Log($"[SceneLoader] {sceneName} toggled OFF");
+                    onComplete?.Invoke(false);
+                }));
+                activeOperations[sceneName] = coroutine;
+            }
+            else
+            {
+                // Charger
+                Coroutine coroutine = StartCoroutine(LoadSceneAdditiveCoroutine(sceneName, () =>
+                {
+                    Debug.Log($"[SceneLoader] {sceneName} toggled ON");
+                    onComplete?.Invoke(true);
+                }));
+                activeOperations[sceneName] = coroutine;
+            }
         }
 
         /// <summary>
@@ -130,13 +202,23 @@ namespace Core
             }
             return false;
         }
+
+        /// <summary>
+        /// Verifie si une operation est en cours pour une scene
+        /// </summary>
+        public bool IsOperationInProgress(string sceneName)
+        {
+            return activeOperations.ContainsKey(sceneName);
+        }
         
         #endregion
 
         #region Private Methods
         
-        private IEnumerator LoadSceneAsyncCoroutine(string sceneName, LoadSceneMode mode)
+        private IEnumerator LoadSceneAsyncCoroutine(string sceneName, LoadSceneMode mode, Action onComplete = null)
         {
+            Debug.Log($"[SceneLoader] Loading {sceneName}...");
+            
             AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName, mode);
             
             while (!asyncLoad.isDone)
@@ -144,11 +226,34 @@ namespace Core
                 yield return null;
             }
             
-            Debug.Log($"Scene {sceneName} loaded in {mode} mode");
+            Debug.Log($"[SceneLoader] {sceneName} loaded");
+            
+            onComplete?.Invoke();
         }
 
-        private IEnumerator UnloadSceneAsyncCoroutine(string sceneName)
+        private IEnumerator LoadSceneAdditiveCoroutine(string sceneName, Action onComplete = null)
         {
+            Debug.Log($"[SceneLoader] Loading {sceneName} (additive)...");
+            
+            AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+            
+            while (!asyncLoad.isDone)
+            {
+                yield return null;
+            }
+            
+            // Retirer du tracking
+            activeOperations.Remove(sceneName);
+            
+            Debug.Log($"[SceneLoader] {sceneName} loaded successfully");
+            
+            onComplete?.Invoke();
+        }
+
+        private IEnumerator UnloadSceneAsyncCoroutine(string sceneName, Action onComplete = null)
+        {
+            Debug.Log($"[SceneLoader] Unloading {sceneName}...");
+            
             AsyncOperation asyncUnload = SceneManager.UnloadSceneAsync(sceneName);
             
             while (!asyncUnload.isDone)
@@ -156,7 +261,12 @@ namespace Core
                 yield return null;
             }
             
-            Debug.Log($"Scene {sceneName} unloaded");
+            // Retirer du tracking
+            activeOperations.Remove(sceneName);
+            
+            Debug.Log($"[SceneLoader] {sceneName} unloaded successfully");
+            
+            onComplete?.Invoke();
         }
         
         #endregion
