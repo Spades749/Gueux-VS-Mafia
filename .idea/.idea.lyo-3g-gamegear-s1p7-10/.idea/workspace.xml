@@ -6,9 +6,12 @@
   <component name="ChangeListManager">
     <list default="true" id="e7f4e2d4-5d8c-4298-ab7e-07df85d39c9d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.lyo-3g-gamegear-s1p7-10/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.lyo-3g-gamegear-s1p7-10/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Combat.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Combat.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/ScriptableObjects/Cards/Ben le singe codeur.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/ScriptableObjects/Cards/Ben le singe codeur.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/ScriptableObjects/Cards/Farfadet Malicieux.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/ScriptableObjects/Cards/Farfadet Malicieux.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/ScriptableObjects/Cards/Mage Blanc.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/ScriptableObjects/Cards/Mage Blanc.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/ScriptableObjects/Cards/Master of puppets.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/ScriptableObjects/Cards/Master of puppets.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Controller/enemyController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Controller/enemyController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Model/enemyModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Model/enemyModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemy/Vue/enemyView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemy/Vue/enemyView.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

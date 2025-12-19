@@ -65,8 +65,7 @@ namespace Enemy.Controller
             _model.OnDeath += OnEnemyDeath;
             _model.OnBossOneShot += OnBossOneShot;
             
-            // Abonnement aux événements externes (Ex: CardDropFight)
-            // Note: Assure-toi que CardDropFight existe dans le namespace Fight
+            // Abonnement aux événements externes
             CardDropFight.EAttack += Damage;
             
             // Mise à jour de la vue
@@ -130,19 +129,26 @@ namespace Enemy.Controller
 
         private void OnEnemyDeath()
         {
-            _view.PlayDeathAnimation(); // Ajout de l'animation de mort
+            _view.PlayDeathAnimation();
             OnDeath?.Invoke();
             
-            // Petit délai ou destruction immédiate selon ton besoin
             Destroy(gameObject, 0.5f); 
         }
 
         private void OnBossOneShot()
         {
-            Debug.Log("[EnemyController] BOSS ONE-SHOT!");
+            Debug.Log("[EnemyController] 🎯 BOSS ONE-SHOT DETECTED!");
         
-            // Vérification de nullité pour éviter les erreurs si Core n'existe pas
-            // if (Core.AchievementManager.Instance != null) ...
+            // FIX : Appeler AchievementManager
+            if (Core.AchievementManager.Instance != null)
+            {
+                Debug.Log("[EnemyController] Notifying AchievementManager...");
+                Core.AchievementManager.Instance.OnBossOneShot();
+            }
+            else
+            {
+                Debug.LogWarning("[EnemyController] AchievementManager is NULL!");
+            }
         }
 
         // Méthodes publiques pour accéder aux données
