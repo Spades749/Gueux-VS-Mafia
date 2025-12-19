@@ -86,6 +86,11 @@ namespace UI.CardCollection.View
             SetupListeners();
             RefreshCollection();
             UpdateProgressBar();
+            
+            if (Core.AchievementManager.Instance != null)
+            {
+                Core.AchievementManager.Instance.CheckRapacePrimeAchievement();
+            }
         }
 
         private void OnEnable()

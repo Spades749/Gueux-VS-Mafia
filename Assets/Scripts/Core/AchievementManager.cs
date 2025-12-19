@@ -172,14 +172,50 @@ namespace Core
 
         public void OnCardUnlocked(string cardName)
         {
-            AchievementProgressData.CardsUnlocked++;
-            int unlockedCount = AchievementProgressData.CardsUnlocked;
+            // NOTE : Ce compteur n'est plus utilisé car il était incohérent
+            // On vérifie maintenant directement le nombre de cartes débloquées
+            // via CardUnlockManager ou CardCollectionModel
             
-            Debug.Log($"[AchievementManager] Card unlocked: {cardName}. Total: {unlockedCount}/{totalCardsInGame}");
+            Debug.Log($"[AchievementManager] Card unlocked callback: {cardName}");
             
-            if (unlockedCount >= totalCardsInGame)
+            // Vérifier le nombre total de cartes débloquées
+            CheckRapacePrimeAchievement();
+        }
+        
+        /// <summary>
+        /// Vérifie si toutes les cartes sont débloquées pour le succès Rapace Prime
+        /// </summary>
+        public void CheckRapacePrimeAchievement()
+        {
+            // Essayer de trouver le CardCollectionController
+            var collectionController = UnityEngine.Object.FindAnyObjectByType<CardCollectionController>();
+            
+            if (collectionController != null && collectionController.Model != null)
             {
-                UnlockAchievement("rapace_prime");
+                int unlockedCount = collectionController.Model.GetUnlockedCount();
+                int totalCount = collectionController.Model.GetTotalCount();
+                
+                Debug.Log($"[AchievementManager] Cards: {unlockedCount}/{totalCount} unlocked");
+                
+                if (unlockedCount >= totalCount)
+                {
+                    Debug.Log("[AchievementManager] 🎉 ALL CARDS UNLOCKED! Triggering Rapace Prime achievement");
+                    UnlockAchievement("rapace_prime");
+                }
+            }
+            else
+            {
+                // Fallback : utiliser CardUnlockManager
+                List<string> unlockedCards = CardUnlockManager.LoadUnlockedCards();
+                int unlockedCount = unlockedCards.Count;
+                
+                Debug.Log($"[AchievementManager] Cards (from PlayerPrefs): {unlockedCount}/{totalCardsInGame} unlocked");
+                
+                if (unlockedCount >= totalCardsInGame)
+                {
+                    Debug.Log("[AchievementManager] 🎉 ALL CARDS UNLOCKED! Triggering Rapace Prime achievement");
+                    UnlockAchievement("rapace_prime");
+                }
             }
         }
         
@@ -392,6 +428,16 @@ namespace Core
         {
             Debug.Log("[AchievementManager] 🎮 UnlockKonamiCodeAchievement called!");
             UnlockAchievement("developpeurs");
+        }
+        
+        /// <summary>
+        /// Méthode publique pour vérifier manuellement le succès Rapace Prime
+        /// </summary>
+        [ContextMenu("Check Rapace Prime Achievement")]
+        public void ManualCheckRapacePrime()
+        {
+            Debug.Log("[AchievementManager] Manual check for Rapace Prime");
+            CheckRapacePrimeAchievement();
         }
         
         public void SetTotalCardsInGame(int total)
