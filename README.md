@@ -71,7 +71,7 @@ Scripts/
 
 ## 🌟 Scripts principaux
 
-Voici les **10 scripts importants** du projet :
+Voici **10 scripts importants** du projet :
 
 ### 1. 🎮 **SceneLoader.cs** (`Core/`)
 **Gestionnaire de chargement de scènes**
