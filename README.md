@@ -230,3 +230,12 @@ namespace UI.PauseMenu.View
 ## 📄 License
 
 Tous droits réservés © 2025
+
+
+**Feedback prof**
+Dans l’ensemble, le projet répond bien aux attentes fixées. L’architecture MVC est très bien comprise et correctement intégrée, notamment sur les systèmes Player, Enemy et Wave. Les principes sont respectés de manière cohérente et rigoureuse, et il y a peu de remarques à formuler sur cet aspect, qui constitue un réel point fort du projet.
+
+Le principal point d’amélioration concerne les feedbacks visuels et la direction artistique. Comparé aux autres projets, ces éléments restent en retrait et auraient mérité davantage d’attention et de travail afin d’enrichir l’expérience utilisateur et renforcer l’identité du jeu.
+
+Malgré cela, le projet remplit les objectifs attendus et démontre une bonne maîtrise des notions centrales abordées durant le cours.
+
